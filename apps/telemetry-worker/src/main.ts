@@ -11,10 +11,14 @@ async function bootstrap() {
     'TelemetryWorker',
   );
 
-  process.on('SIGINT', async () => {
+  const shutdown = async (signal: string) => {
+    Logger.log(`Received ${signal}, shutting down gracefully...`, 'TelemetryWorker');
     await app.close();
     process.exit(0);
-  });
+  };
+
+  process.on('SIGINT', () => void shutdown('SIGINT'));
+  process.on('SIGTERM', () => void shutdown('SIGTERM'));
 }
 
 void bootstrap();
