@@ -10,5 +10,11 @@
   },
   "errors": {
     "invalidData": "Dữ liệu không hợp lệ"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Đường dẫn bạn truy cập không tồn tại hoặc đã bị di chuyển.",
+    "backButton": "Quay lại",
+    "homeButton": "Về trang chủ"
   }
 }

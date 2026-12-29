@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Plus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { NOTIFICATION_CHANNEL_TYPES } from '@devpulse/shared-constants';
 import type { NotificationChannelType } from '@devpulse/shared-types';
@@ -110,6 +111,7 @@ export function NotificationChannelModal({
       onOk={() => void onSubmit()}
       confirmLoading={createMutation.isPending}
       okText={t('createChannelButton')}
+      okButtonProps={{ icon: <Plus size={14} /> }}
       cancelText={t('common:actions.cancel')}
     >
       <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>

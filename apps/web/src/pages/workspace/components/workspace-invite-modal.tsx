@@ -1,5 +1,6 @@
 import { useEffect, type ReactElement } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { UserPlus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import {
   addWorkspaceMemberSchema,
@@ -48,6 +49,7 @@ export function WorkspaceInviteModal({
       onOk={() => void onSubmit()}
       confirmLoading={addMemberMutation.isPending}
       okText={t('members.addButton')}
+      okButtonProps={{ icon: <UserPlus size={14} /> }}
       cancelText={t('common:actions.cancel')}
     >
       <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>

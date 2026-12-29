@@ -16,19 +16,16 @@ import {
   Users,
 } from 'lucide-react';
 import { LanguageSwitcher } from '../components/language-switcher';
+import { NotificationBell } from '../components/notification-bell';
 import {
   Avatar,
-  Badge,
   Button,
   Dropdown,
-  Empty,
-  EMPTY_IMAGE_SIMPLE,
   Layout,
   LayoutContent,
   LayoutHeader,
   LayoutSider,
   Menu,
-  Popover,
   Space,
   Tag,
   Text,
@@ -134,15 +131,6 @@ export function MainLayout() {
 
   const userInitial = user?.fullName.trim().charAt(0).toUpperCase() ?? '?';
 
-  const notificationContent = (
-    <div className="w-72 py-2">
-      <div className="mb-2 border-0 border-b border-solid border-border px-1 pb-2 text-sm font-semibold text-base">
-        {t('header.notifications')}
-      </div>
-      <Empty image={EMPTY_IMAGE_SIMPLE} description={t('header.noNotifications')} />
-    </div>
-  );
-
   return (
     <Layout className="min-h-screen">
       <LayoutSider
@@ -243,22 +231,7 @@ export function MainLayout() {
               </Tag>
             )}
 
-            <Popover
-              content={notificationContent}
-              trigger="click"
-              placement="bottomRight"
-            >
-              <Button
-                type="text"
-                aria-label={t('header.notifications')}
-                title={t('header.notifications')}
-                icon={
-                  <Badge count={0} dot={false} size="small">
-                    <Bell size={18} className="text-secondary" />
-                  </Badge>
-                }
-              />
-            </Popover>
+            <NotificationBell />
 
             <Dropdown
               menu={{ items: userMenuItems }}

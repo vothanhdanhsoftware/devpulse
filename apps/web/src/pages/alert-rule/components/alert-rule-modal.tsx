@@ -1,5 +1,6 @@
 import { useEffect, type ReactElement } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Plus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { ALERT_DEFAULTS } from '@devpulse/shared-constants';
 import {
@@ -105,6 +106,7 @@ export function AlertRuleModal({
       onOk={() => void onSubmit()}
       confirmLoading={isPending}
       okText={mode === 'create' ? t('createRuleButton') : t('common:actions.save')}
+      okButtonProps={mode === 'create' ? { icon: <Plus size={14} /> } : undefined}
       cancelText={t('common:actions.cancel')}
       width={560}
     >
