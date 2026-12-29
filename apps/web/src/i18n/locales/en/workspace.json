@@ -72,5 +72,68 @@
       "removeSuccess": "Member removed from workspace",
       "removeFailed": "Failed to remove member"
     }
+  },
+  "invites": {
+    "button": "Invite Links",
+    "drawerTitle": "Workspace Invite Links",
+    "createSectionTitle": "Create new invite link",
+    "createButton": "Generate link",
+    "roleLabel": "Role upon joining",
+    "expiresLabel": "Expires in",
+    "maxUsesLabel": "Max uses (optional)",
+    "maxUsesPlaceholder": "Leave blank for unlimited",
+    "expiryOptions": {
+      "24": "24 hours",
+      "168": "7 days",
+      "720": "30 days"
+    },
+    "latestLinkLabel": "New invite link ready — copy and share with teammates:",
+    "listTitle": "Invite Links ({{count}})",
+    "empty": "No invite links created yet",
+    "unlimited": "Unlimited",
+    "columns": {
+      "role": "Role",
+      "uses": "Uses",
+      "expiresAt": "Expires",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "revoke": "Revoke",
+      "confirmRevoke": "Revoke this invite link? Anyone with it will no longer be able to join."
+    },
+    "toast": {
+      "createSuccess": "Invite link created",
+      "createFailed": "Failed to create invite link",
+      "revokeSuccess": "Invite link revoked",
+      "revokeFailed": "Failed to revoke invite link",
+      "copySuccess": "Invite link copied to clipboard",
+      "copyFailed": "Failed to copy invite link",
+      "acceptSuccess": "Joined workspace \"{{name}}\"",
+      "alreadyMember": "You are already a member of \"{{name}}\"",
+      "acceptFailed": "Failed to join workspace"
+    },
+    "acceptPage": {
+      "title": "Workspace Invitation",
+      "subtitle": "You have been invited to join as",
+      "expiresAt": "Expires on {{date}}",
+      "joinButton": "Join Workspace",
+      "loginToJoin": "Sign in to join",
+      "registerToJoin": "Create an account",
+      "invalidTitle": "Invite link is no longer valid",
+      "invalidReasons": {
+        "NOT_FOUND": "This invite link does not exist or the URL is incorrect.",
+        "REVOKED": "This invite link has been revoked by an administrator.",
+        "EXPIRED": "This invite link has expired.",
+        "EXHAUSTED": "This invite link has reached its maximum number of uses."
+      },
+      "backHome": "Back to dashboard"
+    }
   }
 }

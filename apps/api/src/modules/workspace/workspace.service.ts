@@ -1,12 +1,16 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { generateShortHex, workspaceErrorTypes } from '@common';
+import { generateSecureToken, generateShortHex, workspaceErrorTypes } from '@common';
 import type {
+  AcceptWorkspaceInviteResponse,
   WorkspaceDetail,
+  WorkspaceInviteItem,
+  WorkspaceInvitePreview,
   WorkspaceMemberItem,
   WorkspaceRole,
 } from '@devpulse/shared-types';
@@ -14,6 +18,7 @@ import { slugify } from '@devpulse/shared-utils';
 import type {
   AddWorkspaceMemberInput,
   CreateWorkspaceInput,
+  CreateWorkspaceInviteInput,
   UpdateWorkspaceInput,
   UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
@@ -155,6 +160,83 @@ export class WorkspaceService {
     await this.workspaceRepository.deleteMember(target.id);
 
     return { removedId: target.id };
+  }
+
+  async listInvites(workspaceId: string): Promise<WorkspaceInviteItem[]> {
+    const records = await this.workspaceRepository.listInvites(workspaceId);
+    return WorkspaceMapper.toWorkspaceInviteList(records);
+  }
+
+  async createInvite(
+    workspaceId: string,
+    createdById: string,
+    callerRole: WorkspaceRole,
+    input: CreateWorkspaceInviteInput,
+  ): Promise<WorkspaceInviteItem> {
+    if (callerRole === 'ADMIN' && input.role === 'ADMIN') {
+      throw new ForbiddenException(
+        workspaceErrorTypes().WORKSPACE_ONLY_OWNER_MANAGES_ADMIN,
+      );
+    }
+
+    const expiresAt = new Date(Date.now() + input.expiresInHours * 60 * 60 * 1000);
+    const created = await this.workspaceRepository.createInvite({
+      workspaceId,
+      createdById,
+      token: generateSecureToken(24),
+      role: input.role,
+      maxUses: input.maxUses ?? null,
+      expiresAt,
+    });
+
+    return WorkspaceMapper.toWorkspaceInviteItem(created);
+  }
+
+  async revokeInvite(
+    workspaceId: string,
+    inviteId: string,
+  ): Promise<WorkspaceInviteItem> {
+    const existing = await this.workspaceRepository.findInviteInWorkspace(
+      workspaceId,
+      inviteId,
+    );
+    if (!existing) {
+      throw new NotFoundException(workspaceErrorTypes().WORKSPACE_INVITE_NOT_FOUND);
+    }
+
+    const revoked = await this.workspaceRepository.revokeInvite(existing.id, new Date());
+    return WorkspaceMapper.toWorkspaceInviteItem(revoked);
+  }
+
+  async previewInvite(token: string): Promise<WorkspaceInvitePreview> {
+    const record = await this.workspaceRepository.findInviteByToken(token);
+    return WorkspaceMapper.toWorkspaceInvitePreview(record);
+  }
+
+  async acceptInvite(
+    token: string,
+    userId: string,
+  ): Promise<AcceptWorkspaceInviteResponse> {
+    const record = await this.workspaceRepository.findInviteByToken(token);
+    const preview = WorkspaceMapper.toWorkspaceInvitePreview(record);
+
+    if (!record || !preview.isValid) {
+      throw new BadRequestException(workspaceErrorTypes().WORKSPACE_INVITE_INVALID);
+    }
+
+    const { alreadyMember, finalRole } = await this.workspaceRepository.acceptInvite(
+      record.id,
+      record.workspaceId,
+      userId,
+      record.role,
+    );
+
+    return {
+      workspaceId: record.workspace.id,
+      workspaceName: record.workspace.name,
+      role: finalRole,
+      alreadyMember,
+    };
   }
 
   private async assertSlugAvailable(slug: string): Promise<string> {

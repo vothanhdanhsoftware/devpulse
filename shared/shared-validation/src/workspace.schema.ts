@@ -26,9 +26,16 @@ export const updateWorkspaceMemberRoleSchema = z.object({
   role: assignableWorkspaceRoleSchema,
 });
 
+export const createWorkspaceInviteSchema = z.object({
+  role: assignableWorkspaceRoleSchema,
+  expiresInHours: z.number().int().min(1).max(720),
+  maxUses: z.number().int().min(1).max(1000).nullable().optional(),
+});
+
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceSchema>;
 export type UpdateWorkspaceInput = z.infer<typeof updateWorkspaceSchema>;
 export type AddWorkspaceMemberInput = z.infer<typeof addWorkspaceMemberSchema>;
 export type UpdateWorkspaceMemberRoleInput = z.infer<
   typeof updateWorkspaceMemberRoleSchema
 >;
+export type CreateWorkspaceInviteInput = z.infer<typeof createWorkspaceInviteSchema>;

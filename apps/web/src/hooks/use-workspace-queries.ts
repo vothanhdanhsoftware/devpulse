@@ -2,14 +2,20 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   AddWorkspaceMemberInput,
   CreateWorkspaceInput,
+  CreateWorkspaceInviteInput,
   UpdateWorkspaceInput,
   UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
 import {
+  acceptWorkspaceInviteApi,
   addWorkspaceMemberApi,
   createWorkspaceApi,
+  createWorkspaceInviteApi,
+  listWorkspaceInvitesApi,
   listWorkspaceMembersApi,
+  previewWorkspaceInviteApi,
   removeWorkspaceMemberApi,
+  revokeWorkspaceInviteApi,
   updateWorkspaceApi,
   updateWorkspaceMemberRoleApi,
 } from '../apis';
@@ -95,6 +101,65 @@ export function useRemoveWorkspaceMemberMutation(workspaceId: string | undefined
           queryKey: QUERY_KEYS.workspaceMembers(workspaceId),
         });
       }
+    },
+  });
+}
+
+export function useWorkspaceInvitesQuery(workspaceId: string | undefined) {
+  return useQuery({
+    queryKey: QUERY_KEYS.workspaceInvites(workspaceId ?? ''),
+    queryFn: () => listWorkspaceInvitesApi(workspaceId!),
+    enabled: Boolean(workspaceId),
+  });
+}
+
+export function useCreateWorkspaceInviteMutation(workspaceId: string | undefined) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: CreateWorkspaceInviteInput) =>
+      createWorkspaceInviteApi(workspaceId!, payload),
+    onSuccess: async () => {
+      if (workspaceId) {
+        await qc.invalidateQueries({
+          queryKey: QUERY_KEYS.workspaceInvites(workspaceId),
+        });
+      }
+    },
+  });
+}
+
+export function useRevokeWorkspaceInviteMutation(workspaceId: string | undefined) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (inviteId: string) => revokeWorkspaceInviteApi(workspaceId!, inviteId),
+    onSuccess: async () => {
+      if (workspaceId) {
+        await qc.invalidateQueries({
+          queryKey: QUERY_KEYS.workspaceInvites(workspaceId),
+        });
+      }
+    },
+  });
+}
+
+export function useWorkspaceInvitePreviewQuery(token: string | undefined) {
+  return useQuery({
+    queryKey: QUERY_KEYS.workspaceInvitePreview(token ?? ''),
+    queryFn: () => previewWorkspaceInviteApi(token!),
+    enabled: Boolean(token),
+    retry: false,
+  });
+}
+
+export function useAcceptWorkspaceInviteMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (token: string) => acceptWorkspaceInviteApi(token),
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: QUERY_KEYS.workspaces }),
+        qc.invalidateQueries({ queryKey: QUERY_KEYS.authMe }),
+      ]);
     },
   });
 }

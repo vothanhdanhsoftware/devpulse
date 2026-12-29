@@ -39,6 +39,8 @@ export interface WorkspaceErrorTypes {
   WORKSPACE_MEMBER_NOT_FOUND: ErrorType;
   WORKSPACE_CANNOT_MODIFY_OWNER: ErrorType;
   WORKSPACE_ONLY_OWNER_MANAGES_ADMIN: ErrorType;
+  WORKSPACE_INVITE_NOT_FOUND: ErrorType;
+  WORKSPACE_INVITE_INVALID: ErrorType;
 }
 
 export interface AuthSuccessTypes {
@@ -54,6 +56,9 @@ export interface WorkspaceSuccessTypes {
   WORKSPACE_MEMBER_ADDED: SuccessType;
   WORKSPACE_MEMBER_ROLE_UPDATED: SuccessType;
   WORKSPACE_MEMBER_REMOVED: SuccessType;
+  WORKSPACE_INVITE_CREATED: SuccessType;
+  WORKSPACE_INVITE_REVOKED: SuccessType;
+  WORKSPACE_INVITE_ACCEPTED: SuccessType;
 }
 
 export interface ProjectErrorTypes {

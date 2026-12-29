@@ -4,6 +4,9 @@ export const QUERY_KEYS = {
   workspaces: ['workspaces'] as const,
   workspaceMembers: (workspaceId: string) =>
     ['workspaces', workspaceId, 'members'] as const,
+  workspaceInvites: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'invites'] as const,
+  workspaceInvitePreview: (token: string) => ['workspace-invites', token] as const,
   projects: (workspaceId: string) => ['workspaces', workspaceId, 'projects'] as const,
   projectDetail: (workspaceId: string, projectId: string) =>
     ['workspaces', workspaceId, 'projects', projectId] as const,

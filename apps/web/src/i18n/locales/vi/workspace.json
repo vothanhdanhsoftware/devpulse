@@ -72,5 +72,68 @@
       "removeSuccess": "Đã xóa thành viên khỏi Workspace",
       "removeFailed": "Không thể xóa thành viên"
     }
+  },
+  "invites": {
+    "button": "Link mời",
+    "drawerTitle": "Link mời tham gia Workspace",
+    "createSectionTitle": "Tạo link mời mới",
+    "createButton": "Tạo link mời",
+    "roleLabel": "Quyền khi tham gia",
+    "expiresLabel": "Thời hạn hiệu lực",
+    "maxUsesLabel": "Giới hạn lượt dùng (tùy chọn)",
+    "maxUsesPlaceholder": "Để trống = không giới hạn",
+    "expiryOptions": {
+      "24": "24 giờ",
+      "168": "7 ngày",
+      "720": "30 ngày"
+    },
+    "latestLinkLabel": "Link mời vừa tạo — sao chép và gửi cho thành viên:",
+    "listTitle": "Danh sách link mời ({{count}})",
+    "empty": "Chưa có link mời nào",
+    "unlimited": "Không giới hạn",
+    "columns": {
+      "role": "Quyền",
+      "uses": "Lượt dùng",
+      "expiresAt": "Hết hạn",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Hết hiệu lực"
+    },
+    "actions": {
+      "copy": "Sao chép link",
+      "copied": "Đã sao chép link",
+      "revoke": "Thu hồi",
+      "confirmRevoke": "Thu hồi link mời này? Người có link sẽ không thể dùng nữa."
+    },
+    "toast": {
+      "createSuccess": "Đã tạo link mời mới",
+      "createFailed": "Không thể tạo link mời",
+      "revokeSuccess": "Đã thu hồi link mời",
+      "revokeFailed": "Không thể thu hồi link mời",
+      "copySuccess": "Đã sao chép link mời vào bộ nhớ tạm",
+      "copyFailed": "Không thể sao chép link mời",
+      "acceptSuccess": "Đã tham gia Workspace \"{{name}}\"",
+      "alreadyMember": "Bạn đã là thành viên của Workspace \"{{name}}\"",
+      "acceptFailed": "Không thể tham gia Workspace"
+    },
+    "acceptPage": {
+      "title": "Lời mời tham gia Workspace",
+      "subtitle": "Bạn được mời tham gia với quyền",
+      "expiresAt": "Hết hạn lúc {{date}}",
+      "joinButton": "Tham gia Workspace",
+      "loginToJoin": "Đăng nhập để tham gia",
+      "registerToJoin": "Đăng ký tài khoản mới",
+      "invalidTitle": "Link mời không còn hiệu lực",
+      "invalidReasons": {
+        "NOT_FOUND": "Link mời không tồn tại hoặc đường dẫn không chính xác.",
+        "REVOKED": "Link mời này đã bị quản trị viên thu hồi.",
+        "EXPIRED": "Link mời này đã hết hạn sử dụng.",
+        "EXHAUSTED": "Link mời này đã đạt giới hạn số lượt sử dụng."
+      },
+      "backHome": "Về trang chủ"
+    }
   }
 }

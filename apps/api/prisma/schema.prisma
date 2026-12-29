@@ -38,9 +38,10 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  memberships   WorkspaceMember[]
-  refreshTokens RefreshToken[]
-  apiKeys       ApiKey[]          @relation("ApiKeyCreatedBy")
+  memberships      WorkspaceMember[]
+  refreshTokens    RefreshToken[]
+  apiKeys          ApiKey[]          @relation("ApiKeyCreatedBy")
+  workspaceInvites WorkspaceInvite[] @relation("WorkspaceInviteCreatedBy")
 
   @@map("users")
 }
@@ -74,6 +75,7 @@ model Workspace {
   projects             Project[]
   notificationChannels NotificationChannel[]
   alertRules           AlertRule[]
+  invites              WorkspaceInvite[]
 
   @@map("workspaces")
 }
@@ -92,6 +94,27 @@ model WorkspaceMember {
   @@unique([workspaceId, userId])
   @@index([userId])
   @@map("workspace_members")
+}
+
+model WorkspaceInvite {
+  id          String        @id @default(uuid())
+  workspaceId String        @map("workspace_id")
+  createdById String?       @map("created_by_id")
+  token       String        @unique
+  role        WorkspaceRole @default(MEMBER)
+  maxUses     Int?          @map("max_uses")
+  usedCount   Int           @default(0) @map("used_count")
+  expiresAt   DateTime      @map("expires_at")
+  revokedAt   DateTime?     @map("revoked_at")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy User?     @relation("WorkspaceInviteCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId])
+  @@index([expiresAt])
+  @@map("workspace_invites")
 }
 
 model Project {

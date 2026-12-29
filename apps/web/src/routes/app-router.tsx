@@ -10,6 +10,7 @@ import { NotFoundPage } from '../pages/error/not-found-page';
 import { IncidentsPage } from '../pages/incident/incidents-page';
 import { MonitorsPage } from '../pages/monitor/monitors-page';
 import { ProjectsPage } from '../pages/project/projects-page';
+import { AcceptInvitePage } from '../pages/workspace/accept-invite-page';
 import { WorkspaceMembersPage } from '../pages/workspace/workspace-members-page';
 import { GuestRoute } from './guest-route';
 import { ProtectedRoute } from './protected-route';
@@ -35,6 +36,7 @@ export function AppRouter() {
           </Route>
         </Route>
 
+        <Route path={ROUTES.INVITE} element={<AcceptInvitePage />} />
         <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -1,11 +1,15 @@
 import type {
+  AcceptWorkspaceInviteResponse,
   ApiSuccessResponse,
   WorkspaceDetail,
+  WorkspaceInviteItem,
+  WorkspaceInvitePreview,
   WorkspaceMemberItem,
 } from '@devpulse/shared-types';
 import type {
   AddWorkspaceMemberInput,
   CreateWorkspaceInput,
+  CreateWorkspaceInviteInput,
   UpdateWorkspaceInput,
   UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
@@ -83,4 +87,52 @@ export async function removeWorkspaceMemberApi(
   memberId: string,
 ): Promise<void> {
   await apiClient.delete(`/workspaces/${workspaceId}/members/${memberId}`);
+}
+
+export async function listWorkspaceInvitesApi(
+  workspaceId: string,
+): Promise<WorkspaceInviteItem[]> {
+  const res = await apiClient.get<ApiSuccessResponse<WorkspaceInviteItem[]>>(
+    `/workspaces/${workspaceId}/invites`,
+  );
+  return res.data.data;
+}
+
+export async function createWorkspaceInviteApi(
+  workspaceId: string,
+  payload: CreateWorkspaceInviteInput,
+): Promise<WorkspaceInviteItem> {
+  const res = await apiClient.post<ApiSuccessResponse<WorkspaceInviteItem>>(
+    `/workspaces/${workspaceId}/invites`,
+    payload,
+  );
+  return res.data.data;
+}
+
+export async function revokeWorkspaceInviteApi(
+  workspaceId: string,
+  inviteId: string,
+): Promise<WorkspaceInviteItem> {
+  const res = await apiClient.delete<ApiSuccessResponse<WorkspaceInviteItem>>(
+    `/workspaces/${workspaceId}/invites/${inviteId}`,
+  );
+  return res.data.data;
+}
+
+export async function previewWorkspaceInviteApi(
+  token: string,
+): Promise<WorkspaceInvitePreview> {
+  const res = await apiClient.get<ApiSuccessResponse<WorkspaceInvitePreview>>(
+    `/workspace-invites/${token}`,
+  );
+  return res.data.data;
+}
+
+export async function acceptWorkspaceInviteApi(
+  token: string,
+): Promise<AcceptWorkspaceInviteResponse> {
+  const res = await apiClient.post<ApiSuccessResponse<AcceptWorkspaceInviteResponse>>(
+    `/workspace-invites/${token}/accept`,
+  );
+  return res.data.data;
 }

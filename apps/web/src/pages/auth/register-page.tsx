@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { Building2, Lock, Mail, User } from 'lucide-react';
@@ -22,6 +22,12 @@ export function RegisterPage() {
   const { register } = useAuth();
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawRedirect = searchParams.get('redirect');
+  const safeRedirect =
+    rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+      ? rawRedirect
+      : ROUTES.DASHBOARD;
 
   const { control, handleSubmit } = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
@@ -37,7 +43,7 @@ export function RegisterPage() {
     mutationFn: (payload: RegisterInput) => register(payload),
     onSuccess: () => {
       toast.success(t('register.toastSuccess'));
-      navigate(ROUTES.DASHBOARD, { replace: true });
+      navigate(safeRedirect, { replace: true });
     },
     onError: (error) => {
       toast.error(extractApiErrorMessage(error, t('register.toastFailed')));
@@ -129,7 +135,15 @@ export function RegisterPage() {
       <div className="mt-5 text-center">
         <Text type="secondary">
           {t('register.hasAccount')}{' '}
-          <Link to={ROUTES.LOGIN}>{t('register.loginLink')}</Link>
+          <Link
+            to={
+              rawRedirect
+                ? `${ROUTES.LOGIN}?redirect=${encodeURIComponent(rawRedirect)}`
+                : ROUTES.LOGIN
+            }
+          >
+            {t('register.loginLink')}
+          </Link>
         </Text>
       </div>
     </AuthLayout>
