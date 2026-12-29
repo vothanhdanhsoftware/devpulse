@@ -1,3 +1,5 @@
 export * from './language-switcher';
+export * from './pagination';
+export * from './summary-card';
 export * from './ui';
 export * from './workspace-switcher';

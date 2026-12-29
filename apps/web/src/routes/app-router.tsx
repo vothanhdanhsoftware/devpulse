@@ -1,9 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ROUTES } from '../configs';
 import { MainLayout } from '../layouts/main-layout';
+import { ApiKeysPage } from '../pages/api-key/api-keys-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { RegisterPage } from '../pages/auth/register-page';
 import { OverviewPage } from '../pages/dashboard/overview-page';
+import { ProjectsPage } from '../pages/project/projects-page';
 import { WorkspaceMembersPage } from '../pages/workspace/workspace-members-page';
 import { GuestRoute } from './guest-route';
 import { ProtectedRoute } from './protected-route';
@@ -20,6 +22,8 @@ export function AppRouter() {
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
             <Route path={ROUTES.DASHBOARD} element={<OverviewPage />} />
+            <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
+            <Route path={ROUTES.API_KEYS} element={<ApiKeysPage />} />
             <Route path={ROUTES.WORKSPACE_MEMBERS} element={<WorkspaceMembersPage />} />
           </Route>
         </Route>

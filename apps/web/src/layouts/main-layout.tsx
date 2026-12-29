@@ -51,7 +51,11 @@ export function MainLayout() {
 
   const selectedKey = location.pathname.startsWith(ROUTES.WORKSPACE_MEMBERS)
     ? ROUTES.WORKSPACE_MEMBERS
-    : ROUTES.DASHBOARD;
+    : location.pathname.startsWith(ROUTES.PROJECTS)
+      ? ROUTES.PROJECTS
+      : location.pathname.startsWith(ROUTES.API_KEYS)
+        ? ROUTES.API_KEYS
+        : ROUTES.DASHBOARD;
 
   const menuItems = useMemo<MenuProps['items']>(
     () => [
@@ -61,23 +65,19 @@ export function MainLayout() {
         label: t('menu.overview'),
       },
       {
+        key: ROUTES.PROJECTS,
+        icon: <FolderKanban size={ICON_SIZE} />,
+        label: t('menu.projects'),
+      },
+      {
+        key: ROUTES.API_KEYS,
+        icon: <KeyRound size={ICON_SIZE} />,
+        label: t('menu.apiKeys'),
+      },
+      {
         key: ROUTES.WORKSPACE_MEMBERS,
         icon: <Users size={ICON_SIZE} />,
         label: t('menu.workspaceMembers'),
-      },
-      {
-        key: 'projects',
-        icon: <FolderKanban size={ICON_SIZE} />,
-        label: t('menu.projects'),
-        title: t('common:badges.comingSoon'),
-        disabled: true,
-      },
-      {
-        key: 'api-keys',
-        icon: <KeyRound size={ICON_SIZE} />,
-        label: t('menu.apiKeys'),
-        title: t('common:badges.comingSoon'),
-        disabled: true,
       },
       {
         key: 'monitors',

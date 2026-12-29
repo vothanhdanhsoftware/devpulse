@@ -55,3 +55,31 @@ export interface WorkspaceSuccessTypes {
   WORKSPACE_MEMBER_ROLE_UPDATED: SuccessType;
   WORKSPACE_MEMBER_REMOVED: SuccessType;
 }
+
+export interface ProjectErrorTypes {
+  PROJECT_NOT_FOUND: ErrorType;
+  PROJECT_SLUG_TAKEN: ErrorType;
+  ENVIRONMENT_NOT_FOUND: ErrorType;
+  ENVIRONMENT_SLUG_TAKEN: ErrorType;
+}
+
+export interface ApiKeyErrorTypes {
+  API_KEY_NOT_FOUND: ErrorType;
+  API_KEY_MISSING: ErrorType;
+  API_KEY_INVALID: ErrorType;
+  API_KEY_REVOKED: ErrorType;
+  API_KEY_EXPIRED: ErrorType;
+  API_KEY_ALREADY_REVOKED: ErrorType;
+}
+
+export interface ProjectSuccessTypes {
+  PROJECT_CREATED: SuccessType;
+  PROJECT_UPDATED: SuccessType;
+  PROJECT_DELETED: SuccessType;
+  ENVIRONMENT_CREATED: SuccessType;
+}
+
+export interface ApiKeySuccessTypes {
+  API_KEY_CREATED: SuccessType;
+  API_KEY_REVOKED: SuccessType;
+}

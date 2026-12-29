@@ -1,6 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Pencil, Trash2, UserPlus } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  Pencil,
+  RotateCcw,
+  Search,
+  Shield,
+  Trash2,
+  UserCheck,
+  UserPlus,
+  Users,
+} from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { WORKSPACE_ROLE_WEIGHT } from '@devpulse/shared-constants';
 import type { WorkspaceMemberItem, WorkspaceRole } from '@devpulse/shared-types';
@@ -11,22 +22,28 @@ import {
   type UpdateWorkspaceInput,
 } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../../apis';
+import { PaginationComponent } from '../../components/pagination';
+import { SummaryCard } from '../../components/summary-card';
 import {
+  Avatar,
   Button,
   Card,
-  Descriptions,
-  DescriptionsItem,
+  Col,
+  Empty,
+  EMPTY_IMAGE_SIMPLE,
   Form,
   FormField,
   Input,
   Modal,
   Popconfirm,
+  Row,
   Select,
   Space,
   Table,
   Tag,
   Text,
   Title,
+  Tooltip,
   toast,
   type TableColumnsType,
 } from '../../components/ui';
@@ -34,6 +51,7 @@ import { TAG_COLORS } from '../../configs';
 import {
   useAddWorkspaceMemberMutation,
   useAuth,
+  useDebounce,
   useLocale,
   useRemoveWorkspaceMemberMutation,
   useTranslation,
@@ -41,16 +59,33 @@ import {
   useUpdateWorkspaceMutation,
   useWorkspaceMembersQuery,
 } from '../../hooks';
+import { copyToClipboard } from '../../utils';
 
 type AssignableRole = Exclude<WorkspaceRole, 'OWNER'>;
 
-export function WorkspaceMembersPage() {
+const DEFAULT_PAGE_SIZE = 10;
+
+const ROLE_FILTER_OPTIONS: Array<{ value: WorkspaceRole; label: WorkspaceRole }> = [
+  { value: 'OWNER', label: 'OWNER' },
+  { value: 'ADMIN', label: 'ADMIN' },
+  { value: 'MEMBER', label: 'MEMBER' },
+  { value: 'VIEWER', label: 'VIEWER' },
+];
+
+export function WorkspaceMembersPage(): ReactElement | null {
   const { currentWorkspace, user } = useAuth();
   const { locale } = useLocale();
   const { t } = useTranslation(['workspace', 'common']);
 
   const [inviteOpen, setInviteOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const [filterRole, setFilterRole] = useState<WorkspaceRole | undefined>(undefined);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [copiedSlug, setCopiedSlug] = useState(false);
+
+  const debouncedSearch = useDebounce(search, 250);
 
   const workspaceId = currentWorkspace?.id;
   const membersQuery = useWorkspaceMembersQuery(workspaceId);
@@ -77,6 +112,65 @@ export function WorkspaceMembersPage() {
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
   const canManageWorkspace =
     WORKSPACE_ROLE_WEIGHT[callerRole] >= WORKSPACE_ROLE_WEIGHT.ADMIN;
+
+  const members = useMemo(() => membersQuery.data ?? [], [membersQuery.data]);
+  const hasActiveFilter = search.trim().length > 0 || Boolean(filterRole);
+
+  const filteredMembers = useMemo(() => {
+    const keyword = debouncedSearch.trim().toLowerCase();
+    return members.filter((item) => {
+      if (filterRole && item.role !== filterRole) {
+        return false;
+      }
+      if (!keyword) {
+        return true;
+      }
+      return (
+        item.fullName.toLowerCase().includes(keyword) ||
+        item.email.toLowerCase().includes(keyword)
+      );
+    });
+  }, [members, filterRole, debouncedSearch]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [debouncedSearch, filterRole, workspaceId]);
+
+  const pagedMembers = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return filteredMembers.slice(start, start + pageSize);
+  }, [filteredMembers, currentPage, pageSize]);
+
+  const adminCount = useMemo(
+    () => members.filter((item) => item.role === 'OWNER' || item.role === 'ADMIN').length,
+    [members],
+  );
+
+  const handlePageChange = (page: number, nextPageSize: number) => {
+    if (nextPageSize !== pageSize) {
+      setPageSize(nextPageSize);
+      setCurrentPage(1);
+      return;
+    }
+    setCurrentPage(page);
+  };
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setFilterRole(undefined);
+    setCurrentPage(1);
+  };
+
+  const handleCopySlug = async (slug: string) => {
+    const copied = await copyToClipboard(slug);
+    if (copied) {
+      setCopiedSlug(true);
+      toast.success(t('info.copySuccess', { value: slug }));
+      window.setTimeout(() => setCopiedSlug(false), 1500);
+    } else {
+      toast.error(t('info.copyFailed'));
+    }
+  };
 
   const onInviteSubmit = inviteForm.handleSubmit(async (values) => {
     try {
@@ -139,29 +233,43 @@ export function WorkspaceMembersPage() {
     {
       title: t('members.columns.member'),
       key: 'user',
-      render: (_, record) => (
-        <div>
-          <div className="font-semibold">
-            {record.fullName}{' '}
-            {record.userId === user?.id && (
-              <Tag color={TAG_COLORS.me} className="!ml-1.5">
-                {t('common:badges.you')}
-              </Tag>
-            )}
+      sorter: (a, b) => a.fullName.localeCompare(b.fullName),
+      render: (_, record) => {
+        const initial = record.fullName.trim().charAt(0).toUpperCase() || '?';
+        return (
+          <div className="flex items-center gap-3">
+            <Avatar size={36} className="shrink-0 !bg-primary">
+              {initial}
+            </Avatar>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 font-semibold text-base">
+                <span className="truncate">{record.fullName}</span>
+                {record.userId === user?.id && (
+                  <Tag color={TAG_COLORS.me} className="!m-0">
+                    {t('common:badges.you')}
+                  </Tag>
+                )}
+              </div>
+              <Text type="secondary" className="block truncate text-xs">
+                {record.email}
+              </Text>
+            </div>
           </div>
-          <Text type="secondary" className="text-[13px]">
-            {record.email}
-          </Text>
-        </div>
-      ),
+        );
+      },
     },
     {
       title: t('members.columns.role'),
       key: 'role',
       width: 200,
+      sorter: (a, b) => WORKSPACE_ROLE_WEIGHT[b.role] - WORKSPACE_ROLE_WEIGHT[a.role],
       render: (_, record) => {
         if (!canModifyTarget(record)) {
-          return <Tag color={TAG_COLORS.role[record.role]}>{record.role}</Tag>;
+          return (
+            <Tag color={TAG_COLORS.role[record.role]} className="!m-0">
+              {record.role}
+            </Tag>
+          );
         }
         const roleOptions =
           callerRole === 'OWNER'
@@ -190,14 +298,19 @@ export function WorkspaceMembersPage() {
       title: t('members.columns.joinedAt'),
       dataIndex: 'createdAt',
       key: 'createdAt',
-      width: 180,
-      render: (iso: string) =>
-        new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN'),
+      width: 150,
+      sorter: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+      render: (iso: string) => (
+        <span className="whitespace-nowrap text-xs text-secondary">
+          {new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN')}
+        </span>
+      ),
     },
     {
       title: t('members.columns.actions'),
       key: 'actions',
-      width: 120,
+      width: 110,
+      align: 'right',
       render: (_, record) =>
         canModifyTarget(record) ? (
           <Popconfirm
@@ -219,17 +332,65 @@ export function WorkspaceMembersPage() {
     return null;
   }
 
-  const members = membersQuery.data ?? [];
+  const emptyContent = hasActiveFilter ? (
+    <Empty image={EMPTY_IMAGE_SIMPLE} description={t('members.emptyFiltered')}>
+      <Button icon={<RotateCcw size={14} />} onClick={handleResetFilters}>
+        {t('members.filters.reset')}
+      </Button>
+    </Empty>
+  ) : (
+    <Empty image={EMPTY_IMAGE_SIMPLE} description={t('members.empty')}>
+      {canManageWorkspace && (
+        <Button
+          type="primary"
+          icon={<UserPlus size={14} />}
+          onClick={() => setInviteOpen(true)}
+        >
+          {t('members.addButton')}
+        </Button>
+      )}
+    </Empty>
+  );
 
   return (
-    <Space direction="vertical" size={16} className="w-full">
-      <Card
-        title={t('info.title')}
-        extra={
-          canManageWorkspace && (
+    <Space direction="vertical" size={20} className="w-full">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Title level={4} className="!m-0">
+              {t('members.title')}
+            </Title>
+            <Tag className="!m-0 rounded-full font-medium">{members.length}</Tag>
+            <div className="inline-flex items-center gap-1 rounded-md border border-solid border-border bg-surface px-2 py-0.5">
+              <code className="font-mono text-xs text-secondary">
+                {currentWorkspace.slug}
+              </code>
+              <Tooltip title={copiedSlug ? t('info.copiedSlug') : t('info.copySlug')}>
+                <Button
+                  type="text"
+                  size="small"
+                  aria-label={t('info.copySlug')}
+                  icon={
+                    copiedSlug ? (
+                      <Check size={12} className="text-success" />
+                    ) : (
+                      <Copy size={12} className="text-muted" />
+                    )
+                  }
+                  onClick={() => void handleCopySlug(currentWorkspace.slug)}
+                />
+              </Tooltip>
+            </div>
+          </div>
+          <Text type="secondary" className="mt-1 block text-sm">
+            {t('members.subtitle', { workspace: currentWorkspace.name })}
+          </Text>
+        </div>
+
+        {canManageWorkspace && (
+          <Space wrap>
             <Button
-              size="small"
-              icon={<Pencil size={14} />}
+              icon={<Pencil size={15} />}
               onClick={() => {
                 renameForm.reset({ name: currentWorkspace.name });
                 setRenameOpen(true);
@@ -237,32 +398,6 @@ export function WorkspaceMembersPage() {
             >
               {t('info.renameButton')}
             </Button>
-          )
-        }
-      >
-        <Descriptions column={{ xs: 1, sm: 3 }} size="small">
-          <DescriptionsItem label={t('info.nameLabel')}>
-            <strong>{currentWorkspace.name}</strong>
-          </DescriptionsItem>
-          <DescriptionsItem label={t('info.slugLabel')}>
-            <code>{currentWorkspace.slug}</code>
-          </DescriptionsItem>
-          <DescriptionsItem label={t('info.yourRoleLabel')}>
-            <Tag color={TAG_COLORS.role[callerRole]}>{callerRole}</Tag>
-          </DescriptionsItem>
-        </Descriptions>
-      </Card>
-
-      <Card
-        title={
-          <Space>
-            <Title level={5} className="!m-0">
-              {t('members.title', { count: members.length })}
-            </Title>
-          </Space>
-        }
-        extra={
-          canManageWorkspace && (
             <Button
               type="primary"
               icon={<UserPlus size={16} />}
@@ -270,15 +405,93 @@ export function WorkspaceMembersPage() {
             >
               {t('members.addButton')}
             </Button>
-          )
-        }
-      >
+          </Space>
+        )}
+      </div>
+
+      <Row gutter={[16, 16]}>
+        <Col xs={24} sm={8}>
+          <SummaryCard
+            label={t('members.summary.totalMembers')}
+            value={members.length}
+            tone="primary"
+            icon={<Users size={20} />}
+          />
+        </Col>
+        <Col xs={24} sm={8}>
+          <SummaryCard
+            label={t('members.summary.admins')}
+            value={adminCount}
+            tone="info"
+            icon={<Shield size={20} />}
+          />
+        </Col>
+        <Col xs={24} sm={8}>
+          <SummaryCard
+            label={t('members.summary.yourRole')}
+            value={callerRole}
+            tone="success"
+            icon={<UserCheck size={20} />}
+          />
+        </Col>
+      </Row>
+
+      <Card className="!rounded-xl border border-solid border-border">
+        <div className="mb-4 border-0 border-b border-solid border-border pb-4">
+          <Row gutter={[12, 12]} align="middle">
+            <Col xs={24} md={hasActiveFilter ? 12 : 16} lg={hasActiveFilter ? 13 : 16}>
+              <Input
+                allowClear
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t('members.searchPlaceholder')}
+                prefix={<Search size={14} className="text-muted" />}
+                className="w-full"
+              />
+            </Col>
+            <Col xs={24} md={8} lg={hasActiveFilter ? 7 : 8}>
+              <Select<WorkspaceRole | undefined>
+                allowClear
+                placeholder={t('members.filterAllRoles')}
+                value={filterRole}
+                onChange={setFilterRole}
+                className="w-full"
+                options={ROLE_FILTER_OPTIONS}
+              />
+            </Col>
+            {hasActiveFilter && (
+              <Col xs={24} md={4}>
+                <Button
+                  icon={<RotateCcw size={14} />}
+                  onClick={handleResetFilters}
+                  className="w-full"
+                >
+                  {t('members.filters.reset')}
+                </Button>
+              </Col>
+            )}
+          </Row>
+        </div>
+
         <Table<WorkspaceMemberItem>
           rowKey="id"
           columns={columns}
-          dataSource={members}
+          dataSource={pagedMembers}
           loading={membersQuery.isLoading}
+          scroll={{ x: 680 }}
           pagination={false}
+          locale={{ emptyText: emptyContent }}
+        />
+
+        <PaginationComponent
+          currentPage={currentPage}
+          pageSize={pageSize}
+          total={filteredMembers.length}
+          summary={t('members.filters.result', {
+            count: filteredMembers.length,
+            total: members.length,
+          })}
+          onChange={handlePageChange}
         />
       </Card>
 

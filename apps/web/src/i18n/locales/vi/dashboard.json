@@ -2,7 +2,8 @@
   "header": {
     "greeting": "Xin chào, {{name}}",
     "currentWorkspace": "Workspace hiện tại",
-    "manageMembersButton": "Quản lý thành viên"
+    "viewProjectsButton": "Quản lý Project",
+    "manageMembersButton": "Thành viên"
   },
   "stats": {
     "activeMonitors": "Active Monitors",
@@ -11,7 +12,7 @@
     "avgResponseTime": "Avg Response Time"
   },
   "onboarding": {
-    "defaultEnvsTitle": "Môi trường mặc định cho mỗi Project (Tuần 4)",
-    "roadmapNote": "Tuần 3 (Auth, Workspace & Member RBAC) đã hoàn tất. Bước tiếp theo (Tuần 4): xây dựng Project, Environment & API Key Management."
+    "defaultEnvsTitle": "Môi trường mặc định cho mỗi Project",
+    "roadmapNote": "Mỗi Project mới sẽ tự động khởi tạo sẵn 3 môi trường tiêu chuẩn để phân tách cấu hình giám sát và API Key."
   }
 }

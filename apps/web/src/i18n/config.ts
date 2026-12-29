@@ -2,15 +2,19 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import type { I18nResources } from './i18n.types';
 import { DEFAULT_LOCALE, getCurrentLocale } from './locale';
+import apiKeyEn from './locales/en/api-key.json';
 import authEn from './locales/en/auth.json';
 import commonEn from './locales/en/common.json';
 import dashboardEn from './locales/en/dashboard.json';
 import layoutEn from './locales/en/layout.json';
+import projectEn from './locales/en/project.json';
 import workspaceEn from './locales/en/workspace.json';
+import apiKeyVi from './locales/vi/api-key.json';
 import authVi from './locales/vi/auth.json';
 import commonVi from './locales/vi/common.json';
 import dashboardVi from './locales/vi/dashboard.json';
 import layoutVi from './locales/vi/layout.json';
+import projectVi from './locales/vi/project.json';
 import workspaceVi from './locales/vi/workspace.json';
 
 const viResources: I18nResources = {
@@ -19,6 +23,8 @@ const viResources: I18nResources = {
   auth: authVi,
   dashboard: dashboardVi,
   workspace: workspaceVi,
+  project: projectVi,
+  apiKey: apiKeyVi,
 };
 
 /** Ràng kiểu chặt: thiếu bất kỳ key lồng nhau nào ở `en/*.json` so với `vi/*.json` sẽ báo lỗi biên dịch. */
@@ -28,6 +34,8 @@ const enResources: I18nResources = {
   auth: authEn,
   dashboard: dashboardEn,
   workspace: workspaceEn,
+  project: projectEn,
+  apiKey: apiKeyEn,
 };
 
 void i18n.use(initReactI18next).init({
@@ -38,7 +46,7 @@ void i18n.use(initReactI18next).init({
   lng: getCurrentLocale(),
   fallbackLng: DEFAULT_LOCALE,
   defaultNS: 'common',
-  ns: ['common', 'layout', 'auth', 'dashboard', 'workspace'],
+  ns: ['common', 'layout', 'auth', 'dashboard', 'workspace', 'project', 'apiKey'],
   interpolation: {
     escapeValue: false,
   },
