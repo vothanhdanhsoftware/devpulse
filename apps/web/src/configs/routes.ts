@@ -3,4 +3,6 @@ export const ROUTES = {
   REGISTER: '/register',
   DASHBOARD: '/dashboard',
   WORKSPACE_MEMBERS: '/workspaces/members',
+  PROJECTS: '/projects',
+  API_KEYS: '/api-keys',
 } as const;

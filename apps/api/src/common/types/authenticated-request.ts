@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import type { WorkspaceRole } from '@devpulse/shared-types';
+import type { EnvironmentType, WorkspaceRole } from '@devpulse/shared-types';
 
 export interface AccessTokenPayload {
   sub: string;
@@ -16,7 +16,16 @@ export interface WorkspaceRequestContext {
   role: WorkspaceRole;
 }
 
+export interface ApiKeyRequestContext {
+  apiKeyId: string;
+  workspaceId: string;
+  projectId: string;
+  environmentId: string;
+  environmentType: EnvironmentType;
+}
+
 export interface AuthenticatedRequest extends Request {
   user: AuthenticatedUser;
   workspace?: WorkspaceRequestContext;
+  apiKey?: ApiKeyRequestContext;
 }

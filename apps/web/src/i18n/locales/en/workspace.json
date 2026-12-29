@@ -16,7 +16,11 @@
     "renameButton": "Rename",
     "nameLabel": "Workspace name",
     "slugLabel": "Slug",
-    "yourRoleLabel": "Your role"
+    "yourRoleLabel": "Your role",
+    "copySlug": "Copy slug",
+    "copiedSlug": "Copied slug",
+    "copySuccess": "Copied \"{{value}}\"",
+    "copyFailed": "Failed to copy to clipboard"
   },
   "rename": {
     "modalTitle": "Rename Workspace",
@@ -25,9 +29,23 @@
     "toastFailed": "Failed to rename workspace"
   },
   "members": {
-    "title": "Workspace Members ({{count}})",
+    "title": "Workspace Members",
+    "subtitle": "Manage team members and access roles for {{workspace}}",
     "addButton": "Add member",
+    "searchPlaceholder": "Search by name or email...",
+    "filterAllRoles": "All roles",
+    "empty": "No members in this workspace yet",
+    "emptyFiltered": "No members match the current filter",
     "toastLoadFailed": "Failed to load workspace members",
+    "summary": {
+      "totalMembers": "Total Members",
+      "admins": "Owners & Admins",
+      "yourRole": "Your Role"
+    },
+    "filters": {
+      "reset": "Clear filters",
+      "result": "Showing {{count}} of {{total}} members"
+    },
     "columns": {
       "member": "Member",
       "role": "Role",

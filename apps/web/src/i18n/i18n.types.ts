@@ -1,7 +1,9 @@
+import type apiKeyVi from './locales/vi/api-key.json';
 import type authVi from './locales/vi/auth.json';
 import type commonVi from './locales/vi/common.json';
 import type dashboardVi from './locales/vi/dashboard.json';
 import type layoutVi from './locales/vi/layout.json';
+import type projectVi from './locales/vi/project.json';
 import type workspaceVi from './locales/vi/workspace.json';
 
 export type I18nResources = {
@@ -10,6 +12,8 @@ export type I18nResources = {
   auth: typeof authVi;
   dashboard: typeof dashboardVi;
   workspace: typeof workspaceVi;
+  project: typeof projectVi;
+  apiKey: typeof apiKeyVi;
 };
 
 export type I18nNamespace = keyof I18nResources;

@@ -1,4 +1,8 @@
-import type { WorkspaceRole } from '@devpulse/shared-types';
+import type {
+  EnvironmentType,
+  ApiKeyStatus,
+  WorkspaceRole,
+} from '@devpulse/shared-types';
 
 /**
  * NGUỒN MÀU DUY NHẤT của toàn bộ giao diện.
@@ -56,4 +60,13 @@ export const TAG_COLORS = {
     MEMBER: 'green',
     VIEWER: 'default',
   } satisfies Record<WorkspaceRole, string>,
+  environmentType: {
+    DEVELOPMENT: 'blue',
+    STAGING: 'orange',
+    PRODUCTION: 'red',
+  } satisfies Record<EnvironmentType, string>,
+  apiKeyStatus: {
+    ACTIVE: 'success',
+    REVOKED: 'default',
+  } satisfies Record<ApiKeyStatus, string>,
 } as const;
