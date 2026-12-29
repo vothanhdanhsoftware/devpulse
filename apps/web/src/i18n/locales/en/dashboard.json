@@ -1,0 +1,17 @@
+{
+  "header": {
+    "greeting": "Welcome back, {{name}}",
+    "currentWorkspace": "Current workspace",
+    "manageMembersButton": "Manage members"
+  },
+  "stats": {
+    "activeMonitors": "Active Monitors",
+    "overallUptime": "Overall Uptime (24h)",
+    "openIncidents": "Open Incidents",
+    "avgResponseTime": "Avg Response Time"
+  },
+  "onboarding": {
+    "defaultEnvsTitle": "Default Environments per Project (Week 4)",
+    "roadmapNote": "Week 3 (Auth, Workspace & Member RBAC) is complete. Next up (Week 4): Project, Environment & API Key Management."
+  }
+}

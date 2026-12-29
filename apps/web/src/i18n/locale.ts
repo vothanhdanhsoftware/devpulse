@@ -1,16 +1,7 @@
 import type { LocalizedMessage, SupportedLocale } from '@devpulse/shared-types';
 import { STORAGE_KEYS } from '../configs/storage';
-import type { Dictionary, TranslationKey } from './i18n.types';
-import { en } from './locales/en';
-import { vi } from './locales/vi';
 
 export const DEFAULT_LOCALE: SupportedLocale = 'vi';
-
-export const DICTIONARIES: Record<SupportedLocale, Dictionary> = { vi, en };
-
-export function translate(locale: SupportedLocale, key: TranslationKey): string {
-  return DICTIONARIES[locale][key] ?? DICTIONARIES[DEFAULT_LOCALE][key];
-}
 
 export function getCurrentLocale(): SupportedLocale {
   const saved = localStorage.getItem(STORAGE_KEYS.LOCALE);

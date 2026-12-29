@@ -124,8 +124,8 @@ src/
 ├── components/    # Component dùng chung (language-switcher, workspace-switcher...)
 │   └── ui/        # Lớp bọc Ant Design: avatar.tsx, button.tsx, table.tsx... (+ index.ts)
 ├── configs/       # colors.ts (NGUỒN MÀU DUY NHẤT), theme.ts, env.ts, routes.ts, storage.ts
-├── hooks/         # use-auth.ts, use-locale.ts, use-health.ts...
-├── i18n/          # Text giao diện: locales/{vi,en}/*.ts + locale helpers + antd locale
+├── hooks/         # use-auth.ts, use-locale.ts, use-health.ts, useTranslation...
+├── i18n/          # i18next + react-i18next: locales/{vi,en}/*.json (nested JSON) + antd locale
 ├── layouts/       # auth-layout.tsx, main-layout.tsx
 ├── pages/         # Theo nghiệp vụ: auth/, dashboard/, workspace/...
 ├── provider/      # toast-provider.tsx (Sonner Toaster)...
@@ -159,7 +159,7 @@ Mỗi thư mục có `index.ts` chỉ để `export *` tổng hợp (barrel).
   - Dùng `useQuery` / `useMutation` trong `src/hooks/` hoặc page, tự động `invalidateQueries` khi mutation thành công (không tự quản lý `useEffect` + `useState` loading/fetch thủ công cho dữ liệu server).
 - **Form & Validation (`react-hook-form` + `@hookform/resolvers/zod`):**
   - Mọi form nhập liệu dùng `useForm` (`react-hook-form`) kết hợp `zodResolver` với schema từ `@devpulse/shared-validation` và component `FormField` trong `src/components/ui/form-field.tsx`.
-- **Text giao diện đa ngôn ngữ:** Thêm key vào `src/i18n/locales/vi/*.ts` và `en/*.ts` (file `en` bị ràng kiểu theo file `vi` nên thiếu key sẽ báo lỗi biên dịch), dùng qua `const { t } = useLocale()`.
+- **Text giao diện đa ngôn ngữ (`i18next` + `react-i18next`):** Khai báo dưới dạng **JSON phân cấp lồng nhau** trong `src/i18n/locales/vi/<namespace>.json` và `en/<namespace>.json` (hỗ trợ nội suy `{{variable}}`); `enResources` bị ràng kiểu theo `I18nResources` của `vi` nên thiếu key sẽ báo lỗi biên dịch. Sử dụng qua `const { t } = useTranslation('<namespace>')` → `t('login.title')`.
 - **Đường dẫn trang:** Dùng hằng `ROUTES` trong `configs/routes.ts`, không viết chuỗi path rời rạc.
 - **Toast Notification (`sonner`):** Dùng `<ToastProvider>` tại `src/provider/toast-provider.tsx` và gọi `toast.success(...)` / `toast.error(...)` import qua `src/components/ui` (không dùng `message` của Ant Design).
 - **Icons:** Dùng thống nhất **Lucide (`lucide-react`)** (không cài/trộn thêm `@ant-design/icons`).

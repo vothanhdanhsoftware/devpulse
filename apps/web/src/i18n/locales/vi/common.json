@@ -1,0 +1,14 @@
+{
+  "actions": {
+    "cancel": "Hủy",
+    "save": "Lưu thay đổi",
+    "delete": "Xóa"
+  },
+  "badges": {
+    "you": "Bạn",
+    "comingSoon": "Sắp ra mắt"
+  },
+  "errors": {
+    "invalidData": "Dữ liệu không hợp lệ"
+  }
+}

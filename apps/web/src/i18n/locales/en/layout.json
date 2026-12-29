@@ -1,0 +1,16 @@
+{
+  "menu": {
+    "overview": "Overview",
+    "workspaceMembers": "Workspace & Members",
+    "projects": "Projects",
+    "apiKeys": "API Keys",
+    "monitors": "Uptime Monitors",
+    "incidents": "Incidents",
+    "alertRules": "Alert Rules"
+  },
+  "header": {
+    "toggleSidebar": "Toggle sidebar",
+    "notifications": "Notifications",
+    "noNotifications": "No notifications yet"
+  }
+}

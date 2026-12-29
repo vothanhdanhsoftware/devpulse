@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { loginSchema, type LoginInput } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../../apis';
 import {
-  Alert,
   Button,
   Form,
   FormField,
@@ -16,12 +15,12 @@ import {
   toast,
 } from '../../components/ui';
 import { ROUTES } from '../../configs';
-import { useAuth, useLocale } from '../../hooks';
+import { useAuth, useTranslation } from '../../hooks';
 import { AuthLayout } from '../../layouts';
 
 export function LoginPage() {
   const { login } = useAuth();
-  const { t } = useLocale();
+  const { t } = useTranslation('auth');
   const navigate = useNavigate();
 
   const { control, handleSubmit } = useForm<LoginInput>({
@@ -35,8 +34,11 @@ export function LoginPage() {
   const loginMutation = useMutation({
     mutationFn: (payload: LoginInput) => login(payload),
     onSuccess: () => {
-      toast.success(t('auth.login.success'));
+      toast.success(t('login.toastSuccess'));
       navigate(ROUTES.DASHBOARD, { replace: true });
+    },
+    onError: (error) => {
+      toast.error(extractApiErrorMessage(error, t('login.toastFailed')));
     },
   });
 
@@ -44,25 +46,19 @@ export function LoginPage() {
     loginMutation.mutate(values);
   });
 
-  const errorMsg = loginMutation.error
-    ? extractApiErrorMessage(loginMutation.error, t('auth.login.failed'))
-    : null;
-
   return (
-    <AuthLayout title={t('auth.login.title')} subtitle={t('auth.login.subtitle')}>
-      {errorMsg && <Alert type="error" showIcon message={errorMsg} className="mb-4" />}
-
+    <AuthLayout title={t('login.title')} subtitle={t('login.subtitle')}>
       <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>
         <FormField
           control={control}
           name="email"
-          label={t('auth.field.email')}
+          label={t('login.email')}
           render={(field) => (
             <Input
               {...field}
               size="large"
               prefix={<Mail size={16} className="text-muted" />}
-              placeholder={t('auth.field.emailPlaceholder')}
+              placeholder={t('login.emailPlaceholder')}
               autoComplete="email"
             />
           )}
@@ -71,13 +67,13 @@ export function LoginPage() {
         <FormField
           control={control}
           name="password"
-          label={t('auth.field.password')}
+          label={t('login.password')}
           render={(field) => (
             <PasswordInput
               {...field}
               size="large"
               prefix={<Lock size={16} className="text-muted" />}
-              placeholder="••••••••"
+              placeholder={t('login.passwordPlaceholder')}
               autoComplete="current-password"
             />
           )}
@@ -91,14 +87,14 @@ export function LoginPage() {
           loading={loginMutation.isPending}
           className="mt-2"
         >
-          {t('auth.login.submit')}
+          {t('login.submitButton')}
         </Button>
       </Form>
 
       <div className="mt-5 text-center">
         <Text type="secondary">
-          {t('auth.login.noAccount')}{' '}
-          <Link to={ROUTES.REGISTER}>{t('auth.login.registerLink')}</Link>
+          {t('login.noAccount')}{' '}
+          <Link to={ROUTES.REGISTER}>{t('login.registerLink')}</Link>
         </Text>
       </div>
     </AuthLayout>

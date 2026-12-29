@@ -6,10 +6,9 @@ import { appTheme } from '../configs/theme';
 import {
   ANTD_LOCALES,
   getCurrentLocale,
+  i18n,
   setStoredLocale,
-  translate,
   type LocaleContextValue,
-  type TranslationKey,
 } from '../i18n';
 
 export const LocaleContext = createContext<LocaleContextValue | undefined>(undefined);
@@ -19,6 +18,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback((next: SupportedLocale) => {
     setStoredLocale(next);
+    void i18n.changeLanguage(next);
     setLocaleState(next);
   }, []);
 
@@ -27,11 +27,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     [locale],
   );
 
-  const t = useCallback((key: TranslationKey) => translate(locale, key), [locale]);
-
   const value = useMemo<LocaleContextValue>(
-    () => ({ locale, setLocale, pickText, t }),
-    [locale, setLocale, pickText, t],
+    () => ({ locale, setLocale, pickText }),
+    [locale, setLocale, pickText],
   );
 
   return (

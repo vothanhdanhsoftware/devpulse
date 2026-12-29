@@ -7,12 +7,12 @@ import {
   type CreateWorkspaceInput,
 } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../apis';
-import { useAuth, useCreateWorkspaceMutation, useLocale } from '../hooks';
+import { useAuth, useCreateWorkspaceMutation, useTranslation } from '../hooks';
 import { Button, Form, FormField, Input, Modal, Select, Space, Tag, toast } from './ui';
 
 export function WorkspaceSwitcher() {
-  const { workspaces, currentWorkspace, selectWorkspace, refreshAccount } = useAuth();
-  const { t } = useLocale();
+  const { workspaces, currentWorkspace, selectWorkspace } = useAuth();
+  const { t } = useTranslation(['workspace', 'common']);
   const [modalOpen, setModalOpen] = useState(false);
 
   const createWorkspaceMutation = useCreateWorkspaceMutation();
@@ -28,20 +28,19 @@ export function WorkspaceSwitcher() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       const created = await createWorkspaceMutation.mutateAsync(values);
-      await refreshAccount();
       selectWorkspace(created.id);
-      toast.success(`${t('workspace.switcher.createSuccess')}: "${created.name}"`);
+      toast.success(t('switcher.toastCreateSuccess', { name: created.name }));
       setModalOpen(false);
       reset();
     } catch (error) {
-      toast.error(extractApiErrorMessage(error, t('workspace.switcher.createFailed')));
+      toast.error(extractApiErrorMessage(error, t('switcher.toastCreateFailed')));
     }
   });
 
   return (
     <>
       <Space size={8}>
-        <Building2 size={16} className="text-subtle" />
+        {/* <Building2 size={16} className="text-subtle" /> */}
         <Select<string>
           value={currentWorkspace?.id}
           onChange={selectWorkspace}
@@ -60,14 +59,14 @@ export function WorkspaceSwitcher() {
           size="small"
           icon={<Plus size={14} />}
           onClick={() => setModalOpen(true)}
-          title={t('workspace.switcher.createTitle')}
+          title={t('switcher.createModalTitle')}
         >
-          {t('workspace.switcher.newButton')}
+          {t('switcher.newButton')}
         </Button>
       </Space>
 
       <Modal
-        title={t('workspace.switcher.createTitle')}
+        title={t('switcher.createModalTitle')}
         open={modalOpen}
         onCancel={() => {
           setModalOpen(false);
@@ -75,24 +74,24 @@ export function WorkspaceSwitcher() {
         }}
         onOk={() => void onSubmit()}
         confirmLoading={createWorkspaceMutation.isPending}
-        okText={t('workspace.switcher.createOk')}
-        cancelText={t('common.cancel')}
+        okText={t('switcher.createButton')}
+        cancelText={t('common:actions.cancel')}
       >
         <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>
           <FormField
             control={control}
             name="name"
-            label={t('workspace.switcher.nameLabel')}
+            label={t('switcher.nameLabel')}
             render={(field) => (
-              <Input {...field} placeholder={t('workspace.switcher.namePlaceholder')} />
+              <Input {...field} placeholder={t('switcher.namePlaceholder')} />
             )}
           />
 
           <FormField
             control={control}
             name="slug"
-            label={t('workspace.switcher.slugLabel')}
-            extra={t('workspace.switcher.slugExtra')}
+            label={t('switcher.slugLabel')}
+            extra={t('switcher.slugHint')}
             render={(field) => (
               <Input
                 name={field.name}
@@ -100,7 +99,7 @@ export function WorkspaceSwitcher() {
                 onBlur={field.onBlur}
                 value={field.value ?? ''}
                 onChange={(e) => field.onChange(e.target.value || undefined)}
-                placeholder="freelance-projects"
+                placeholder={t('switcher.slugPlaceholder')}
               />
             )}
           />

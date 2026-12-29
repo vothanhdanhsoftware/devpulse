@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { registerSchema, type RegisterInput } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../../apis';
 import {
-  Alert,
   Button,
   Form,
   FormField,
@@ -16,12 +15,12 @@ import {
   toast,
 } from '../../components/ui';
 import { ROUTES } from '../../configs';
-import { useAuth, useLocale } from '../../hooks';
+import { useAuth, useTranslation } from '../../hooks';
 import { AuthLayout } from '../../layouts';
 
 export function RegisterPage() {
   const { register } = useAuth();
-  const { t } = useLocale();
+  const { t } = useTranslation('auth');
   const navigate = useNavigate();
 
   const { control, handleSubmit } = useForm<RegisterInput>({
@@ -37,8 +36,11 @@ export function RegisterPage() {
   const registerMutation = useMutation({
     mutationFn: (payload: RegisterInput) => register(payload),
     onSuccess: () => {
-      toast.success(t('auth.register.success'));
+      toast.success(t('register.toastSuccess'));
       navigate(ROUTES.DASHBOARD, { replace: true });
+    },
+    onError: (error) => {
+      toast.error(extractApiErrorMessage(error, t('register.toastFailed')));
     },
   });
 
@@ -46,25 +48,19 @@ export function RegisterPage() {
     registerMutation.mutate(values);
   });
 
-  const errorMsg = registerMutation.error
-    ? extractApiErrorMessage(registerMutation.error, t('auth.register.failed'))
-    : null;
-
   return (
-    <AuthLayout title={t('auth.register.title')} subtitle={t('auth.register.subtitle')}>
-      {errorMsg && <Alert type="error" showIcon message={errorMsg} className="mb-4" />}
-
+    <AuthLayout title={t('register.title')} subtitle={t('register.subtitle')}>
       <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>
         <FormField
           control={control}
           name="fullName"
-          label={t('auth.field.fullName')}
+          label={t('register.fullName')}
           render={(field) => (
             <Input
               {...field}
               size="large"
               prefix={<User size={16} className="text-muted" />}
-              placeholder={t('auth.field.fullNamePlaceholder')}
+              placeholder={t('register.fullNamePlaceholder')}
               autoComplete="name"
             />
           )}
@@ -73,13 +69,13 @@ export function RegisterPage() {
         <FormField
           control={control}
           name="email"
-          label={t('auth.field.email')}
+          label={t('register.email')}
           render={(field) => (
             <Input
               {...field}
               size="large"
               prefix={<Mail size={16} className="text-muted" />}
-              placeholder={t('auth.field.emailPlaceholder')}
+              placeholder={t('register.emailPlaceholder')}
               autoComplete="email"
             />
           )}
@@ -88,13 +84,13 @@ export function RegisterPage() {
         <FormField
           control={control}
           name="password"
-          label={t('auth.field.password')}
+          label={t('register.password')}
           render={(field) => (
             <PasswordInput
               {...field}
               size="large"
               prefix={<Lock size={16} className="text-muted" />}
-              placeholder={t('auth.field.passwordMinPlaceholder')}
+              placeholder={t('register.passwordPlaceholder')}
               autoComplete="new-password"
             />
           )}
@@ -103,7 +99,7 @@ export function RegisterPage() {
         <FormField
           control={control}
           name="workspaceName"
-          label={t('auth.field.workspaceOptional')}
+          label={t('register.workspaceName')}
           render={(field) => (
             <Input
               name={field.name}
@@ -113,7 +109,7 @@ export function RegisterPage() {
               onChange={(e) => field.onChange(e.target.value || undefined)}
               size="large"
               prefix={<Building2 size={16} className="text-muted" />}
-              placeholder={t('auth.field.workspacePlaceholder')}
+              placeholder={t('register.workspaceNamePlaceholder')}
             />
           )}
         />
@@ -126,14 +122,14 @@ export function RegisterPage() {
           loading={registerMutation.isPending}
           className="mt-2"
         >
-          {t('auth.register.submit')}
+          {t('register.submitButton')}
         </Button>
       </Form>
 
       <div className="mt-5 text-center">
         <Text type="secondary">
-          {t('auth.register.hasAccount')}{' '}
-          <Link to={ROUTES.LOGIN}>{t('auth.register.loginLink')}</Link>
+          {t('register.hasAccount')}{' '}
+          <Link to={ROUTES.LOGIN}>{t('register.loginLink')}</Link>
         </Text>
       </div>
     </AuthLayout>

@@ -36,6 +36,7 @@ import {
   useAuth,
   useLocale,
   useRemoveWorkspaceMemberMutation,
+  useTranslation,
   useUpdateWorkspaceMemberRoleMutation,
   useUpdateWorkspaceMutation,
   useWorkspaceMembersQuery,
@@ -44,8 +45,9 @@ import {
 type AssignableRole = Exclude<WorkspaceRole, 'OWNER'>;
 
 export function WorkspaceMembersPage() {
-  const { currentWorkspace, user, refreshAccount } = useAuth();
-  const { t, locale } = useLocale();
+  const { currentWorkspace, user } = useAuth();
+  const { locale } = useLocale();
+  const { t } = useTranslation(['workspace', 'common']);
 
   const [inviteOpen, setInviteOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
@@ -79,22 +81,21 @@ export function WorkspaceMembersPage() {
   const onInviteSubmit = inviteForm.handleSubmit(async (values) => {
     try {
       await addMemberMutation.mutateAsync(values);
-      toast.success(t('workspace.members.addSuccess'));
+      toast.success(t('members.toast.addSuccess'));
       setInviteOpen(false);
       inviteForm.reset({ email: '', role: 'MEMBER' });
     } catch (error) {
-      toast.error(extractApiErrorMessage(error, t('workspace.members.addFailed')));
+      toast.error(extractApiErrorMessage(error, t('members.toast.addFailed')));
     }
   });
 
   const onRenameSubmit = renameForm.handleSubmit(async (values) => {
     try {
       await updateWorkspaceMutation.mutateAsync(values);
-      await refreshAccount();
-      toast.success(t('workspace.rename.success'));
+      toast.success(t('rename.toastSuccess'));
       setRenameOpen(false);
     } catch (error) {
-      toast.error(extractApiErrorMessage(error, t('workspace.rename.failed')));
+      toast.error(extractApiErrorMessage(error, t('rename.toastFailed')));
     }
   });
 
@@ -108,19 +109,22 @@ export function WorkspaceMembersPage() {
         payload: { role: nextRole },
       });
       toast.success(
-        `${t('workspace.members.roleUpdateSuccess')}: ${member.fullName} → ${nextRole}`,
+        t('members.toast.roleUpdateSuccess', {
+          name: member.fullName,
+          role: nextRole,
+        }),
       );
     } catch (error) {
-      toast.error(extractApiErrorMessage(error, t('workspace.members.roleUpdateFailed')));
+      toast.error(extractApiErrorMessage(error, t('members.toast.roleUpdateFailed')));
     }
   };
 
   const handleRemoveMember = async (member: WorkspaceMemberItem) => {
     try {
       await removeMemberMutation.mutateAsync(member.id);
-      toast.success(t('workspace.members.removeSuccess'));
+      toast.success(t('members.toast.removeSuccess'));
     } catch (error) {
-      toast.error(extractApiErrorMessage(error, t('workspace.members.removeFailed')));
+      toast.error(extractApiErrorMessage(error, t('members.toast.removeFailed')));
     }
   };
 
@@ -133,7 +137,7 @@ export function WorkspaceMembersPage() {
 
   const columns: TableColumnsType<WorkspaceMemberItem> = [
     {
-      title: t('workspace.members.colMember'),
+      title: t('members.columns.member'),
       key: 'user',
       render: (_, record) => (
         <div>
@@ -141,7 +145,7 @@ export function WorkspaceMembersPage() {
             {record.fullName}{' '}
             {record.userId === user?.id && (
               <Tag color={TAG_COLORS.me} className="!ml-1.5">
-                {t('common.you')}
+                {t('common:badges.you')}
               </Tag>
             )}
           </div>
@@ -152,7 +156,7 @@ export function WorkspaceMembersPage() {
       ),
     },
     {
-      title: t('workspace.members.colRole'),
+      title: t('members.columns.role'),
       key: 'role',
       width: 200,
       render: (_, record) => {
@@ -183,7 +187,7 @@ export function WorkspaceMembersPage() {
       },
     },
     {
-      title: t('workspace.members.colJoinedAt'),
+      title: t('members.columns.joinedAt'),
       dataIndex: 'createdAt',
       key: 'createdAt',
       width: 180,
@@ -191,20 +195,20 @@ export function WorkspaceMembersPage() {
         new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN'),
     },
     {
-      title: t('workspace.members.colActions'),
+      title: t('members.columns.actions'),
       key: 'actions',
       width: 120,
       render: (_, record) =>
         canModifyTarget(record) ? (
           <Popconfirm
-            title={t('workspace.members.confirmRemove')}
-            okText={t('common.delete')}
-            cancelText={t('common.cancel')}
+            title={t('members.confirmRemove')}
+            okText={t('common:actions.delete')}
+            cancelText={t('common:actions.cancel')}
             okButtonProps={{ danger: true }}
             onConfirm={() => void handleRemoveMember(record)}
           >
             <Button danger type="text" size="small" icon={<Trash2 size={15} />}>
-              {t('common.delete')}
+              {t('common:actions.delete')}
             </Button>
           </Popconfirm>
         ) : null,
@@ -220,7 +224,7 @@ export function WorkspaceMembersPage() {
   return (
     <Space direction="vertical" size={16} className="w-full">
       <Card
-        title={t('workspace.info.title')}
+        title={t('info.title')}
         extra={
           canManageWorkspace && (
             <Button
@@ -231,19 +235,19 @@ export function WorkspaceMembersPage() {
                 setRenameOpen(true);
               }}
             >
-              {t('workspace.info.renameButton')}
+              {t('info.renameButton')}
             </Button>
           )
         }
       >
         <Descriptions column={{ xs: 1, sm: 3 }} size="small">
-          <DescriptionsItem label={t('workspace.switcher.nameLabel')}>
+          <DescriptionsItem label={t('info.nameLabel')}>
             <strong>{currentWorkspace.name}</strong>
           </DescriptionsItem>
-          <DescriptionsItem label={t('workspace.info.slug')}>
+          <DescriptionsItem label={t('info.slugLabel')}>
             <code>{currentWorkspace.slug}</code>
           </DescriptionsItem>
-          <DescriptionsItem label={t('workspace.info.yourRole')}>
+          <DescriptionsItem label={t('info.yourRoleLabel')}>
             <Tag color={TAG_COLORS.role[callerRole]}>{callerRole}</Tag>
           </DescriptionsItem>
         </Descriptions>
@@ -253,7 +257,7 @@ export function WorkspaceMembersPage() {
         title={
           <Space>
             <Title level={5} className="!m-0">
-              {t('workspace.members.title')} ({members.length})
+              {t('members.title', { count: members.length })}
             </Title>
           </Space>
         }
@@ -264,7 +268,7 @@ export function WorkspaceMembersPage() {
               icon={<UserPlus size={16} />}
               onClick={() => setInviteOpen(true)}
             >
-              {t('workspace.members.addButton')}
+              {t('members.addButton')}
             </Button>
           )
         }
@@ -279,7 +283,7 @@ export function WorkspaceMembersPage() {
       </Card>
 
       <Modal
-        title={t('workspace.members.addModalTitle')}
+        title={t('members.addModal.title')}
         open={inviteOpen}
         onCancel={() => {
           setInviteOpen(false);
@@ -287,21 +291,23 @@ export function WorkspaceMembersPage() {
         }}
         onOk={() => void onInviteSubmit()}
         confirmLoading={addMemberMutation.isPending}
-        okText={t('workspace.members.addButton')}
-        cancelText={t('common.cancel')}
+        okText={t('members.addButton')}
+        cancelText={t('common:actions.cancel')}
       >
         <Form layout="vertical" onSubmitCapture={(e) => void onInviteSubmit(e)}>
           <FormField
             control={inviteForm.control}
             name="email"
-            label={t('workspace.members.emailLabel')}
-            render={(field) => <Input {...field} placeholder="teammate@company.com" />}
+            label={t('members.addModal.emailLabel')}
+            render={(field) => (
+              <Input {...field} placeholder={t('members.addModal.emailPlaceholder')} />
+            )}
           />
 
           <FormField
             control={inviteForm.control}
             name="role"
-            label={t('workspace.members.roleLabel')}
+            label={t('members.addModal.roleLabel')}
             render={(field) => (
               <Select
                 value={field.value}
@@ -309,10 +315,21 @@ export function WorkspaceMembersPage() {
                 onBlur={field.onBlur}
                 options={[
                   ...(callerRole === 'OWNER'
-                    ? [{ value: 'ADMIN', label: t('workspace.members.roleAdminDesc') }]
+                    ? [
+                        {
+                          value: 'ADMIN',
+                          label: t('members.addModal.roles.admin'),
+                        },
+                      ]
                     : []),
-                  { value: 'MEMBER', label: t('workspace.members.roleMemberDesc') },
-                  { value: 'VIEWER', label: t('workspace.members.roleViewerDesc') },
+                  {
+                    value: 'MEMBER',
+                    label: t('members.addModal.roles.member'),
+                  },
+                  {
+                    value: 'VIEWER',
+                    label: t('members.addModal.roles.viewer'),
+                  },
                 ]}
               />
             )}
@@ -321,19 +338,19 @@ export function WorkspaceMembersPage() {
       </Modal>
 
       <Modal
-        title={t('workspace.rename.modalTitle')}
+        title={t('rename.modalTitle')}
         open={renameOpen}
         onCancel={() => setRenameOpen(false)}
         onOk={() => void onRenameSubmit()}
         confirmLoading={updateWorkspaceMutation.isPending}
-        okText={t('common.save')}
-        cancelText={t('common.cancel')}
+        okText={t('common:actions.save')}
+        cancelText={t('common:actions.cancel')}
       >
         <Form layout="vertical" onSubmitCapture={(e) => void onRenameSubmit(e)}>
           <FormField
             control={renameForm.control}
             name="name"
-            label={t('workspace.rename.newNameLabel')}
+            label={t('rename.newNameLabel')}
             render={(field) => <Input {...field} />}
           />
         </Form>

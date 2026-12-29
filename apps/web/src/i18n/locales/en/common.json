@@ -1,0 +1,14 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "delete": "Remove"
+  },
+  "badges": {
+    "you": "You",
+    "comingSoon": "Coming soon"
+  },
+  "errors": {
+    "invalidData": "Invalid input data"
+  }
+}

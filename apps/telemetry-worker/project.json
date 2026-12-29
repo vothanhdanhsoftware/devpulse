@@ -6,7 +6,7 @@
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsx watch --tsconfig apps/telemetry-worker/tsconfig.json apps/telemetry-worker/src/main.ts"
+        "command": "node scripts/dev-nest.mjs telemetry-worker"
       }
     },
     "build": {

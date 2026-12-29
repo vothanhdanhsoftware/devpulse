@@ -7,7 +7,7 @@ import type { WorkspaceRole } from '@devpulse/shared-types';
  * - `applyThemeCssVariables()` đẩy các màu này thành CSS variable (`--dp-*`) cho CSS thuần.
  */
 export const COLORS = {
-  primary: '#2563eb',
+  primary: '#4E61F6',
   success: '#16a34a',
   warning: '#f59e0b',
   error: '#dc2626',
@@ -24,15 +24,21 @@ export const COLORS = {
   background: {
     layout: '#f5f7fa',
     container: '#ffffff',
-    sider: '#0f172a',
+    sider: '#ffffff',
     authFrom: '#0f172a',
     authTo: '#1e293b',
+  },
+
+  menu: {
+    itemHoverBg: '#EEF1FF',
+    itemSelectedBg: '#DFE4FE',
+    itemActiveBg: '#CFD7FD',
   },
 
   border: '#e2e8f0',
 
   brand: {
-    accent: '#60a5fa',
+    accent: '#4E61F6',
   },
 } as const;
 

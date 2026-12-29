@@ -1,0 +1,17 @@
+{
+  "header": {
+    "greeting": "Xin chào, {{name}}",
+    "currentWorkspace": "Workspace hiện tại",
+    "manageMembersButton": "Quản lý thành viên"
+  },
+  "stats": {
+    "activeMonitors": "Active Monitors",
+    "overallUptime": "Overall Uptime (24h)",
+    "openIncidents": "Open Incidents",
+    "avgResponseTime": "Avg Response Time"
+  },
+  "onboarding": {
+    "defaultEnvsTitle": "Môi trường mặc định cho mỗi Project (Tuần 4)",
+    "roadmapNote": "Tuần 3 (Auth, Workspace & Member RBAC) đã hoàn tất. Bước tiếp theo (Tuần 4): xây dựng Project, Environment & API Key Management."
+  }
+}
