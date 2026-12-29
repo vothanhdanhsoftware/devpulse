@@ -1,0 +1,13 @@
+{
+  "name": "shared-utils",
+  "projectType": "library",
+  "sourceRoot": "shared/shared-utils/src",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p shared/shared-utils/tsconfig.json --noEmit"
+      }
+    }
+  }
+}

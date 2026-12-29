@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@devpulse/shared-types": ["shared/shared-types/src/index.ts"],
+      "@devpulse/shared-constants": ["shared/shared-constants/src/index.ts"],
+      "@devpulse/shared-utils": ["shared/shared-utils/src/index.ts"],
+      "@devpulse/shared-validation": ["shared/shared-validation/src/index.ts"]
+    }
+  }
+}

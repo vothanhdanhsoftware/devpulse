@@ -1,0 +1,13 @@
+{
+  "name": "shared-validation",
+  "projectType": "library",
+  "sourceRoot": "shared/shared-validation/src",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p shared/shared-validation/tsconfig.json --noEmit"
+      }
+    }
+  }
+}

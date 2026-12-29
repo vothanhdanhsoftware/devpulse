@@ -1,0 +1,13 @@
+{
+  "name": "shared-constants",
+  "projectType": "library",
+  "sourceRoot": "shared/shared-constants/src",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p shared/shared-constants/tsconfig.json --noEmit"
+      }
+    }
+  }
+}

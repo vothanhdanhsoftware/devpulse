@@ -1,0 +1,25 @@
+{
+  "name": "monitor-worker",
+  "projectType": "application",
+  "sourceRoot": "apps/monitor-worker/src",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx watch --tsconfig apps/monitor-worker/tsconfig.json apps/monitor-worker/src/main.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/monitor-worker/tsconfig.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/monitor-worker/tsconfig.json --noEmit"
+      }
+    }
+  }
+}

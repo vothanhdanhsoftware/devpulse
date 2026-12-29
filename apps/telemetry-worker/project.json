@@ -1,0 +1,25 @@
+{
+  "name": "telemetry-worker",
+  "projectType": "application",
+  "sourceRoot": "apps/telemetry-worker/src",
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx watch --tsconfig apps/telemetry-worker/tsconfig.json apps/telemetry-worker/src/main.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/telemetry-worker/tsconfig.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/telemetry-worker/tsconfig.json --noEmit"
+      }
+    }
+  }
+}
