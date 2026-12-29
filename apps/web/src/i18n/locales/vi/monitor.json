@@ -1,0 +1,100 @@
+{
+  "title": "Monitors",
+  "subtitle": "Giám sát Uptime, tốc độ phản hồi và trạng thái hoạt động của các endpoint theo thời gian thực",
+  "createButton": "Tạo Monitor",
+  "searchPlaceholder": "Tìm theo tên monitor hoặc URL...",
+  "filterAllProjects": "Tất cả Project",
+  "filterAllStatuses": "Tất cả trạng thái",
+  "empty": "Chưa có Monitor nào trong Workspace này",
+  "emptyFiltered": "Không tìm thấy Monitor nào khớp với bộ lọc hiện tại",
+  "noProjectHint": "Hãy tạo ít nhất một Project trước khi thêm Monitor",
+  "neverChecked": "Chưa kiểm tra",
+  "summary": {
+    "totalMonitors": "Tổng Monitor",
+    "upMonitors": "Đang hoạt động (UP)",
+    "downMonitors": "Sự cố (DOWN)",
+    "pausedMonitors": "Tạm dừng / Chờ"
+  },
+  "filters": {
+    "reset": "Xóa bộ lọc",
+    "result": "Hiển thị {{count}} / {{total}} Monitor"
+  },
+  "status": {
+    "UP": "UP",
+    "DOWN": "DOWN",
+    "DEGRADED": "Chậm",
+    "PAUSED": "Tạm dừng",
+    "PENDING": "Đang chờ"
+  },
+  "intervals": {
+    "30": "Mỗi 30 giây",
+    "60": "Mỗi 1 phút",
+    "300": "Mỗi 5 phút",
+    "600": "Mỗi 10 phút",
+    "custom": "Mỗi {{seconds}} giây"
+  },
+  "columns": {
+    "name": "Monitor",
+    "scope": "Project / Môi trường",
+    "status": "Trạng thái",
+    "interval": "Chu kỳ",
+    "latency": "Phản hồi",
+    "lastChecked": "Kiểm tra gần nhất",
+    "actions": "Thao tác"
+  },
+  "actions": {
+    "more": "Thao tác khác",
+    "viewDetail": "Xem chi tiết",
+    "pause": "Tạm dừng",
+    "resume": "Kích hoạt lại",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "copyUrl": "Sao chép URL",
+    "copiedUrl": "Đã sao chép URL",
+    "deleteTitle": "Xóa Monitor \"{{name}}\"?",
+    "confirmDelete": "Xóa Monitor này sẽ xóa toàn bộ lịch sử kiểm tra và Incident liên quan. Bạn chắc chắn?"
+  },
+  "modal": {
+    "createTitle": "Tạo Monitor mới",
+    "editTitle": "Cập nhật Monitor",
+    "nameLabel": "Tên Monitor",
+    "namePlaceholder": "Ví dụ: Smart HACCP Health Check",
+    "projectLabel": "Project",
+    "projectPlaceholder": "Chọn Project",
+    "environmentLabel": "Môi trường",
+    "environmentPlaceholder": "Chọn Environment",
+    "methodLabel": "HTTP Method",
+    "urlLabel": "URL cần giám sát",
+    "urlPlaceholder": "https://api.example.com/health",
+    "intervalLabel": "Chu kỳ kiểm tra",
+    "timeoutLabel": "Timeout (ms)",
+    "expectedStatusLabel": "HTTP Status kỳ vọng",
+    "failureThresholdLabel": "Ngưỡng lỗi liên tiếp"
+  },
+  "drawer": {
+    "title": "Chi tiết Monitor — {{name}}",
+    "configTitle": "Cấu hình kiểm tra",
+    "checksTitle": "Lịch sử kiểm tra gần nhất ({{count}})",
+    "emptyChecks": "Chưa có lượt kiểm tra nào. Monitor Worker sẽ ghi nhận kết quả tại đây.",
+    "checkColumns": {
+      "time": "Thời điểm",
+      "result": "Kết quả",
+      "statusCode": "HTTP Status",
+      "latency": "Latency",
+      "error": "Ghi chú / Lỗi"
+    }
+  },
+  "toast": {
+    "createSuccess": "Đã tạo Monitor \"{{name}}\"",
+    "createFailed": "Không thể tạo Monitor",
+    "updateSuccess": "Đã cập nhật Monitor",
+    "updateFailed": "Không thể cập nhật Monitor",
+    "deleteSuccess": "Đã xóa Monitor",
+    "deleteFailed": "Không thể xóa Monitor",
+    "pauseSuccess": "Đã tạm dừng Monitor",
+    "resumeSuccess": "Đã kích hoạt lại Monitor",
+    "toggleFailed": "Không thể thay đổi trạng thái Monitor",
+    "copySuccess": "Đã sao chép \"{{value}}\"",
+    "copyFailed": "Không thể sao chép vào clipboard"
+  }
+}

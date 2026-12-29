@@ -1,6 +1,8 @@
 import type {
-  EnvironmentType,
   ApiKeyStatus,
+  EnvironmentType,
+  HttpMethod,
+  MonitorStatus,
   WorkspaceRole,
 } from '@devpulse/shared-types';
 
@@ -69,4 +71,19 @@ export const TAG_COLORS = {
     ACTIVE: 'success',
     REVOKED: 'default',
   } satisfies Record<ApiKeyStatus, string>,
+  monitorStatus: {
+    UP: 'success',
+    DOWN: 'error',
+    DEGRADED: 'warning',
+    PAUSED: 'default',
+    PENDING: 'processing',
+  } satisfies Record<MonitorStatus, string>,
+  httpMethod: {
+    GET: 'blue',
+    POST: 'green',
+    PUT: 'orange',
+    PATCH: 'gold',
+    DELETE: 'red',
+    HEAD: 'purple',
+  } satisfies Record<HttpMethod, string>,
 } as const;
