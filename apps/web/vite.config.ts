@@ -6,6 +6,9 @@ const rootDir = path.resolve(__dirname, '../..');
 
 export default defineConfig({
   plugins: [react()],
+  css: {
+    postcss: path.resolve(__dirname, 'postcss.config.cjs'),
+  },
   resolve: {
     alias: {
       '@devpulse/shared-types': path.resolve(rootDir, 'shared/shared-types/src/index.ts'),

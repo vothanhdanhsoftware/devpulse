@@ -1,14 +1,14 @@
-import { Segmented, Space } from 'antd';
 import { Globe } from 'lucide-react';
 import type { SupportedLocale } from '@devpulse/shared-types';
-import { useLocale } from '../lib/locale-context';
+import { useLocale } from '../hooks';
+import { Segmented, Space } from './ui';
 
 export function LanguageSwitcher() {
   const { locale, setLocale } = useLocale();
 
   return (
     <Space size={6}>
-      <Globe size={15} color="#64748b" />
+      <Globe size={15} className="text-subtle" />
       <Segmented<SupportedLocale>
         size="small"
         value={locale}

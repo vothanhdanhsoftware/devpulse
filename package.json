@@ -23,12 +23,14 @@
     "docker:logs": "docker compose -f infrastructure/docker/docker-compose.yml logs -f"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.0.1",
     "@nestjs/common": "^10.4.15",
     "@nestjs/config": "^3.3.0",
     "@nestjs/core": "^10.4.15",
     "@nestjs/jwt": "^10.2.0",
     "@nestjs/platform-express": "^10.4.15",
     "@prisma/client": "^6.2.1",
+    "@tanstack/react-query": "^5.62.0",
     "antd": "^5.23.0",
     "axios": "^1.7.9",
     "bcrypt": "^5.1.1",
@@ -38,9 +40,11 @@
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-hook-form": "^7.54.2",
     "react-router-dom": "^6.28.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "sonner": "^2.0.8",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -51,9 +55,12 @@
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
     "nx": "^20.3.2",
+    "postcss": "^8.4.49",
     "prettier": "^3.4.2",
     "prisma": "^6.2.1",
+    "tailwindcss": "^3.4.17",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
     "vite": "^6.0.7"

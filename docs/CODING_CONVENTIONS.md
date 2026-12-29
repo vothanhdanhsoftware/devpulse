@@ -116,28 +116,54 @@ modules/workspace/
 
 ## 5. Quy chuẩn Frontend (`apps/web`)
 
-### 5.1. Cấu trúc thư mục `apps/web/src/`
+### 5.1. Cấu trúc thư mục `apps/web/src/` (tổ chức theo tầng)
 
 ```text
 src/
-├── lib/                 # api-client.ts (Axios), helpers cấu hình
-├── layouts/             # AuthLayout, DashboardLayout
-├── routes/              # Router, ProtectedRoute
-├── components/          # UI component dùng chung giữa nhiều feature
-└── features/            # Chia theo nghiệp vụ (auth, workspace, project, monitor...)
-    └── auth/
-        ├── api/         # Hàm gọi apiClient (auth.api.ts)
-        ├── components/  # Component riêng của feature
-        ├── hooks/       # Custom hooks (use-auth.ts)
-        └── pages/       # Trang (login-page.tsx, register-page.tsx)
+├── apis/          # api-client.ts (Axios) + các hàm gọi API: auth.api.ts, workspace.api.ts...
+├── components/    # Component dùng chung (language-switcher, workspace-switcher...)
+│   └── ui/        # Lớp bọc Ant Design: avatar.tsx, button.tsx, table.tsx... (+ index.ts)
+├── configs/       # colors.ts (NGUỒN MÀU DUY NHẤT), theme.ts, env.ts, routes.ts, storage.ts
+├── hooks/         # use-auth.ts, use-locale.ts, use-health.ts...
+├── i18n/          # Text giao diện: locales/{vi,en}/*.ts + locale helpers + antd locale
+├── layouts/       # auth-layout.tsx, main-layout.tsx
+├── pages/         # Theo nghiệp vụ: auth/, dashboard/, workspace/...
+├── provider/      # toast-provider.tsx (Sonner Toaster)...
+├── routes/        # app-router.tsx, protected-route.tsx, guest-route.tsx
+├── stores/        # Provider + Context: auth.store.tsx, locale.store.tsx
+└── utils/         # Hàm tiện ích thuần browser
 ```
 
-### 5.2. UI, Icon & API Client
+Mỗi thư mục có `index.ts` chỉ để `export *` tổng hợp (barrel).
 
-- **UI Library:** Dùng **Ant Design (`antd`)** cho layout, form, table, modal, tag, notification.
+### 5.2. UI, Màu sắc, Icon & API Client
+
+- **UI Library:** Dùng **Ant Design (`antd`)** nhưng **chỉ import qua lớp bọc `src/components/ui/*`** (ví dụ `import { Button, Table } from '../components/ui'`). Không import trực tiếp từ `'antd'` trong page/component. Ngoại lệ duy nhất: `configs/theme.ts` và `i18n/antd-locale.ts`.
+- **Lớp bọc `components/ui`:** Mỗi component Ant Design là 1 file kebab-case, giữ nguyên props gốc để dễ tuỳ biến tập trung:
+  ```tsx
+  import { Avatar as AntAvatar } from 'antd';
+  import type { ComponentProps, ReactElement } from 'react';
+
+  export type AvatarProps = ComponentProps<typeof AntAvatar>;
+
+  export function Avatar(componentProps: AvatarProps): ReactElement {
+    return <AntAvatar {...componentProps} />;
+  }
+  ```
+  Component generic (`Form`, `Select`, `Table`, `Segmented`) giữ tham số generic. Cần thêm component mới của Ant Design thì tạo file bọc mới và export trong `components/ui/index.ts`.
+- **Màu sắc & Styling bằng Tailwind CSS (Cấm inline style):**
+  - Mọi màu định nghĩa duy nhất ở `src/configs/colors.ts` (`COLORS`, `TAG_COLORS`); `src/configs/theme.ts` map vào token/`components` của Ant Design và đẩy ra CSS variable `--dp-*`; `apps/web/tailwind.config.cjs` ánh xạ các class màu (`bg-primary`, `text-inverse`, `text-muted`, `border-border`…) trực tiếp vào `var(--dp-color-*)`.
+  - **Cấm tuyệt đối dùng inline `style={{ ... }}`** trên JSX/TSX và **cấm** hard-code mã màu (`#xxxxxx`) trong page/component/CSS — toàn bộ layout, spacing, typography dùng class **Tailwind CSS**.
+- **Data Fetching & State Server (`@tanstack/react-query`):**
+  - Cấu hình `queryClient` tại `src/configs/query-client.ts` và gom toàn bộ query key vào `QUERY_KEYS` tại `src/configs/query-keys.ts`.
+  - Dùng `useQuery` / `useMutation` trong `src/hooks/` hoặc page, tự động `invalidateQueries` khi mutation thành công (không tự quản lý `useEffect` + `useState` loading/fetch thủ công cho dữ liệu server).
+- **Form & Validation (`react-hook-form` + `@hookform/resolvers/zod`):**
+  - Mọi form nhập liệu dùng `useForm` (`react-hook-form`) kết hợp `zodResolver` với schema từ `@devpulse/shared-validation` và component `FormField` trong `src/components/ui/form-field.tsx`.
+- **Text giao diện đa ngôn ngữ:** Thêm key vào `src/i18n/locales/vi/*.ts` và `en/*.ts` (file `en` bị ràng kiểu theo file `vi` nên thiếu key sẽ báo lỗi biên dịch), dùng qua `const { t } = useLocale()`.
+- **Đường dẫn trang:** Dùng hằng `ROUTES` trong `configs/routes.ts`, không viết chuỗi path rời rạc.
+- **Toast Notification (`sonner`):** Dùng `<ToastProvider>` tại `src/provider/toast-provider.tsx` và gọi `toast.success(...)` / `toast.error(...)` import qua `src/components/ui` (không dùng `message` của Ant Design).
 - **Icons:** Dùng thống nhất **Lucide (`lucide-react`)** (không cài/trộn thêm `@ant-design/icons`).
-- **Kết nối API:** Mọi lời gọi HTTP **bắt buộc** đi qua `apiClient` (Axios) trong `src/lib/api-client.ts`, không dùng `fetch` rời rạc trong component.
-- **Validation:** Tái sử dụng schema từ `@devpulse/shared-validation` cho các form nhập liệu quan trọng.
+- **Kết nối API:** Mọi lời gọi HTTP **bắt buộc** đi qua `apiClient` (Axios) trong `src/apis/api-client.ts`, không dùng `fetch` rời rạc trong component.
 
 ---
 
@@ -151,7 +177,7 @@ src/
 - **Tách hàm tiện ích (`utils`):**
   - Thuần TypeScript (chạy được cả BE + FE): đặt trong `shared/shared-utils/src/<domain>.utils.ts` và export qua `index.ts`.
   - Phụ thuộc Node runtime (`node:crypto`, file/buffer…): đặt trong `apps/api/src/common/utils/<domain>.utils.ts`.
-  - Phụ thuộc Browser (`localStorage`, DOM…): đặt trong `apps/web/src/features/<domain>/utils/` hoặc `apps/web/src/lib/`.
+  - Phụ thuộc Browser (`localStorage`, DOM…): đặt trong `apps/web/src/utils/<domain>.utils.ts`.
 - **Format code (Prettier):** Dùng cấu hình `.prettierrc` ở root (Format on Save đã bật trong `.vscode/settings.json`).
 - **Kiểm tra trước khi push/PR:**
   ```bash

@@ -1,9 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { LoginPage } from '../features/auth/pages/login-page';
-import { RegisterPage } from '../features/auth/pages/register-page';
-import { OverviewPage } from '../features/dashboard/pages/overview-page';
-import { WorkspaceMembersPage } from '../features/workspace/pages/workspace-members-page';
-import { DashboardLayout } from '../layouts/dashboard-layout';
+import { ROUTES } from '../configs';
+import { MainLayout } from '../layouts/main-layout';
+import { LoginPage } from '../pages/auth/login-page';
+import { RegisterPage } from '../pages/auth/register-page';
+import { OverviewPage } from '../pages/dashboard/overview-page';
+import { WorkspaceMembersPage } from '../pages/workspace/workspace-members-page';
 import { GuestRoute } from './guest-route';
 import { ProtectedRoute } from './protected-route';
 
@@ -12,18 +13,18 @@ export function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route element={<GuestRoute />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
         </Route>
 
         <Route element={<ProtectedRoute />}>
-          <Route element={<DashboardLayout />}>
-            <Route path="/dashboard" element={<OverviewPage />} />
-            <Route path="/workspaces/members" element={<WorkspaceMembersPage />} />
+          <Route element={<MainLayout />}>
+            <Route path={ROUTES.DASHBOARD} element={<OverviewPage />} />
+            <Route path={ROUTES.WORKSPACE_MEMBERS} element={<WorkspaceMembersPage />} />
           </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
       </Routes>
     </BrowserRouter>
   );

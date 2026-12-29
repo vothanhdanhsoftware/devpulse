@@ -19,7 +19,7 @@ export const assignableWorkspaceRoleSchema = z.enum(['ADMIN', 'MEMBER', 'VIEWER'
 
 export const addWorkspaceMemberSchema = z.object({
   email: z.string().trim().toLowerCase().email('Email thành viên không hợp lệ'),
-  role: assignableWorkspaceRoleSchema.default('MEMBER'),
+  role: assignableWorkspaceRoleSchema,
 });
 
 export const updateWorkspaceMemberRoleSchema = z.object({

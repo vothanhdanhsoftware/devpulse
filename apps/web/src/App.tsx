@@ -1,5 +1,5 @@
-import { AuthProvider } from './features/auth/hooks/auth-context';
 import { AppRouter } from './routes/app-router';
+import { AuthProvider } from './stores';
 
 export function App() {
   return (
