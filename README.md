@@ -23,6 +23,7 @@ devpulse/
 │   ├── docker/               # docker-compose.yml (PostgreSQL 16, Redis 7)
 │   └── nginx/                # Nginx reverse proxy config
 ├── docs/
+│   ├── CODING_CONVENTIONS.md # Quy chuẩn đặt tên, cấu trúc, Git & bảo mật
 │   ├── prd/                  # Product Requirement Document
 │   └── architecture/         # System Architecture
 ├── package.json              # Single root package.json
