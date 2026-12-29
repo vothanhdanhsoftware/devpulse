@@ -1,24 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
-import { PrismaService } from '../../prisma/prisma.service';
+import { HealthService } from './health.service';
 
 @Controller('health')
 export class HealthController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly healthService: HealthService) {}
 
   @Get()
   async check() {
-    let database: 'up' | 'down' = 'up';
-    try {
-      await this.prisma.$queryRaw`SELECT 1`;
-    } catch {
-      database = 'down';
-    }
-
-    return {
-      status: database === 'up' ? 'ok' : 'degraded',
-      service: 'devpulse-api',
-      database,
-      timestamp: new Date().toISOString(),
-    };
+    return this.healthService.check();
   }
 }

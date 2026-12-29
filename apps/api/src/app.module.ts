@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
+import { WorkspaceModule } from './modules/workspace/workspace.module';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
@@ -10,6 +12,8 @@ import { HealthModule } from './modules/health/health.module';
       envFilePath: ['.env', '../../.env'],
     }),
     PrismaModule,
+    AuthModule,
+    WorkspaceModule,
     HealthModule,
   ],
 })
