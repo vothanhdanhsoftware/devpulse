@@ -1,0 +1,58 @@
+{
+  "switcher": {
+    "newButton": "Workspace",
+    "createModalTitle": "Create new Workspace",
+    "createButton": "Create Workspace",
+    "nameLabel": "Workspace name",
+    "namePlaceholder": "e.g. Freelance Projects",
+    "slugLabel": "Slug (optional)",
+    "slugPlaceholder": "freelance-projects",
+    "slugHint": "Leave blank to auto-generate from workspace name",
+    "toastCreateSuccess": "Created Workspace \"{{name}}\"",
+    "toastCreateFailed": "Failed to create workspace"
+  },
+  "info": {
+    "title": "Workspace Details",
+    "renameButton": "Rename",
+    "nameLabel": "Workspace name",
+    "slugLabel": "Slug",
+    "yourRoleLabel": "Your role"
+  },
+  "rename": {
+    "modalTitle": "Rename Workspace",
+    "newNameLabel": "New workspace name",
+    "toastSuccess": "Workspace name updated",
+    "toastFailed": "Failed to rename workspace"
+  },
+  "members": {
+    "title": "Workspace Members ({{count}})",
+    "addButton": "Add member",
+    "toastLoadFailed": "Failed to load workspace members",
+    "columns": {
+      "member": "Member",
+      "role": "Role",
+      "joinedAt": "Joined",
+      "actions": "Actions"
+    },
+    "confirmRemove": "Remove this member from the workspace?",
+    "addModal": {
+      "title": "Add member to Workspace",
+      "emailLabel": "DevPulse account email",
+      "emailPlaceholder": "teammate@company.com",
+      "roleLabel": "Role",
+      "roles": {
+        "admin": "ADMIN – Manage members & settings",
+        "member": "MEMBER – Create/edit Projects & Monitors",
+        "viewer": "VIEWER – View Dashboard & Incidents only"
+      }
+    },
+    "toast": {
+      "addSuccess": "Member added to workspace",
+      "addFailed": "Failed to add member",
+      "roleUpdateSuccess": "Updated {{name}}'s role to {{role}}",
+      "roleUpdateFailed": "Failed to update role",
+      "removeSuccess": "Member removed from workspace",
+      "removeFailed": "Failed to remove member"
+    }
+  }
+}

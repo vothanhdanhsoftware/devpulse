@@ -22,3 +22,6 @@ apps/*/.env
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# TypeScript incremental build info
+*.tsbuildinfo

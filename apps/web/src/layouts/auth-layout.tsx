@@ -1,53 +1,23 @@
-import { Card, Typography } from 'antd';
 import { Activity } from 'lucide-react';
 import { LanguageSwitcher } from '../components/language-switcher';
+import { Card, Text, Title } from '../components/ui';
 import type { AuthLayoutProps } from './auth-layout.types';
-
-const { Title, Text } = Typography;
 
 export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 24,
-        position: 'relative',
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-      }}
-    >
-      <div style={{ position: 'absolute', top: 20, right: 24 }}>
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-auth-from to-auth-to p-6">
+      <div className="absolute right-6 top-5">
         <LanguageSwitcher />
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          marginBottom: 24,
-          color: '#fff',
-        }}
-      >
-        <Activity size={28} color="#60a5fa" />
-        <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: -0.4 }}>
-          DevPulse
-        </span>
+      <div className="mb-6 flex items-center gap-2.5 text-inverse">
+        <Activity size={28} className="text-brand-accent" />
+        <span className="text-2xl font-bold tracking-tight">DevPulse</span>
       </div>
 
-      <Card
-        style={{
-          width: '100%',
-          maxWidth: 420,
-          borderRadius: 12,
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
-        }}
-      >
-        <div style={{ marginBottom: 24 }}>
-          <Title level={3} style={{ margin: 0 }}>
+      <Card className="w-full max-w-[420px] rounded-xl shadow-auth">
+        <div className="mb-6">
+          <Title level={3} className="!m-0">
             {title}
           </Title>
           <Text type="secondary">{subtitle}</Text>

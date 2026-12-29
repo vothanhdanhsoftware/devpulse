@@ -1,0 +1,58 @@
+{
+  "switcher": {
+    "newButton": "Workspace",
+    "createModalTitle": "Tạo Workspace mới",
+    "createButton": "Tạo Workspace",
+    "nameLabel": "Tên Workspace",
+    "namePlaceholder": "Ví dụ: Freelance Projects",
+    "slugLabel": "Slug (tùy chọn)",
+    "slugPlaceholder": "freelance-projects",
+    "slugHint": "Để trống hệ thống sẽ tự tạo từ tên Workspace",
+    "toastCreateSuccess": "Đã tạo Workspace \"{{name}}\"",
+    "toastCreateFailed": "Không thể tạo Workspace"
+  },
+  "info": {
+    "title": "Thông tin Workspace",
+    "renameButton": "Đổi tên",
+    "nameLabel": "Tên Workspace",
+    "slugLabel": "Slug",
+    "yourRoleLabel": "Quyền của bạn"
+  },
+  "rename": {
+    "modalTitle": "Đổi tên Workspace",
+    "newNameLabel": "Tên Workspace mới",
+    "toastSuccess": "Đã cập nhật tên Workspace",
+    "toastFailed": "Không thể đổi tên Workspace"
+  },
+  "members": {
+    "title": "Thành viên Workspace ({{count}})",
+    "addButton": "Thêm thành viên",
+    "toastLoadFailed": "Không thể tải danh sách thành viên",
+    "columns": {
+      "member": "Thành viên",
+      "role": "Quyền (Role)",
+      "joinedAt": "Ngày tham gia",
+      "actions": "Thao tác"
+    },
+    "confirmRemove": "Xóa thành viên này khỏi Workspace?",
+    "addModal": {
+      "title": "Thêm thành viên vào Workspace",
+      "emailLabel": "Email tài khoản DevPulse",
+      "emailPlaceholder": "teammate@company.com",
+      "roleLabel": "Phân quyền",
+      "roles": {
+        "admin": "ADMIN – Quản lý thành viên & cấu hình",
+        "member": "MEMBER – Tạo/sửa Project & Monitor",
+        "viewer": "VIEWER – Chỉ xem Dashboard & Incident"
+      }
+    },
+    "toast": {
+      "addSuccess": "Đã thêm thành viên vào Workspace",
+      "addFailed": "Không thể thêm thành viên",
+      "roleUpdateSuccess": "Đã cập nhật quyền {{name}} thành {{role}}",
+      "roleUpdateFailed": "Không thể đổi quyền",
+      "removeSuccess": "Đã xóa thành viên khỏi Workspace",
+      "removeFailed": "Không thể xóa thành viên"
+    }
+  }
+}

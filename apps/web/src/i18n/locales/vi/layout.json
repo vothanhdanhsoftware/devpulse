@@ -1,0 +1,16 @@
+{
+  "menu": {
+    "overview": "Tổng quan",
+    "workspaceMembers": "Workspace & Thành viên",
+    "projects": "Dự án",
+    "apiKeys": "API Keys",
+    "monitors": "Uptime Monitors",
+    "incidents": "Sự cố",
+    "alertRules": "Quy tắc cảnh báo"
+  },
+  "header": {
+    "toggleSidebar": "Đóng / mở thanh bên",
+    "notifications": "Thông báo",
+    "noNotifications": "Chưa có thông báo nào"
+  }
+}
