@@ -9,9 +9,15 @@ export default defineConfig({
   resolve: {
     alias: {
       '@devpulse/shared-types': path.resolve(rootDir, 'shared/shared-types/src/index.ts'),
-      '@devpulse/shared-constants': path.resolve(rootDir, 'shared/shared-constants/src/index.ts'),
+      '@devpulse/shared-constants': path.resolve(
+        rootDir,
+        'shared/shared-constants/src/index.ts',
+      ),
       '@devpulse/shared-utils': path.resolve(rootDir, 'shared/shared-utils/src/index.ts'),
-      '@devpulse/shared-validation': path.resolve(rootDir, 'shared/shared-validation/src/index.ts'),
+      '@devpulse/shared-validation': path.resolve(
+        rootDir,
+        'shared/shared-validation/src/index.ts',
+      ),
     },
   },
   server: {

@@ -61,13 +61,9 @@ export class AuthController {
 
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
-  async refresh(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-  ) {
+  async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const rawCookie = req.cookies?.[AUTH_COOKIE_NAMES.REFRESH_TOKEN] as
-      | string
-      | undefined;
+      string | undefined;
 
     const result = await this.authService.refresh(rawCookie, {
       userAgent: req.headers['user-agent'],
@@ -80,13 +76,9 @@ export class AuthController {
 
   @Post('logout')
   @HttpCode(HttpStatus.OK)
-  async logout(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-  ) {
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const rawCookie = req.cookies?.[AUTH_COOKIE_NAMES.REFRESH_TOKEN] as
-      | string
-      | undefined;
+      string | undefined;
 
     await this.authService.logout(rawCookie);
     this.clearRefreshCookie(res);
@@ -100,11 +92,7 @@ export class AuthController {
     return ok(data);
   }
 
-  private setRefreshCookie(
-    res: Response,
-    rawToken: string,
-    maxAgeMs: number,
-  ): void {
+  private setRefreshCookie(res: Response, rawToken: string, maxAgeMs: number): void {
     res.cookie(AUTH_COOKIE_NAMES.REFRESH_TOKEN, rawToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

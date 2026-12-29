@@ -6,9 +6,7 @@ import type {
 import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
 import { apiClient } from '../../../lib/api-client';
 
-export async function registerApi(
-  payload: RegisterInput,
-): Promise<AuthSessionResponse> {
+export async function registerApi(payload: RegisterInput): Promise<AuthSessionResponse> {
   const res = await apiClient.post<ApiSuccessResponse<AuthSessionResponse>>(
     '/auth/register',
     payload,
@@ -16,9 +14,7 @@ export async function registerApi(
   return res.data.data;
 }
 
-export async function loginApi(
-  payload: LoginInput,
-): Promise<AuthSessionResponse> {
+export async function loginApi(payload: LoginInput): Promise<AuthSessionResponse> {
   const res = await apiClient.post<ApiSuccessResponse<AuthSessionResponse>>(
     '/auth/login',
     payload,
@@ -27,9 +23,8 @@ export async function loginApi(
 }
 
 export async function refreshSessionApi(): Promise<AuthSessionResponse> {
-  const res = await apiClient.post<ApiSuccessResponse<AuthSessionResponse>>(
-    '/auth/refresh',
-  );
+  const res =
+    await apiClient.post<ApiSuccessResponse<AuthSessionResponse>>('/auth/refresh');
   return res.data.data;
 }
 

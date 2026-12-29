@@ -77,8 +77,8 @@ export function OverviewPage() {
         </Space>
         <div style={{ marginTop: 12 }}>
           <Text type="secondary">
-            Tuần 3 (Auth, Workspace & Member RBAC) đã hoàn tất. Bước tiếp theo (Tuần
-            4): xây dựng Project, Environment & API Key Management.
+            Tuần 3 (Auth, Workspace & Member RBAC) đã hoàn tất. Bước tiếp theo (Tuần 4):
+            xây dựng Project, Environment & API Key Management.
           </Text>
         </div>
       </Card>

@@ -34,9 +34,7 @@ export class WorkspaceMapper {
   static toWorkspaceDetailList(
     records: WorkspaceMembershipWithCountsRecord[],
   ): WorkspaceDetail[] {
-    return records.map((item) =>
-      WorkspaceMapper.toWorkspaceDetailFromMembership(item),
-    );
+    return records.map((item) => WorkspaceMapper.toWorkspaceDetailFromMembership(item));
   }
 
   static toWorkspaceMemberItem(

@@ -37,17 +37,9 @@ export function LoginPage() {
   };
 
   return (
-    <AuthLayout
-      title="Đăng nhập"
-      subtitle="Truy cập Dashboard giám sát ứng dụng của bạn"
-    >
+    <AuthLayout title="Đăng nhập" subtitle="Truy cập Dashboard giám sát ứng dụng của bạn">
       {errorMsg && (
-        <Alert
-          type="error"
-          showIcon
-          message={errorMsg}
-          style={{ marginBottom: 16 }}
-        />
+        <Alert type="error" showIcon message={errorMsg} style={{ marginBottom: 16 }} />
       )}
 
       <Form<LoginInput>

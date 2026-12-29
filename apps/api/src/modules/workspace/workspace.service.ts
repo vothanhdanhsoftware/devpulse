@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import {
   ConflictException,
   ForbiddenException,
@@ -17,6 +16,7 @@ import type {
   UpdateWorkspaceInput,
   UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
+import { generateShortHex } from '../../common/utils/crypto.utils';
 import { WorkspaceMapper } from './workspace.mapper';
 import { WorkspaceRepository } from './workspace.repository';
 
@@ -29,10 +29,7 @@ export class WorkspaceService {
     return WorkspaceMapper.toWorkspaceDetailList(records);
   }
 
-  async create(
-    userId: string,
-    input: CreateWorkspaceInput,
-  ): Promise<WorkspaceDetail> {
+  async create(userId: string, input: CreateWorkspaceInput): Promise<WorkspaceDetail> {
     const slug = input.slug
       ? await this.assertSlugAvailable(input.slug)
       : await this.generateUniqueSlug(input.name);
@@ -63,10 +60,7 @@ export class WorkspaceService {
     callerRole: WorkspaceRole,
     input: UpdateWorkspaceInput,
   ): Promise<WorkspaceDetail> {
-    const workspace = await this.workspaceRepository.updateName(
-      workspaceId,
-      input.name,
-    );
+    const workspace = await this.workspaceRepository.updateName(workspaceId, input.name);
     return WorkspaceMapper.toWorkspaceDetail(workspace, callerRole);
   }
 
@@ -79,9 +73,7 @@ export class WorkspaceService {
     workspaceId: string,
     input: AddWorkspaceMemberInput,
   ): Promise<WorkspaceMemberItem> {
-    const targetUser = await this.workspaceRepository.findActiveUserByEmail(
-      input.email,
-    );
+    const targetUser = await this.workspaceRepository.findActiveUserByEmail(input.email);
 
     if (!targetUser) {
       throw new NotFoundException(
@@ -95,9 +87,7 @@ export class WorkspaceService {
     );
 
     if (existingRole) {
-      throw new ConflictException(
-        'Người dùng này đã là thành viên của Workspace',
-      );
+      throw new ConflictException('Người dùng này đã là thành viên của Workspace');
     }
 
     const created = await this.workspaceRepository.createMember(
@@ -124,15 +114,10 @@ export class WorkspaceService {
     }
 
     if (target.role === 'OWNER') {
-      throw new ForbiddenException(
-        'Không thể thay đổi quyền của chủ sở hữu (OWNER)',
-      );
+      throw new ForbiddenException('Không thể thay đổi quyền của chủ sở hữu (OWNER)');
     }
 
-    if (
-      callerRole === 'ADMIN' &&
-      (target.role === 'ADMIN' || input.role === 'ADMIN')
-    ) {
+    if (callerRole === 'ADMIN' && (target.role === 'ADMIN' || input.role === 'ADMIN')) {
       throw new ForbiddenException(
         'Chỉ OWNER mới có quyền cấp hoặc chỉnh sửa quyền ADMIN',
       );
@@ -160,9 +145,7 @@ export class WorkspaceService {
     }
 
     if (target.role === 'OWNER') {
-      throw new ForbiddenException(
-        'Không thể xóa chủ sở hữu (OWNER) khỏi Workspace',
-      );
+      throw new ForbiddenException('Không thể xóa chủ sở hữu (OWNER) khỏi Workspace');
     }
 
     if (callerRole === 'ADMIN' && target.role === 'ADMIN') {
@@ -188,7 +171,6 @@ export class WorkspaceService {
     if (!exists) {
       return base;
     }
-    const suffix = crypto.randomBytes(2).toString('hex');
-    return `${base}-${suffix}`;
+    return `${base}-${generateShortHex(2)}`;
   }
 }

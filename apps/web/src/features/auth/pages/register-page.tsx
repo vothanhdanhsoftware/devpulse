@@ -46,12 +46,7 @@ export function RegisterPage() {
       subtitle="Khởi tạo Workspace giám sát đầu tiên trong 30 giây"
     >
       {errorMsg && (
-        <Alert
-          type="error"
-          showIcon
-          message={errorMsg}
-          style={{ marginBottom: 16 }}
-        />
+        <Alert type="error" showIcon message={errorMsg} style={{ marginBottom: 16 }} />
       )}
 
       <Form<RegisterInput>
@@ -107,10 +102,7 @@ export function RegisterPage() {
           />
         </Form.Item>
 
-        <Form.Item
-          label="Tên Workspace đầu tiên (tùy chọn)"
-          name="workspaceName"
-        >
+        <Form.Item label="Tên Workspace đầu tiên (tùy chọn)" name="workspaceName">
           <Input
             size="large"
             prefix={<Building2 size={16} color="#94a3b8" />}

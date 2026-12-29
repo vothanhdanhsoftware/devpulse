@@ -57,10 +57,7 @@ export class WorkspaceController {
     @Param('workspaceId') workspaceId: string,
     @Req() req: AuthenticatedRequest,
   ) {
-    const detail = await this.workspaceService.getById(
-      workspaceId,
-      req.workspace!.role,
-    );
+    const detail = await this.workspaceService.getById(workspaceId, req.workspace!.role);
     return ok(detail);
   }
 

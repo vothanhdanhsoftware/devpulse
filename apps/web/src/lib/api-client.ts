@@ -56,9 +56,7 @@ apiClient.interceptors.response.use(
     const status = error.response?.status;
     const requestUrl = originalRequest?.url ?? '';
 
-    const isAuthEndpoint = AUTH_BYPASS_PATHS.some((path) =>
-      requestUrl.includes(path),
-    );
+    const isAuthEndpoint = AUTH_BYPASS_PATHS.some((path) => requestUrl.includes(path));
 
     if (
       status === 401 &&

@@ -52,9 +52,7 @@ export class AuthRepository {
     return Boolean(existing);
   }
 
-  async createAccountWithWorkspaceAndSession(
-    params: CreateRegisteredAccountParams,
-  ) {
+  async createAccountWithWorkspaceAndSession(params: CreateRegisteredAccountParams) {
     return this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const user = await tx.user.create({
         data: {

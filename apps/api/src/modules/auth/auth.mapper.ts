@@ -4,10 +4,7 @@ import type {
   AuthUserSummary,
   WorkspaceMembershipSummary,
 } from '@devpulse/shared-types';
-import type {
-  UserPublicRecord,
-  WorkspaceMembershipRecord,
-} from './auth.types';
+import type { UserPublicRecord, WorkspaceMembershipRecord } from './auth.types';
 
 export class AuthMapper {
   static toUserSummary(record: UserPublicRecord): AuthUserSummary {

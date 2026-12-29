@@ -33,10 +33,9 @@ export class JwtAuthGuard implements CanActivate {
 
     try {
       const secret = this.configService.getOrThrow<string>('JWT_ACCESS_SECRET');
-      const payload = await this.jwtService.verifyAsync<AccessTokenPayload>(
-        token,
-        { secret },
-      );
+      const payload = await this.jwtService.verifyAsync<AccessTokenPayload>(token, {
+        secret,
+      });
 
       request.user = {
         id: payload.sub,
@@ -44,9 +43,7 @@ export class JwtAuthGuard implements CanActivate {
       };
       return true;
     } catch {
-      throw new UnauthorizedException(
-        'Access Token không hợp lệ hoặc đã hết hạn',
-      );
+      throw new UnauthorizedException('Access Token không hợp lệ hoặc đã hết hạn');
     }
   }
 }

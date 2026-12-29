@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import {
   ConflictException,
   ForbiddenException,
@@ -9,40 +8,19 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import type { AuthMeResponse } from '@devpulse/shared-types';
-import { slugify } from '@devpulse/shared-utils';
+import { parseDurationToMs, slugify } from '@devpulse/shared-utils';
 import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
+import {
+  generateSecureToken,
+  generateShortHex,
+  sha256Hex,
+} from '../../common/utils/crypto.utils';
 import { AuthMapper } from './auth.mapper';
 import { AuthRepository } from './auth.repository';
 import type { IssuedAuthResult, RequestClientMeta } from './auth.types';
 
 const PASSWORD_SALT_ROUNDS = 10;
 const DEFAULT_REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-
-function hashRefreshToken(rawToken: string): string {
-  return crypto.createHash('sha256').update(rawToken).digest('hex');
-}
-
-function parseDurationToMs(
-  input: string | undefined,
-  fallbackMs: number,
-): number {
-  if (!input) {
-    return fallbackMs;
-  }
-  const match = /^(\d+)\s*([smhd])$/i.exec(input.trim());
-  if (!match) {
-    return fallbackMs;
-  }
-  const amount = Number(match[1]);
-  const unit = match[2].toLowerCase();
-  const multipliers: Record<string, number> = {
-    s: 1000,
-    m: 60 * 1000,
-    h: 60 * 60 * 1000,
-    d: 24 * 60 * 60 * 1000,
-  };
-  return amount * (multipliers[unit] ?? 1000);
-}
 
 @Injectable()
 export class AuthService {
@@ -62,38 +40,31 @@ export class AuthService {
     }
 
     const passwordHash = await bcrypt.hash(input.password, PASSWORD_SALT_ROUNDS);
-    const workspaceName =
-      input.workspaceName?.trim() || `${input.fullName} Workspace`;
+    const workspaceName = input.workspaceName?.trim() || `${input.fullName} Workspace`;
     const workspaceSlug = await this.generateUniqueWorkspaceSlug(workspaceName);
 
-    const rawRefreshToken = crypto.randomBytes(48).toString('base64url');
-    const tokenHash = hashRefreshToken(rawRefreshToken);
+    const rawRefreshToken = generateSecureToken(48);
+    const tokenHash = sha256Hex(rawRefreshToken);
     const refreshMaxAgeMs = this.getRefreshTtlMs();
     const expiresAt = new Date(Date.now() + refreshMaxAgeMs);
 
-    const created =
-      await this.authRepository.createAccountWithWorkspaceAndSession({
-        email: input.email,
-        passwordHash,
-        fullName: input.fullName,
-        workspaceName,
-        workspaceSlug,
-        tokenHash,
-        expiresAt,
-        userAgent: meta.userAgent,
-        ipAddress: meta.ipAddress,
-      });
+    const created = await this.authRepository.createAccountWithWorkspaceAndSession({
+      email: input.email,
+      passwordHash,
+      fullName: input.fullName,
+      workspaceName,
+      workspaceSlug,
+      tokenHash,
+      expiresAt,
+      userAgent: meta.userAgent,
+      ipAddress: meta.ipAddress,
+    });
 
-    const accessToken = await this.signAccessToken(
-      created.user.id,
-      created.user.email,
-    );
+    const accessToken = await this.signAccessToken(created.user.id, created.user.email);
 
-    const session = AuthMapper.toAuthSessionResponse(
-      accessToken,
-      created.user,
-      [{ role: 'OWNER', workspace: created.workspace }],
-    );
+    const session = AuthMapper.toAuthSessionResponse(accessToken, created.user, [
+      { role: 'OWNER', workspace: created.workspace },
+    ]);
 
     return {
       session,
@@ -102,10 +73,7 @@ export class AuthService {
     };
   }
 
-  async login(
-    input: LoginInput,
-    meta: RequestClientMeta,
-  ): Promise<IssuedAuthResult> {
+  async login(input: LoginInput, meta: RequestClientMeta): Promise<IssuedAuthResult> {
     const user = await this.authRepository.findUserForLogin(input.email);
 
     if (!user || !user.passwordHash) {
@@ -116,16 +84,13 @@ export class AuthService {
       throw new ForbiddenException('Tài khoản đã bị vô hiệu hóa');
     }
 
-    const isPasswordValid = await bcrypt.compare(
-      input.password,
-      user.passwordHash,
-    );
+    const isPasswordValid = await bcrypt.compare(input.password, user.passwordHash);
     if (!isPasswordValid) {
       throw new UnauthorizedException('Email hoặc mật khẩu không chính xác');
     }
 
-    const rawRefreshToken = crypto.randomBytes(48).toString('base64url');
-    const tokenHash = hashRefreshToken(rawRefreshToken);
+    const rawRefreshToken = generateSecureToken(48);
+    const tokenHash = sha256Hex(rawRefreshToken);
     const refreshMaxAgeMs = this.getRefreshTtlMs();
     const expiresAt = new Date(Date.now() + refreshMaxAgeMs);
 
@@ -157,15 +122,10 @@ export class AuthService {
       throw new UnauthorizedException('Không tìm thấy phiên đăng nhập');
     }
 
-    const incomingHash = hashRefreshToken(incomingRawToken);
-    const storedToken =
-      await this.authRepository.findRefreshTokenWithUser(incomingHash);
+    const incomingHash = sha256Hex(incomingRawToken);
+    const storedToken = await this.authRepository.findRefreshTokenWithUser(incomingHash);
 
-    if (
-      !storedToken ||
-      storedToken.revokedAt ||
-      storedToken.expiresAt <= new Date()
-    ) {
+    if (!storedToken || storedToken.revokedAt || storedToken.expiresAt <= new Date()) {
       throw new UnauthorizedException(
         'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại',
       );
@@ -175,8 +135,8 @@ export class AuthService {
       throw new ForbiddenException('Tài khoản đã bị vô hiệu hóa');
     }
 
-    const nextRawRefreshToken = crypto.randomBytes(48).toString('base64url');
-    const nextTokenHash = hashRefreshToken(nextRawRefreshToken);
+    const nextRawRefreshToken = generateSecureToken(48);
+    const nextTokenHash = sha256Hex(nextRawRefreshToken);
     const refreshMaxAgeMs = this.getRefreshTtlMs();
     const nextExpiresAt = new Date(Date.now() + refreshMaxAgeMs);
 
@@ -208,7 +168,7 @@ export class AuthService {
     if (!incomingRawToken) {
       return;
     }
-    const tokenHash = hashRefreshToken(incomingRawToken);
+    const tokenHash = sha256Hex(incomingRawToken);
     await this.authRepository.revokeRefreshTokenByHash(tokenHash);
   }
 
@@ -223,17 +183,10 @@ export class AuthService {
     return AuthMapper.toAuthMeResponse(user, memberships);
   }
 
-  private async signAccessToken(
-    userId: string,
-    email: string,
-  ): Promise<string> {
+  private async signAccessToken(userId: string, email: string): Promise<string> {
     const secret = this.configService.getOrThrow<string>('JWT_ACCESS_SECRET');
-    const expiresIn =
-      this.configService.get<string>('JWT_ACCESS_EXPIRES_IN') ?? '15m';
-    return this.jwtService.signAsync(
-      { sub: userId, email },
-      { secret, expiresIn },
-    );
+    const expiresIn = this.configService.get<string>('JWT_ACCESS_EXPIRES_IN') ?? '15m';
+    return this.jwtService.signAsync({ sub: userId, email }, { secret, expiresIn });
   }
 
   private getRefreshTtlMs(): number {
@@ -247,7 +200,6 @@ export class AuthService {
     if (!exists) {
       return base;
     }
-    const suffix = crypto.randomBytes(2).toString('hex');
-    return `${base}-${suffix}`;
+    return `${base}-${generateShortHex(2)}`;
   }
 }

@@ -35,9 +35,7 @@ export class WorkspaceRepository {
     return Boolean(existing);
   }
 
-  async listForUser(
-    userId: string,
-  ): Promise<WorkspaceMembershipWithCountsRecord[]> {
+  async listForUser(userId: string): Promise<WorkspaceMembershipWithCountsRecord[]> {
     return this.prisma.workspaceMember.findMany({
       where: { userId },
       orderBy: { createdAt: 'asc' },
@@ -92,9 +90,7 @@ export class WorkspaceRepository {
     });
   }
 
-  async findById(
-    workspaceId: string,
-  ): Promise<WorkspaceWithCountsRecord | null> {
+  async findById(workspaceId: string): Promise<WorkspaceWithCountsRecord | null> {
     return this.prisma.workspace.findUnique({
       where: { id: workspaceId },
       select: {
@@ -134,9 +130,7 @@ export class WorkspaceRepository {
     });
   }
 
-  async listMembers(
-    workspaceId: string,
-  ): Promise<WorkspaceMemberWithUserRecord[]> {
+  async listMembers(workspaceId: string): Promise<WorkspaceMemberWithUserRecord[]> {
     return this.prisma.workspaceMember.findMany({
       where: { workspaceId },
       orderBy: { createdAt: 'asc' },

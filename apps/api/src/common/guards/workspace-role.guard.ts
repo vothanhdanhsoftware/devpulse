@@ -29,9 +29,7 @@ export class WorkspaceRoleGuard implements CanActivate {
 
     const paramWorkspaceId = request.params?.workspaceId;
     const headerValue = request.headers[HTTP_HEADERS.WORKSPACE_ID];
-    const headerWorkspaceId = Array.isArray(headerValue)
-      ? headerValue[0]
-      : headerValue;
+    const headerWorkspaceId = Array.isArray(headerValue) ? headerValue[0] : headerValue;
     const workspaceId = paramWorkspaceId || headerWorkspaceId;
 
     if (!workspaceId) {
@@ -44,14 +42,13 @@ export class WorkspaceRoleGuard implements CanActivate {
     );
 
     if (!memberRole) {
-      throw new ForbiddenException(
-        'Bạn không có quyền truy cập Workspace này',
-      );
+      throw new ForbiddenException('Bạn không có quyền truy cập Workspace này');
     }
 
-    const requiredRoles = this.reflector.getAllAndOverride<
-      WorkspaceRole[] | undefined
-    >(WORKSPACE_ROLES_KEY, [context.getHandler(), context.getClass()]);
+    const requiredRoles = this.reflector.getAllAndOverride<WorkspaceRole[] | undefined>(
+      WORKSPACE_ROLES_KEY,
+      [context.getHandler(), context.getClass()],
+    );
 
     if (
       requiredRoles &&

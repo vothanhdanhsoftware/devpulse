@@ -120,9 +120,7 @@ export function WorkspaceMembersPage() {
       void message.success('Đã cập nhật tên Workspace');
       setRenameOpen(false);
     } catch (error) {
-      void message.error(
-        extractApiErrorMessage(error, 'Không thể đổi tên Workspace'),
-      );
+      void message.error(extractApiErrorMessage(error, 'Không thể đổi tên Workspace'));
     } finally {
       setRenaming(false);
     }

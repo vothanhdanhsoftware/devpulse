@@ -1,7 +1,4 @@
-import type {
-  AuthUserSummary,
-  WorkspaceMembershipSummary,
-} from '@devpulse/shared-types';
+import type { AuthUserSummary, WorkspaceMembershipSummary } from '@devpulse/shared-types';
 import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
 
 export interface AuthContextValue {

@@ -12,9 +12,7 @@ import type {
 import { apiClient } from '../../../lib/api-client';
 
 export async function listWorkspacesApi(): Promise<WorkspaceDetail[]> {
-  const res = await apiClient.get<ApiSuccessResponse<WorkspaceDetail[]>>(
-    '/workspaces',
-  );
+  const res = await apiClient.get<ApiSuccessResponse<WorkspaceDetail[]>>('/workspaces');
   return res.data.data;
 }
 

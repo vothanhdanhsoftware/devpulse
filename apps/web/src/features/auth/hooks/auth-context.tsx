@@ -7,15 +7,10 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type {
-  AuthUserSummary,
-  WorkspaceMembershipSummary,
-} from '@devpulse/shared-types';
+import type { AuthUserSummary, WorkspaceMembershipSummary } from '@devpulse/shared-types';
 import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
-import {
-  registerSessionExpiredHandler,
-  STORAGE_KEYS,
-} from '../../../lib/api-client';
+import { registerSessionExpiredHandler, STORAGE_KEYS } from '../../../lib/api-client';
+import { pickInitialWorkspaceId } from '../../workspace/utils/workspace-storage.utils';
 import {
   getMeApi,
   loginApi,
@@ -26,19 +21,6 @@ import {
 import type { AuthContextValue } from '../types/auth-context.types';
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
-
-function pickInitialWorkspaceId(
-  workspaces: WorkspaceMembershipSummary[],
-): string | null {
-  if (workspaces.length === 0) {
-    return null;
-  }
-  const saved = localStorage.getItem(STORAGE_KEYS.WORKSPACE_ID);
-  if (saved && workspaces.some((ws) => ws.id === saved)) {
-    return saved;
-  }
-  return workspaces[0].id;
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUserSummary | null>(null);
