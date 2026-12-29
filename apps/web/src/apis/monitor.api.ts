@@ -1,9 +1,9 @@
 import type {
   ApiSuccessResponse,
+  ListMonitorsQueryParams,
   MonitorCheckItem,
   MonitorDetail,
   MonitorItem,
-  MonitorStatus,
 } from '@devpulse/shared-types';
 import type {
   CreateMonitorInput,
@@ -11,13 +11,6 @@ import type {
   UpdateMonitorInput,
 } from '@devpulse/shared-validation';
 import { apiClient } from './api-client';
-
-export interface ListMonitorsQueryParams {
-  projectId?: string;
-  environmentId?: string;
-  status?: MonitorStatus;
-  search?: string;
-}
 
 export async function listMonitorsApi(
   params?: ListMonitorsQueryParams,

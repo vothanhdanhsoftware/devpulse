@@ -40,3 +40,10 @@ export interface DashboardOverview {
   hourlyMetrics: DashboardHourlyMetric[];
   recentIncidents: IncidentItem[];
 }
+
+export interface ListIncidentsQueryParams {
+  status?: IncidentStatus;
+  projectId?: string;
+  monitorId?: string;
+  search?: string;
+}

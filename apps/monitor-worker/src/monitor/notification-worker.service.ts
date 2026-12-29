@@ -2,13 +2,9 @@ import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/commo
 import { ConfigService } from '@nestjs/config';
 import { Queue, Worker, type Job } from 'bullmq';
 import { QUEUE_NAMES } from '@devpulse/shared-constants';
-import type {
-  NotificationChannelType,
-  NotificationJobData,
-} from '@devpulse/shared-types';
+import type { NotificationJobData } from '@devpulse/shared-types';
+import { dispatchNotification } from '@devpulse/shared-utils';
 import { MonitorWorkerRepository } from './monitor-worker.repository';
-
-const SEND_TIMEOUT_MS = 8000;
 
 @Injectable()
 export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy {
@@ -99,6 +95,9 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
         : `Latency: ${data.responseTimeMs}ms`,
     ].join('\n');
 
+    const resendApiKey = this.configService.get<string>('RESEND_API_KEY');
+    const mailFrom = this.configService.get<string>('MAIL_FROM');
+
     for (const rule of rules) {
       if (
         rule.lastTriggeredAt &&
@@ -115,118 +114,26 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
           ? (rule.channel.config as Record<string, unknown>)
           : {};
 
-      const sent = await this.sendToChannel(rule.channel.type, config, title, body, data);
+      const result = await dispatchNotification({
+        type: rule.channel.type,
+        config,
+        title,
+        body,
+        payload: { ...data },
+        resendApiKey,
+        mailFrom,
+      });
 
-      if (sent) {
+      if (result.ok) {
         await this.monitorRepository.markAlertRuleTriggered(rule.id, now);
         this.logger.log(
           `Alert sent via ${rule.channel.type} (${rule.channel.name}) for ${data.monitorName}`,
         );
-      }
-    }
-  }
-
-  private async sendToChannel(
-    type: NotificationChannelType,
-    config: Record<string, unknown>,
-    title: string,
-    body: string,
-    data: NotificationJobData,
-  ): Promise<boolean> {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
-
-    try {
-      if (type === 'TELEGRAM') {
-        const botToken = typeof config.botToken === 'string' ? config.botToken : '';
-        const chatId = typeof config.chatId === 'string' ? config.chatId : '';
-        if (!botToken || !chatId) return false;
-
-        const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: `*${title}*\n${body}`,
-            parse_mode: 'Markdown',
-          }),
-          signal: controller.signal,
-        });
-        return res.ok;
-      }
-
-      if (type === 'WEBHOOK') {
-        const url = typeof config.url === 'string' ? config.url : '';
-        const secret = typeof config.secret === 'string' ? config.secret : undefined;
-        if (!url) return false;
-
-        const headers: Record<string, string> = {
-          'Content-Type': 'application/json',
-          'User-Agent': 'DevPulse-Alerts/1.0',
-        };
-        if (secret) {
-          headers['X-DevPulse-Secret'] = secret;
-        }
-
-        const res = await fetch(url, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ title, body, ...data }),
-          signal: controller.signal,
-        });
-        return res.ok;
-      }
-
-      // EMAIL via Resend API
-      const apiKey = this.configService.get<string>('RESEND_API_KEY', '').trim();
-      const from =
-        this.configService.get<string>('MAIL_FROM', '').trim() ||
-        'DevPulse Alerts <onboarding@resend.dev>';
-      const recipients = Array.isArray(config.recipients)
-        ? config.recipients.filter((v): v is string => typeof v === 'string')
-        : [];
-
-      if (!apiKey || recipients.length === 0) {
+      } else {
         this.logger.warn(
-          'Skipping EMAIL alert: RESEND_API_KEY or recipients not configured',
+          `Failed sending ${rule.channel.type} alert (${rule.channel.name}): ${result.error ?? 'unknown error'}`,
         );
-        return false;
       }
-
-      const htmlBody = body
-        .split('\n')
-        .map((line) => `<p style="margin:0 0 8px">${line}</p>`)
-        .join('');
-
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from,
-          to: recipients,
-          subject: title,
-          text: body,
-          html: `<div style="font-family:sans-serif;color:#0f172a;line-height:1.5"><h2 style="margin:0 0 12px">${title}</h2>${htmlBody}</div>`,
-        }),
-        signal: controller.signal,
-      });
-
-      if (!res.ok) {
-        const errBody = await res.text().catch(() => '');
-        this.logger.warn(`Resend API HTTP ${res.status}: ${errBody.slice(0, 200)}`);
-        return false;
-      }
-
-      return true;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      this.logger.warn(`Failed sending ${type} alert: ${message}`);
-      return false;
-    } finally {
-      clearTimeout(timeout);
     }
   }
 }

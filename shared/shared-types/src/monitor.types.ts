@@ -45,3 +45,10 @@ export interface MonitorItem {
 export interface MonitorDetail extends MonitorItem {
   recentChecks: MonitorCheckItem[];
 }
+
+export interface ListMonitorsQueryParams {
+  projectId?: string;
+  environmentId?: string;
+  status?: MonitorStatus;
+  search?: string;
+}

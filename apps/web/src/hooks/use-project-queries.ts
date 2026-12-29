@@ -76,7 +76,11 @@ export function useDeleteProjectMutation(workspaceId: string | undefined) {
       if (workspaceId) {
         await Promise.all([
           qc.invalidateQueries({ queryKey: QUERY_KEYS.projects(workspaceId) }),
-          qc.invalidateQueries({ queryKey: QUERY_KEYS.apiKeys(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.apiKeysRoot(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.monitors(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.incidents(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.alertRules(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboardOverview(workspaceId) }),
         ]);
       }
     },

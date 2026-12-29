@@ -39,7 +39,10 @@ export function useCreateMonitorMutation(workspaceId: string | undefined) {
     mutationFn: (payload: CreateMonitorInput) => createMonitorApi(payload),
     onSuccess: async () => {
       if (workspaceId) {
-        await qc.invalidateQueries({ queryKey: QUERY_KEYS.monitors(workspaceId) });
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.monitors(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboardOverview(workspaceId) }),
+        ]);
       }
     },
   });
@@ -62,6 +65,7 @@ export function useUpdateMonitorMutation(workspaceId: string | undefined) {
           qc.invalidateQueries({
             queryKey: QUERY_KEYS.monitorDetail(workspaceId, variables.monitorId),
           }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboardOverview(workspaceId) }),
         ]);
       }
     },
@@ -85,6 +89,7 @@ export function useToggleMonitorMutation(workspaceId: string | undefined) {
           qc.invalidateQueries({
             queryKey: QUERY_KEYS.monitorDetail(workspaceId, variables.monitorId),
           }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboardOverview(workspaceId) }),
         ]);
       }
     },
@@ -97,7 +102,11 @@ export function useDeleteMonitorMutation(workspaceId: string | undefined) {
     mutationFn: (monitorId: string) => deleteMonitorApi(monitorId),
     onSuccess: async () => {
       if (workspaceId) {
-        await qc.invalidateQueries({ queryKey: QUERY_KEYS.monitors(workspaceId) });
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.monitors(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.incidents(workspaceId) }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboardOverview(workspaceId) }),
+        ]);
       }
     },
   });

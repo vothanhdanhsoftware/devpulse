@@ -23,12 +23,7 @@ export function useCreateApiKeyMutation(workspaceId: string | undefined) {
     onSuccess: async () => {
       if (workspaceId) {
         await Promise.all([
-          qc.invalidateQueries({
-            predicate: (query) =>
-              query.queryKey[0] === 'workspaces' &&
-              query.queryKey[1] === workspaceId &&
-              query.queryKey[2] === 'api-keys',
-          }),
+          qc.invalidateQueries({ queryKey: QUERY_KEYS.apiKeysRoot(workspaceId) }),
           qc.invalidateQueries({ queryKey: QUERY_KEYS.projects(workspaceId) }),
         ]);
       }
@@ -42,12 +37,7 @@ export function useRevokeApiKeyMutation(workspaceId: string | undefined) {
     mutationFn: (apiKeyId: string) => revokeApiKeyApi(apiKeyId),
     onSuccess: async () => {
       if (workspaceId) {
-        await qc.invalidateQueries({
-          predicate: (query) =>
-            query.queryKey[0] === 'workspaces' &&
-            query.queryKey[1] === workspaceId &&
-            query.queryKey[2] === 'api-keys',
-        });
+        await qc.invalidateQueries({ queryKey: QUERY_KEYS.apiKeysRoot(workspaceId) });
       }
     },
   });

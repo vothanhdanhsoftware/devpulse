@@ -1,19 +1,23 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Prisma } from '@prisma/client';
 import { alertErrorTypes, projectErrorTypes } from '@common';
 import type { AlertRuleItem, NotificationChannelItem } from '@devpulse/shared-types';
+import { dispatchNotification } from '@devpulse/shared-utils';
 import type {
   CreateAlertRuleInput,
   CreateNotificationChannelInput,
   UpdateAlertRuleInput,
 } from '@devpulse/shared-validation';
-import { dispatchNotification } from '../../common/utils/notification-sender.utils';
 import { AlertMapper } from './alert.mapper';
 import { AlertRepository } from './alert.repository';
 
 @Injectable()
 export class AlertService {
-  constructor(private readonly alertRepository: AlertRepository) {}
+  constructor(
+    private readonly alertRepository: AlertRepository,
+    private readonly configService: ConfigService,
+  ) {}
 
   async listChannels(workspaceId: string): Promise<NotificationChannelItem[]> {
     const records = await this.alertRepository.listChannels(workspaceId);
@@ -61,6 +65,8 @@ export class AlertService {
       title: 'DevPulse Test Notification',
       body: `Channel "${channel.name}" is connected and ready to receive alerts.`,
       payload: { event: 'TEST', channelId: channel.id },
+      resendApiKey: this.configService.get<string>('RESEND_API_KEY'),
+      mailFrom: this.configService.get<string>('MAIL_FROM'),
     });
 
     if (!result.ok) {

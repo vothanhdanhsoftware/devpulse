@@ -41,6 +41,16 @@ export const createNotificationChannelSchema = z.discriminatedUnion('type', [
   createWebhookChannelSchema,
 ]);
 
+export const notificationChannelFormSchema = z.object({
+  name: z.string().trim().min(2, 'Tên kênh tối thiểu 2 ký tự').max(80),
+  type: notificationChannelTypeSchema,
+  botToken: z.string().optional(),
+  chatId: z.string().optional(),
+  recipientsText: z.string().optional(),
+  url: z.string().optional(),
+  secret: z.string().optional(),
+});
+
 export const createAlertRuleSchema = z.object({
   name: z.string().trim().min(2, 'Tên quy tắc tối thiểu 2 ký tự').max(100),
   projectId: z.string().uuid('projectId không hợp lệ').nullable().optional(),
@@ -76,6 +86,7 @@ export const toggleAlertRuleSchema = z.object({
 export type CreateNotificationChannelInput = z.infer<
   typeof createNotificationChannelSchema
 >;
+export type NotificationChannelFormInput = z.infer<typeof notificationChannelFormSchema>;
 export type CreateAlertRuleInput = z.infer<typeof createAlertRuleSchema>;
 export type UpdateAlertRuleInput = z.infer<typeof updateAlertRuleSchema>;
 export type ToggleAlertRuleInput = z.infer<typeof toggleAlertRuleSchema>;

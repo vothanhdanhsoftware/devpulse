@@ -229,6 +229,7 @@ model MonitorCheck {
   monitor Monitor @relation(fields: [monitorId], references: [id], onDelete: Cascade)
 
   @@index([monitorId, checkedAt(sort: Desc)])
+  @@index([checkedAt])
   @@map("monitor_checks")
 }
 

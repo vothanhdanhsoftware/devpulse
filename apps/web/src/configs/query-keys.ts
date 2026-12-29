@@ -7,6 +7,7 @@ export const QUERY_KEYS = {
   projects: (workspaceId: string) => ['workspaces', workspaceId, 'projects'] as const,
   projectDetail: (workspaceId: string, projectId: string) =>
     ['workspaces', workspaceId, 'projects', projectId] as const,
+  apiKeysRoot: (workspaceId: string) => ['workspaces', workspaceId, 'api-keys'] as const,
   apiKeys: (
     workspaceId: string,
     projectId?: string,

@@ -45,3 +45,19 @@ export interface NotificationJobData {
   responseTimeMs: number;
   occurredAt: string;
 }
+
+export interface DispatchNotificationParams {
+  type: NotificationChannelType;
+  config: Record<string, unknown>;
+  title: string;
+  body: string;
+  payload?: Record<string, unknown>;
+  resendApiKey?: string;
+  mailFrom?: string;
+  timeoutMs?: number;
+}
+
+export interface DispatchNotificationResult {
+  ok: boolean;
+  error?: string;
+}

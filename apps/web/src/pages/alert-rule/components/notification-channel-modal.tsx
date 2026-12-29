@@ -1,29 +1,18 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
 import { NOTIFICATION_CHANNEL_TYPES } from '@devpulse/shared-constants';
 import type { NotificationChannelType } from '@devpulse/shared-types';
 import {
   createNotificationChannelSchema,
+  notificationChannelFormSchema,
   type CreateNotificationChannelInput,
+  type NotificationChannelFormInput,
 } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../../../apis';
 import { Form, FormField, Input, Modal, Select, toast } from '../../../components/ui';
 import { useCreateNotificationChannelMutation, useTranslation } from '../../../hooks';
 import type { NotificationChannelModalProps } from './alert-components.types';
-
-const channelFormSchema = z.object({
-  name: z.string().trim().min(2).max(80),
-  type: z.enum(NOTIFICATION_CHANNEL_TYPES),
-  botToken: z.string().optional(),
-  chatId: z.string().optional(),
-  recipientsText: z.string().optional(),
-  url: z.string().optional(),
-  secret: z.string().optional(),
-});
-
-type ChannelFormValues = z.infer<typeof channelFormSchema>;
 
 export function NotificationChannelModal({
   open,
@@ -34,8 +23,8 @@ export function NotificationChannelModal({
   const createMutation = useCreateNotificationChannelMutation(workspaceId);
   const [selectedType, setSelectedType] = useState<NotificationChannelType>('TELEGRAM');
 
-  const form = useForm<ChannelFormValues>({
-    resolver: zodResolver(channelFormSchema),
+  const form = useForm<NotificationChannelFormInput>({
+    resolver: zodResolver(notificationChannelFormSchema),
     defaultValues: {
       name: '',
       type: 'TELEGRAM',
