@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    { "path": "./apps/api" },
+    { "path": "./apps/web" },
+    { "path": "./apps/monitor-worker" },
+    { "path": "./apps/telemetry-worker" },
+    { "path": "./shared/shared-types" },
+    { "path": "./shared/shared-constants" },
+    { "path": "./shared/shared-utils" },
+    { "path": "./shared/shared-validation" }
+  ]
+}

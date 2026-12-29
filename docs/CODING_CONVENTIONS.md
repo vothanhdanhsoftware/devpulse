@@ -38,6 +38,7 @@ Luôn dùng `kebab-case`, tách từ `developer`:
   - **Cấm** import tương đối xuyên giữa các app (ví dụ cấm `apps/web` import từ `apps/api`).
 - **Quy tắc cho `shared/*`:**
   - Chỉ chứa TypeScript thuần (types, constants, pure helper functions, Zod schemas).
+  - **Mỗi nhóm nghiệp vụ tách thành 1 file riêng** trong `src/` (`auth.types.ts`, `workspace.constants.ts`, `string.utils.ts`, `auth.schema.ts`…); file `src/index.ts` **chỉ dùng để `export *` tổng hợp** (barrel file), không viết trực tiếp logic/type vào `index.ts`.
   - **Không** phụ thuộc vào NestJS, Prisma, React hay Ant Design để dùng chung được cho cả Backend và Frontend.
 
 ---
@@ -72,15 +73,17 @@ Luôn dùng `kebab-case`, tách từ `developer`:
 
 ## 4. Quy chuẩn Backend (`apps/api` & Workers)
 
-### 4.1. Cấu trúc một Module NestJS
+### 4.1. Cấu trúc một Module NestJS (Bắt buộc: Controller → Service + Mapper → Repository + Types)
 Mỗi nghiệp vụ nằm trong `apps/api/src/modules/<feature>/`:
 ```text
 modules/workspace/
 ├── workspace.module.ts
-├── workspace.controller.ts   # Mỏng: chỉ nhận request, validate, gọi service
-├── workspace.service.ts      # Toàn bộ business logic & truy vấn Prisma
-├── guards/                   # Guard riêng của module (nếu có)
-└── dto/                      # Type/DTO nội bộ (ưu tiên dùng Zod từ shared-validation)
+├── workspace.controller.ts   # Mỏng: chỉ nhận request, validate bằng Zod, gọi service
+├── workspace.service.ts      # Business logic, kiểm tra quyền, gọi Mapper (KHÔNG gọi PrismaService)
+├── workspace.mapper.ts       # Thuần TS: chuyển đổi raw Prisma record -> DTO @devpulse/shared-types
+├── workspace.repository.ts   # Duy nhất lớp này inject PrismaService & trả về raw Prisma record
+├── workspace.types.ts        # Toàn bộ interface/type nội bộ của module (raw records, params, results)
+└── guards/                   # Guard riêng của module (nếu có)
 ```
 
 ### 4.2. Validation & Response Format
