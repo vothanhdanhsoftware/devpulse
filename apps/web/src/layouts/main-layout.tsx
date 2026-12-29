@@ -57,7 +57,9 @@ export function MainLayout() {
         ? ROUTES.API_KEYS
         : location.pathname.startsWith(ROUTES.MONITORS)
           ? ROUTES.MONITORS
-          : ROUTES.DASHBOARD;
+          : location.pathname.startsWith(ROUTES.INCIDENTS)
+            ? ROUTES.INCIDENTS
+            : ROUTES.DASHBOARD;
 
   const menuItems = useMemo<MenuProps['items']>(
     () => [
@@ -87,11 +89,9 @@ export function MainLayout() {
         label: t('menu.monitors'),
       },
       {
-        key: 'incidents',
+        key: ROUTES.INCIDENTS,
         icon: <AlertTriangle size={ICON_SIZE} />,
         label: t('menu.incidents'),
-        title: t('common:badges.comingSoon'),
-        disabled: true,
       },
       {
         key: 'alert-rules',

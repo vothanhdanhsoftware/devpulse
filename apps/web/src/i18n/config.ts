@@ -6,6 +6,7 @@ import apiKeyEn from './locales/en/api-key.json';
 import authEn from './locales/en/auth.json';
 import commonEn from './locales/en/common.json';
 import dashboardEn from './locales/en/dashboard.json';
+import incidentEn from './locales/en/incident.json';
 import layoutEn from './locales/en/layout.json';
 import monitorEn from './locales/en/monitor.json';
 import projectEn from './locales/en/project.json';
@@ -14,6 +15,7 @@ import apiKeyVi from './locales/vi/api-key.json';
 import authVi from './locales/vi/auth.json';
 import commonVi from './locales/vi/common.json';
 import dashboardVi from './locales/vi/dashboard.json';
+import incidentVi from './locales/vi/incident.json';
 import layoutVi from './locales/vi/layout.json';
 import monitorVi from './locales/vi/monitor.json';
 import projectVi from './locales/vi/project.json';
@@ -28,6 +30,7 @@ const viResources: I18nResources = {
   project: projectVi,
   apiKey: apiKeyVi,
   monitor: monitorVi,
+  incident: incidentVi,
 };
 
 /** Ràng kiểu chặt: thiếu bất kỳ key lồng nhau nào ở `en/*.json` so với `vi/*.json` sẽ báo lỗi biên dịch. */
@@ -40,6 +43,7 @@ const enResources: I18nResources = {
   project: projectEn,
   apiKey: apiKeyEn,
   monitor: monitorEn,
+  incident: incidentEn,
 };
 
 void i18n.use(initReactI18next).init({
@@ -59,6 +63,7 @@ void i18n.use(initReactI18next).init({
     'project',
     'apiKey',
     'monitor',
+    'incident',
   ],
   interpolation: {
     escapeValue: false,

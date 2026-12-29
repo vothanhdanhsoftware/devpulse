@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  INCIDENT_STATUS_VALUES,
   MONITOR_DEFAULTS,
   MONITOR_HTTP_METHODS,
   MONITOR_STATUS_VALUES,
@@ -8,6 +9,8 @@ import {
 export const httpMethodSchema = z.enum(MONITOR_HTTP_METHODS);
 
 export const monitorStatusSchema = z.enum(MONITOR_STATUS_VALUES);
+
+export const incidentStatusSchema = z.enum(INCIDENT_STATUS_VALUES);
 
 export const monitorHeadersSchema = z
   .record(

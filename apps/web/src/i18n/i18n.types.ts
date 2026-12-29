@@ -2,6 +2,7 @@ import type apiKeyVi from './locales/vi/api-key.json';
 import type authVi from './locales/vi/auth.json';
 import type commonVi from './locales/vi/common.json';
 import type dashboardVi from './locales/vi/dashboard.json';
+import type incidentVi from './locales/vi/incident.json';
 import type layoutVi from './locales/vi/layout.json';
 import type monitorVi from './locales/vi/monitor.json';
 import type projectVi from './locales/vi/project.json';
@@ -16,6 +17,7 @@ export type I18nResources = {
   project: typeof projectVi;
   apiKey: typeof apiKeyVi;
   monitor: typeof monitorVi;
+  incident: typeof incidentVi;
 };
 
 export type I18nNamespace = keyof I18nResources;

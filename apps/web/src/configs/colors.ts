@@ -2,6 +2,7 @@ import type {
   ApiKeyStatus,
   EnvironmentType,
   HttpMethod,
+  IncidentStatus,
   MonitorStatus,
   WorkspaceRole,
 } from '@devpulse/shared-types';
@@ -86,4 +87,9 @@ export const TAG_COLORS = {
     DELETE: 'red',
     HEAD: 'purple',
   } satisfies Record<HttpMethod, string>,
+  incidentStatus: {
+    OPEN: 'error',
+    ACKNOWLEDGED: 'warning',
+    RESOLVED: 'success',
+  } satisfies Record<IncidentStatus, string>,
 } as const;

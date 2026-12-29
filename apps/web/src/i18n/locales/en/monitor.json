@@ -74,6 +74,7 @@
   "drawer": {
     "title": "Monitor Details — {{name}}",
     "configTitle": "Probe configuration",
+    "latencyChartTitle": "Response Latency Trend (ms)",
     "checksTitle": "Recent check history ({{count}})",
     "emptyChecks": "No checks recorded yet. Monitor Worker results will appear here.",
     "checkColumns": {

@@ -34,3 +34,5 @@ export const MONITOR_STATUS_VALUES = [
 ] as const;
 
 export const MONITOR_INTERVAL_PRESETS = [30, 60, 300, 600] as const;
+
+export const INCIDENT_STATUS_VALUES = ['OPEN', 'ACKNOWLEDGED', 'RESOLVED'] as const;
