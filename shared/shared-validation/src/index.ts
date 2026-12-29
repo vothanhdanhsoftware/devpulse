@@ -1,3 +1,4 @@
+export * from './alert.schema';
 export * from './auth.schema';
 export * from './monitor.schema';
 export * from './project.schema';

@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Plus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { createApiKeySchema, type CreateApiKeyInput } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../../../apis';
@@ -58,6 +59,7 @@ export function ApiKeyCreateModal({
       onOk={() => void onSubmit()}
       confirmLoading={createKeyMutation.isPending}
       okText={t('createModal.submitButton')}
+      okButtonProps={{ icon: <Plus size={14} /> }}
       cancelText={t('common:actions.cancel')}
     >
       <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>

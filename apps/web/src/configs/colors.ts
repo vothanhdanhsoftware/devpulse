@@ -4,6 +4,7 @@ import type {
   HttpMethod,
   IncidentStatus,
   MonitorStatus,
+  NotificationChannelType,
   WorkspaceRole,
 } from '@devpulse/shared-types';
 
@@ -92,4 +93,9 @@ export const TAG_COLORS = {
     ACKNOWLEDGED: 'warning',
     RESOLVED: 'success',
   } satisfies Record<IncidentStatus, string>,
+  channelType: {
+    TELEGRAM: 'blue',
+    EMAIL: 'purple',
+    WEBHOOK: 'cyan',
+  } satisfies Record<NotificationChannelType, string>,
 } as const;

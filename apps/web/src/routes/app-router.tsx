@@ -1,10 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ROUTES } from '../configs';
 import { MainLayout } from '../layouts/main-layout';
+import { AlertRulesPage } from '../pages/alert-rule/alert-rules-page';
 import { ApiKeysPage } from '../pages/api-key/api-keys-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { RegisterPage } from '../pages/auth/register-page';
 import { OverviewPage } from '../pages/dashboard/overview-page';
+import { NotFoundPage } from '../pages/error/not-found-page';
 import { IncidentsPage } from '../pages/incident/incidents-page';
 import { MonitorsPage } from '../pages/monitor/monitors-page';
 import { ProjectsPage } from '../pages/project/projects-page';
@@ -28,11 +30,13 @@ export function AppRouter() {
             <Route path={ROUTES.API_KEYS} element={<ApiKeysPage />} />
             <Route path={ROUTES.MONITORS} element={<MonitorsPage />} />
             <Route path={ROUTES.INCIDENTS} element={<IncidentsPage />} />
+            <Route path={ROUTES.ALERT_RULES} element={<AlertRulesPage />} />
             <Route path={ROUTES.WORKSPACE_MEMBERS} element={<WorkspaceMembersPage />} />
           </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+        <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

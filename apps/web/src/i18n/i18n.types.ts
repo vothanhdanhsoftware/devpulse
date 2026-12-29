@@ -1,3 +1,4 @@
+import type alertVi from './locales/vi/alert.json';
 import type apiKeyVi from './locales/vi/api-key.json';
 import type authVi from './locales/vi/auth.json';
 import type commonVi from './locales/vi/common.json';
@@ -18,6 +19,7 @@ export type I18nResources = {
   apiKey: typeof apiKeyVi;
   monitor: typeof monitorVi;
   incident: typeof incidentVi;
+  alert: typeof alertVi;
 };
 
 export type I18nNamespace = keyof I18nResources;

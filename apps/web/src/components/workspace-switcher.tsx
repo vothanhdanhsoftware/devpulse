@@ -87,6 +87,7 @@ export function WorkspaceSwitcher(): ReactElement {
         onOk={() => void onSubmit()}
         confirmLoading={createWorkspaceMutation.isPending}
         okText={t('switcher.createButton')}
+        okButtonProps={{ icon: <Plus size={14} /> }}
         cancelText={t('common:actions.cancel')}
       >
         <Form layout="vertical" onSubmitCapture={(e) => void onSubmit(e)}>

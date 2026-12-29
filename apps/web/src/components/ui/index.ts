@@ -25,6 +25,7 @@ export * from './select';
 export * from './space';
 export * from './spin';
 export * from './statistic';
+export * from './switch';
 export * from './table';
 export * from './tag';
 export * from './toast';

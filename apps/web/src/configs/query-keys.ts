@@ -7,6 +7,7 @@ export const QUERY_KEYS = {
   projects: (workspaceId: string) => ['workspaces', workspaceId, 'projects'] as const,
   projectDetail: (workspaceId: string, projectId: string) =>
     ['workspaces', workspaceId, 'projects', projectId] as const,
+  apiKeysRoot: (workspaceId: string) => ['workspaces', workspaceId, 'api-keys'] as const,
   apiKeys: (
     workspaceId: string,
     projectId?: string,
@@ -27,4 +28,8 @@ export const QUERY_KEYS = {
   incidents: (workspaceId: string) => ['workspaces', workspaceId, 'incidents'] as const,
   dashboardOverview: (workspaceId: string) =>
     ['workspaces', workspaceId, 'dashboard', 'overview'] as const,
+  notificationChannels: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'alerts', 'channels'] as const,
+  alertRules: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'alerts', 'rules'] as const,
 } as const;

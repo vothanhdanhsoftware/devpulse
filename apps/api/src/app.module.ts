@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AlertModule } from './modules/alert/alert.module';
 import { ApiKeyModule } from './modules/api-key/api-key.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
@@ -24,6 +25,7 @@ import { PrismaModule } from './prisma/prisma.module';
     MonitorModule,
     IncidentModule,
     DashboardModule,
+    AlertModule,
     HealthModule,
   ],
 })

@@ -1,4 +1,5 @@
 export { useTranslation } from 'react-i18next';
+export * from './use-alert-queries';
 export * from './use-api-key-queries';
 export * from './use-auth';
 export * from './use-dashboard-queries';

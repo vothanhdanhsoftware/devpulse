@@ -6,15 +6,16 @@ export interface DashboardMonitorStatusRow {
   isActive: boolean;
 }
 
-export interface DashboardCheckSampleRow {
-  isUp: boolean;
-  responseTimeMs: number;
-  checkedAt: Date;
+export interface DashboardHourlyAggregateRow {
+  hour: Date;
+  totalChecks: bigint;
+  upChecks: bigint;
+  latencySum: bigint;
 }
 
 export interface DashboardOverviewRaw {
   monitors: DashboardMonitorStatusRow[];
-  checks24h: DashboardCheckSampleRow[];
+  hourlyBuckets: DashboardHourlyAggregateRow[];
   openIncidents: number;
   recentIncidents: IncidentRecord[];
 }

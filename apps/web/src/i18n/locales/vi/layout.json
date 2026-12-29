@@ -10,7 +10,9 @@
   },
   "header": {
     "toggleSidebar": "Đóng / mở thanh bên",
-    "notifications": "Thông báo",
-    "noNotifications": "Chưa có thông báo nào"
+    "notifications": "Thông báo sự cố",
+    "noNotifications": "Chưa có sự cố nào — mọi dịch vụ đều ổn định",
+    "activeCount": "{{count}} đang mở",
+    "viewAllIncidents": "Xem tất cả sự cố"
   }
 }

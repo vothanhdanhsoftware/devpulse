@@ -10,5 +10,11 @@
   },
   "errors": {
     "invalidData": "Invalid input data"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backButton": "Go back",
+    "homeButton": "Back to dashboard"
   }
 }

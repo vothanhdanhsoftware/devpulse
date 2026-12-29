@@ -16,22 +16,20 @@ import {
   Users,
 } from 'lucide-react';
 import { LanguageSwitcher } from '../components/language-switcher';
+import { NotificationBell } from '../components/notification-bell';
 import {
   Avatar,
-  Badge,
   Button,
   Dropdown,
-  Empty,
-  EMPTY_IMAGE_SIMPLE,
   Layout,
   LayoutContent,
   LayoutHeader,
   LayoutSider,
   Menu,
-  Popover,
   Space,
   Tag,
   Text,
+  Tooltip,
   toast,
   type MenuProps,
 } from '../components/ui';
@@ -59,7 +57,9 @@ export function MainLayout() {
           ? ROUTES.MONITORS
           : location.pathname.startsWith(ROUTES.INCIDENTS)
             ? ROUTES.INCIDENTS
-            : ROUTES.DASHBOARD;
+            : location.pathname.startsWith(ROUTES.ALERT_RULES)
+              ? ROUTES.ALERT_RULES
+              : ROUTES.DASHBOARD;
 
   const menuItems = useMemo<MenuProps['items']>(
     () => [
@@ -94,11 +94,9 @@ export function MainLayout() {
         label: t('menu.incidents'),
       },
       {
-        key: 'alert-rules',
+        key: ROUTES.ALERT_RULES,
         icon: <Bell size={ICON_SIZE} />,
         label: t('menu.alertRules'),
-        title: t('common:badges.comingSoon'),
-        disabled: true,
       },
     ],
     [t],
@@ -133,15 +131,6 @@ export function MainLayout() {
 
   const userInitial = user?.fullName.trim().charAt(0).toUpperCase() ?? '?';
 
-  const notificationContent = (
-    <div className="w-72 py-2">
-      <div className="mb-2 border-0 border-b border-solid border-border px-1 pb-2 text-sm font-semibold text-base">
-        {t('header.notifications')}
-      </div>
-      <Empty image={EMPTY_IMAGE_SIMPLE} description={t('header.noNotifications')} />
-    </div>
-  );
-
   return (
     <Layout className="min-h-screen">
       <LayoutSider
@@ -154,29 +143,56 @@ export function MainLayout() {
         onCollapse={setCollapsed}
         className="border-0 border-r border-solid border-border bg-sider"
       >
-        <div
-          className={`flex h-16 items-center gap-2.5 border-0 border-b border-solid border-border ${
-            collapsed ? 'justify-center px-0' : 'justify-start px-6'
-          }`}
-        >
-          <Activity size={22} className="shrink-0 text-primary" />
-          {!collapsed && (
-            <span className="text-lg font-bold tracking-tight text-base">DevPulse</span>
-          )}
-        </div>
+        <div className="flex h-full flex-col">
+          <div
+            className={`flex h-16 shrink-0 items-center gap-2.5 border-0 border-b border-solid border-border ${
+              collapsed ? 'justify-center px-0' : 'justify-start px-6'
+            }`}
+          >
+            <Activity size={22} className="shrink-0 text-primary" />
+            {!collapsed && (
+              <span className="text-lg font-bold tracking-tight text-base">DevPulse</span>
+            )}
+          </div>
 
-        <Menu
-          theme="light"
-          mode="inline"
-          selectedKeys={[selectedKey]}
-          items={menuItems}
-          className="!border-e-0 pt-2"
-          onClick={({ key }) => {
-            if (key.startsWith('/')) {
-              navigate(key);
-            }
-          }}
-        />
+          <div className="flex-1 overflow-y-auto">
+            <Menu
+              theme="light"
+              mode="inline"
+              selectedKeys={[selectedKey]}
+              items={menuItems}
+              className="!border-e-0 pt-2"
+              onClick={({ key }) => {
+                if (key.startsWith('/')) {
+                  navigate(key);
+                }
+              }}
+            />
+          </div>
+
+          <div className="shrink-0 border-0 border-t border-solid border-border p-3">
+            <Tooltip
+              title={collapsed ? t('auth:logout.button') : undefined}
+              placement="right"
+            >
+              <Button
+                type="text"
+                danger
+                block
+                icon={<LogOut size={ICON_SIZE} />}
+                aria-label={t('auth:logout.button')}
+                className={
+                  collapsed
+                    ? '!flex !items-center !justify-center'
+                    : '!flex !items-center !justify-start'
+                }
+                onClick={() => void handleLogout()}
+              >
+                {!collapsed && t('auth:logout.button')}
+              </Button>
+            </Tooltip>
+          </div>
+        </div>
       </LayoutSider>
 
       <Layout>
@@ -215,22 +231,7 @@ export function MainLayout() {
               </Tag>
             )}
 
-            <Popover
-              content={notificationContent}
-              trigger="click"
-              placement="bottomRight"
-            >
-              <Button
-                type="text"
-                aria-label={t('header.notifications')}
-                title={t('header.notifications')}
-                icon={
-                  <Badge count={0} dot={false} size="small">
-                    <Bell size={18} className="text-secondary" />
-                  </Badge>
-                }
-              />
-            </Popover>
+            <NotificationBell />
 
             <Dropdown
               menu={{ items: userMenuItems }}

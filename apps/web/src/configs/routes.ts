@@ -7,4 +7,5 @@ export const ROUTES = {
   API_KEYS: '/api-keys',
   MONITORS: '/monitors',
   INCIDENTS: '/incidents',
+  ALERT_RULES: '/alert-rules',
 } as const;

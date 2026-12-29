@@ -1,16 +1,9 @@
 import type {
   ApiSuccessResponse,
   IncidentItem,
-  IncidentStatus,
+  ListIncidentsQueryParams,
 } from '@devpulse/shared-types';
 import { apiClient } from './api-client';
-
-export interface ListIncidentsQueryParams {
-  status?: IncidentStatus;
-  projectId?: string;
-  monitorId?: string;
-  search?: string;
-}
 
 export async function listIncidentsApi(
   params?: ListIncidentsQueryParams,

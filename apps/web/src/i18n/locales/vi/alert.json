@@ -1,0 +1,116 @@
+{
+  "title": "Alert Rules & Kênh cảnh báo",
+  "subtitle": "Cấu hình Telegram Bot, Email, Webhook và quy tắc gửi cảnh báo tự động khi dịch vụ DOWN / phục hồi",
+  "tabs": {
+    "rules": "Quy tắc cảnh báo ({{count}})",
+    "channels": "Kênh thông báo ({{count}})"
+  },
+  "createRuleButton": "Tạo quy tắc",
+  "createChannelButton": "Thêm kênh thông báo",
+  "noChannelHint": "Hãy thêm ít nhất một kênh thông báo trước khi tạo quy tắc cảnh báo",
+  "allProjects": "Tất cả Project",
+  "neverTriggered": "Chưa kích hoạt",
+  "summary": {
+    "totalRules": "Tổng quy tắc",
+    "activeRules": "Đang bật",
+    "totalChannels": "Kênh thông báo",
+    "telegramChannels": "Kênh Telegram"
+  },
+  "filters": {
+    "searchRules": "Tìm theo tên quy tắc hoặc kênh...",
+    "allProjects": "Tất cả Project",
+    "reset": "Xóa bộ lọc",
+    "resultRules": "Hiển thị {{count}} / {{total}} quy tắc",
+    "resultChannels": "Hiển thị {{count}} / {{total}} kênh"
+  },
+  "channelTypes": {
+    "TELEGRAM": "Telegram Bot",
+    "EMAIL": "Email",
+    "WEBHOOK": "Webhook"
+  },
+  "ruleColumns": {
+    "name": "Quy tắc",
+    "scope": "Phạm vi Project",
+    "channel": "Kênh nhận",
+    "events": "Sự kiện",
+    "cooldown": "Cooldown",
+    "status": "Trạng thái",
+    "actions": "Thao tác"
+  },
+  "channelColumns": {
+    "name": "Tên kênh",
+    "type": "Loại",
+    "target": "Đích nhận",
+    "rules": "Quy tắc gắn",
+    "createdAt": "Ngày tạo",
+    "actions": "Thao tác"
+  },
+  "events": {
+    "down": "Khi DOWN",
+    "recovered": "Khi phục hồi"
+  },
+  "status": {
+    "active": "Đang bật",
+    "paused": "Tạm dừng"
+  },
+  "emptyRules": "Chưa có quy tắc cảnh báo nào",
+  "emptyRulesFiltered": "Không tìm thấy quy tắc nào khớp bộ lọc",
+  "emptyChannels": "Chưa có kênh thông báo nào (Telegram, Email, Webhook)",
+  "actions": {
+    "test": "Gửi thử",
+    "pause": "Tạm dừng",
+    "resume": "Bật lại",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "more": "Thao tác khác",
+    "deleteRuleTitle": "Xóa quy tắc \"{{name}}\"?",
+    "confirmDeleteRule": "Bạn chắc chắn muốn xóa quy tắc cảnh báo này?",
+    "deleteChannelTitle": "Xóa kênh \"{{name}}\"?",
+    "confirmDeleteChannel": "Xóa kênh này sẽ xóa toàn bộ quy tắc cảnh báo đang gắn với nó. Tiếp tục?"
+  },
+  "channelModal": {
+    "title": "Thêm kênh thông báo",
+    "nameLabel": "Tên kênh",
+    "namePlaceholder": "Ví dụ: Telegram Ops Group",
+    "typeLabel": "Loại kênh",
+    "botTokenLabel": "Telegram Bot Token",
+    "botTokenPlaceholder": "123456789:AAH...",
+    "chatIdLabel": "Telegram Chat ID",
+    "chatIdPlaceholder": "-1001234567890",
+    "recipientsLabel": "Danh sách Email (cách nhau bằng dấu phẩy)",
+    "recipientsPlaceholder": "ops@company.com, dev@company.com",
+    "webhookUrlLabel": "Webhook URL",
+    "webhookUrlPlaceholder": "https://hooks.example.com/devpulse",
+    "webhookSecretLabel": "Secret Header (tùy chọn)",
+    "webhookSecretPlaceholder": "Gửi kèm trong X-DevPulse-Secret"
+  },
+  "ruleModal": {
+    "createTitle": "Tạo quy tắc cảnh báo",
+    "editTitle": "Cập nhật quy tắc cảnh báo",
+    "nameLabel": "Tên quy tắc",
+    "namePlaceholder": "Ví dụ: Cảnh báo Production về Telegram",
+    "projectLabel": "Áp dụng cho Project (để trống = tất cả)",
+    "channelLabel": "Kênh thông báo",
+    "channelPlaceholder": "Chọn kênh nhận cảnh báo",
+    "notifyOnDownLabel": "Gửi khi sự cố mở (DOWN)",
+    "notifyOnRecoveredLabel": "Gửi khi dịch vụ phục hồi (RECOVERED)",
+    "cooldownLabel": "Thời gian chờ giữa 2 lần gửi (phút)"
+  },
+  "toast": {
+    "channelCreated": "Đã thêm kênh \"{{name}}\"",
+    "channelCreateFailed": "Không thể tạo kênh thông báo",
+    "channelTestSent": "Đã gửi tin nhắn kiểm tra thành công",
+    "channelTestFailed": "Gửi tin nhắn kiểm tra thất bại",
+    "channelDeleted": "Đã xóa kênh thông báo",
+    "channelDeleteFailed": "Không thể xóa kênh thông báo",
+    "ruleCreated": "Đã tạo quy tắc \"{{name}}\"",
+    "ruleCreateFailed": "Không thể tạo quy tắc cảnh báo",
+    "ruleUpdated": "Đã cập nhật quy tắc cảnh báo",
+    "ruleUpdateFailed": "Không thể cập nhật quy tắc cảnh báo",
+    "rulePaused": "Đã tạm dừng quy tắc cảnh báo",
+    "ruleResumed": "Đã bật lại quy tắc cảnh báo",
+    "ruleToggleFailed": "Không thể đổi trạng thái quy tắc",
+    "ruleDeleted": "Đã xóa quy tắc cảnh báo",
+    "ruleDeleteFailed": "Không thể xóa quy tắc cảnh báo"
+  }
+}
