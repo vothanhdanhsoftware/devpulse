@@ -83,3 +83,16 @@ export interface ApiKeySuccessTypes {
   API_KEY_CREATED: SuccessType;
   API_KEY_REVOKED: SuccessType;
 }
+
+export interface MonitorErrorTypes {
+  MONITOR_NOT_FOUND: ErrorType;
+  MONITOR_ENVIRONMENT_NOT_FOUND: ErrorType;
+}
+
+export interface MonitorSuccessTypes {
+  MONITOR_CREATED: SuccessType;
+  MONITOR_UPDATED: SuccessType;
+  MONITOR_DELETED: SuccessType;
+  MONITOR_PAUSED: SuccessType;
+  MONITOR_RESUMED: SuccessType;
+}

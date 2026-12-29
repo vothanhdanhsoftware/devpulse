@@ -1,0 +1,100 @@
+{
+  "title": "Monitors",
+  "subtitle": "Track endpoint uptime, response latency, and health status across environments",
+  "createButton": "Create Monitor",
+  "searchPlaceholder": "Search by monitor name or URL...",
+  "filterAllProjects": "All Projects",
+  "filterAllStatuses": "All statuses",
+  "empty": "No monitors yet in this workspace",
+  "emptyFiltered": "No monitors match the current filter",
+  "noProjectHint": "Create at least one project before adding a monitor",
+  "neverChecked": "Never checked",
+  "summary": {
+    "totalMonitors": "Total Monitors",
+    "upMonitors": "Operational (UP)",
+    "downMonitors": "Down",
+    "pausedMonitors": "Paused / Pending"
+  },
+  "filters": {
+    "reset": "Clear filters",
+    "result": "Showing {{count}} of {{total}} monitors"
+  },
+  "status": {
+    "UP": "UP",
+    "DOWN": "DOWN",
+    "DEGRADED": "Degraded",
+    "PAUSED": "Paused",
+    "PENDING": "Pending"
+  },
+  "intervals": {
+    "30": "Every 30s",
+    "60": "Every 1m",
+    "300": "Every 5m",
+    "600": "Every 10m",
+    "custom": "Every {{seconds}}s"
+  },
+  "columns": {
+    "name": "Monitor",
+    "scope": "Project / Environment",
+    "status": "Status",
+    "interval": "Interval",
+    "latency": "Latency",
+    "lastChecked": "Last Checked",
+    "actions": "Actions"
+  },
+  "actions": {
+    "more": "More actions",
+    "viewDetail": "View details",
+    "pause": "Pause",
+    "resume": "Resume",
+    "edit": "Edit",
+    "delete": "Delete",
+    "copyUrl": "Copy URL",
+    "copiedUrl": "Copied URL",
+    "deleteTitle": "Delete monitor \"{{name}}\"?",
+    "confirmDelete": "Deleting this monitor will remove all check history and related incidents. Continue?"
+  },
+  "modal": {
+    "createTitle": "Create new Monitor",
+    "editTitle": "Update Monitor",
+    "nameLabel": "Monitor name",
+    "namePlaceholder": "e.g. Smart HACCP Health Check",
+    "projectLabel": "Project",
+    "projectPlaceholder": "Select a project",
+    "environmentLabel": "Environment",
+    "environmentPlaceholder": "Select an environment",
+    "methodLabel": "HTTP Method",
+    "urlLabel": "Target URL",
+    "urlPlaceholder": "https://api.example.com/health",
+    "intervalLabel": "Check interval",
+    "timeoutLabel": "Timeout (ms)",
+    "expectedStatusLabel": "Expected HTTP status",
+    "failureThresholdLabel": "Failure threshold"
+  },
+  "drawer": {
+    "title": "Monitor Details — {{name}}",
+    "configTitle": "Probe configuration",
+    "checksTitle": "Recent check history ({{count}})",
+    "emptyChecks": "No checks recorded yet. Monitor Worker results will appear here.",
+    "checkColumns": {
+      "time": "Checked at",
+      "result": "Result",
+      "statusCode": "HTTP Status",
+      "latency": "Latency",
+      "error": "Error / Note"
+    }
+  },
+  "toast": {
+    "createSuccess": "Created monitor \"{{name}}\"",
+    "createFailed": "Failed to create monitor",
+    "updateSuccess": "Monitor updated",
+    "updateFailed": "Failed to update monitor",
+    "deleteSuccess": "Monitor deleted",
+    "deleteFailed": "Failed to delete monitor",
+    "pauseSuccess": "Monitor paused",
+    "resumeSuccess": "Monitor resumed",
+    "toggleFailed": "Failed to update monitor state",
+    "copySuccess": "Copied \"{{value}}\"",
+    "copyFailed": "Failed to copy to clipboard"
+  }
+}

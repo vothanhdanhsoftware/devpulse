@@ -21,4 +21,7 @@ export const QUERY_KEYS = {
       environmentId ?? 'all',
       search,
     ] as const,
+  monitors: (workspaceId: string) => ['workspaces', workspaceId, 'monitors'] as const,
+  monitorDetail: (workspaceId: string, monitorId: string) =>
+    ['workspaces', workspaceId, 'monitors', monitorId] as const,
 } as const;

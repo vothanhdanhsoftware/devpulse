@@ -13,6 +13,7 @@ export * from './form';
 export * from './form-field';
 export * from './grid';
 export * from './input';
+export * from './input-number';
 export * from './layout';
 export * from './menu';
 export * from './modal';

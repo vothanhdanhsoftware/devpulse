@@ -55,7 +55,9 @@ export function MainLayout() {
       ? ROUTES.PROJECTS
       : location.pathname.startsWith(ROUTES.API_KEYS)
         ? ROUTES.API_KEYS
-        : ROUTES.DASHBOARD;
+        : location.pathname.startsWith(ROUTES.MONITORS)
+          ? ROUTES.MONITORS
+          : ROUTES.DASHBOARD;
 
   const menuItems = useMemo<MenuProps['items']>(
     () => [
@@ -80,11 +82,9 @@ export function MainLayout() {
         label: t('menu.workspaceMembers'),
       },
       {
-        key: 'monitors',
+        key: ROUTES.MONITORS,
         icon: <Server size={ICON_SIZE} />,
         label: t('menu.monitors'),
-        title: t('common:badges.comingSoon'),
-        disabled: true,
       },
       {
         key: 'incidents',
