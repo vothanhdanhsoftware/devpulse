@@ -8,6 +8,7 @@ export function Modal({
   centered = true,
   okButtonProps,
   cancelButtonProps,
+  classNames,
   ...rest
 }: ModalProps): ReactElement {
   const defaultOkIcon = okButtonProps?.danger ? (
@@ -19,6 +20,11 @@ export function Modal({
   return (
     <AntModal
       centered={centered}
+      classNames={{
+        ...classNames,
+        body: `!pt-4 ${classNames?.body ?? ''}`.trim(),
+        footer: `!mt-5 ${classNames?.footer ?? ''}`.trim(),
+      }}
       okButtonProps={{
         icon: defaultOkIcon,
         ...okButtonProps,
