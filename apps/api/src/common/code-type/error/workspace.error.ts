@@ -72,5 +72,19 @@ export const workspaceErrorTypes = function (_id?: string): WorkspaceErrorTypes 
         en: 'Only the workspace OWNER can assign, modify, or remove an ADMIN',
       },
     },
+    WORKSPACE_INVITE_NOT_FOUND: {
+      errorCode: 'WORKSPACE_INVITE_NOT_FOUND',
+      message: {
+        vi: 'Không tìm thấy link mời trong Workspace này',
+        en: 'Invite link not found in this workspace',
+      },
+    },
+    WORKSPACE_INVITE_INVALID: {
+      errorCode: 'WORKSPACE_INVITE_INVALID',
+      message: {
+        vi: 'Link mời không hợp lệ, đã hết hạn, bị thu hồi hoặc đã hết lượt sử dụng',
+        en: 'Invite link is invalid, expired, revoked, or has reached its usage limit',
+      },
+    },
   };
 };

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
-import { Check, Copy, Pencil, UserPlus } from 'lucide-react';
+import { Check, Copy, Link2, Pencil, UserPlus } from 'lucide-react';
 import { WORKSPACE_ROLE_WEIGHT } from '@devpulse/shared-constants';
 import type { WorkspaceMemberItem, WorkspaceRole } from '@devpulse/shared-types';
 import { extractApiErrorMessage } from '../../apis';
@@ -25,6 +25,7 @@ import {
 import { copyToClipboard } from '../../utils';
 import {
   WorkspaceInviteModal,
+  WorkspaceInvitesDrawer,
   WorkspaceMemberFilter,
   WorkspaceMemberTable,
   WorkspaceRenameModal,
@@ -39,6 +40,7 @@ export function WorkspaceMembersPage(): ReactElement | null {
   const { t } = useTranslation('workspace');
 
   const [inviteOpen, setInviteOpen] = useState(false);
+  const [invitesDrawerOpen, setInvitesDrawerOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [filterRole, setFilterRole] = useState<WorkspaceRole | undefined>(undefined);
@@ -184,6 +186,9 @@ export function WorkspaceMembersPage(): ReactElement | null {
             <Button icon={<Pencil size={15} />} onClick={() => setRenameOpen(true)}>
               {t('info.renameButton')}
             </Button>
+            <Button icon={<Link2 size={15} />} onClick={() => setInvitesDrawerOpen(true)}>
+              {t('invites.button')}
+            </Button>
             <Button
               type="primary"
               icon={<UserPlus size={16} />}
@@ -244,6 +249,13 @@ export function WorkspaceMembersPage(): ReactElement | null {
         workspaceId={workspaceId}
         currentName={currentWorkspace.name}
         onClose={() => setRenameOpen(false)}
+      />
+
+      <WorkspaceInvitesDrawer
+        open={invitesDrawerOpen}
+        workspaceId={workspaceId}
+        callerRole={callerRole}
+        onClose={() => setInvitesDrawerOpen(false)}
       />
     </Space>
   );

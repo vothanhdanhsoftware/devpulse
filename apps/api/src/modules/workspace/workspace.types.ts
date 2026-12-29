@@ -26,3 +26,23 @@ export interface WorkspaceMemberWithUserRecord {
     fullName: string;
   };
 }
+
+export interface WorkspaceInviteRecord {
+  id: string;
+  workspaceId: string;
+  token: string;
+  role: WorkspaceRole;
+  maxUses: number | null;
+  usedCount: number;
+  expiresAt: Date;
+  revokedAt: Date | null;
+  createdAt: Date;
+  createdBy: {
+    fullName: string;
+  } | null;
+  workspace: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+}

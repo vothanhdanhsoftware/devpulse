@@ -22,11 +22,13 @@ import {
 } from '@common';
 import {
   addWorkspaceMemberSchema,
+  createWorkspaceInviteSchema,
   createWorkspaceSchema,
   updateWorkspaceMemberRoleSchema,
   updateWorkspaceSchema,
   type AddWorkspaceMemberInput,
   type CreateWorkspaceInput,
+  type CreateWorkspaceInviteInput,
   type UpdateWorkspaceInput,
   type UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
@@ -132,5 +134,43 @@ export class WorkspaceController {
       req.workspace!.role,
     );
     return ok(result, workspaceSuccessTypes().WORKSPACE_MEMBER_REMOVED);
+  }
+
+  @Get(':workspaceId/invites')
+  @UseGuards(WorkspaceRoleGuard)
+  @WorkspaceRoles('OWNER', 'ADMIN')
+  async listInvites(@Param('workspaceId') workspaceId: string) {
+    const invites = await this.workspaceService.listInvites(workspaceId);
+    return ok(invites);
+  }
+
+  @Post(':workspaceId/invites')
+  @UseGuards(WorkspaceRoleGuard)
+  @WorkspaceRoles('OWNER', 'ADMIN')
+  async createInvite(
+    @Param('workspaceId') workspaceId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: AuthenticatedRequest,
+    @Body(new ZodValidationPipe(createWorkspaceInviteSchema))
+    body: CreateWorkspaceInviteInput,
+  ) {
+    const created = await this.workspaceService.createInvite(
+      workspaceId,
+      user.id,
+      req.workspace!.role,
+      body,
+    );
+    return ok(created, workspaceSuccessTypes().WORKSPACE_INVITE_CREATED);
+  }
+
+  @Delete(':workspaceId/invites/:inviteId')
+  @UseGuards(WorkspaceRoleGuard)
+  @WorkspaceRoles('OWNER', 'ADMIN')
+  async revokeInvite(
+    @Param('workspaceId') workspaceId: string,
+    @Param('inviteId') inviteId: string,
+  ) {
+    const revoked = await this.workspaceService.revokeInvite(workspaceId, inviteId);
+    return ok(revoked, workspaceSuccessTypes().WORKSPACE_INVITE_REVOKED);
   }
 }

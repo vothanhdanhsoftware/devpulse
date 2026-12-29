@@ -37,5 +37,26 @@ export const workspaceSuccessTypes = function (_id?: string): WorkspaceSuccessTy
         en: 'Member removed from workspace successfully',
       },
     },
+    WORKSPACE_INVITE_CREATED: {
+      successCode: 'WORKSPACE_INVITE_CREATED',
+      message: {
+        vi: 'Đã tạo link mời tham gia Workspace',
+        en: 'Workspace invite link created successfully',
+      },
+    },
+    WORKSPACE_INVITE_REVOKED: {
+      successCode: 'WORKSPACE_INVITE_REVOKED',
+      message: {
+        vi: 'Đã thu hồi link mời',
+        en: 'Invite link revoked successfully',
+      },
+    },
+    WORKSPACE_INVITE_ACCEPTED: {
+      successCode: 'WORKSPACE_INVITE_ACCEPTED',
+      message: {
+        vi: 'Tham gia Workspace thành công',
+        en: 'Joined workspace successfully',
+      },
+    },
   };
 };

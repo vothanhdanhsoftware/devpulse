@@ -42,3 +42,10 @@ export interface WorkspaceRenameModalProps {
   currentName: string;
   onClose: () => void;
 }
+
+export interface WorkspaceInvitesDrawerProps {
+  open: boolean;
+  workspaceId: string | undefined;
+  callerRole: WorkspaceRole;
+  onClose: () => void;
+}
