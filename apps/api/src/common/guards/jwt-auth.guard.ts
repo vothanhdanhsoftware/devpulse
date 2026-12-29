@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { authErrorTypes } from '../code-type';
 import type {
   AccessTokenPayload,
   AuthenticatedRequest,
@@ -23,12 +24,12 @@ export class JwtAuthGuard implements CanActivate {
     const authHeader = request.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      throw new UnauthorizedException('Thiếu hoặc sai định dạng Access Token');
+      throw new UnauthorizedException(authErrorTypes().AUTH_MISSING_TOKEN);
     }
 
     const token = authHeader.slice(7).trim();
     if (!token) {
-      throw new UnauthorizedException('Thiếu Access Token');
+      throw new UnauthorizedException(authErrorTypes().AUTH_MISSING_TOKEN);
     }
 
     try {
@@ -43,7 +44,7 @@ export class JwtAuthGuard implements CanActivate {
       };
       return true;
     } catch {
-      throw new UnauthorizedException('Access Token không hợp lệ hoặc đã hết hạn');
+      throw new UnauthorizedException(authErrorTypes().AUTH_TOKEN_ERROR);
     }
   }
 }

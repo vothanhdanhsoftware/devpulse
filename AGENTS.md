@@ -34,5 +34,8 @@ Mọi thay đổi mã nguồn trong dự án **DevPulse** bắt buộc tuân th�
 
 - **3 nhánh chính:** `main` (Production), `staging` (Test), `developer` (Tích hợp tính năng). Mọi nhánh tính năng tách từ `developer` (`feat/*`, `fix/*`, `refactor/*`, `chore/*`).
 - **Commit:** Conventional Commits (`feat(api): ...`, `feat(web): ...`, `fix(worker): ...`).
+- **Response & Đa ngôn ngữ (`vi` / `en`) qua `@common`:**
+  - Tuyệt đối **không** throw chuỗi lỗi cứng trực tiếp trong Service/Guard. Mọi mã lỗi và thông báo thành công phải khai báo song ngữ `{ vi, en }` trong `apps/api/src/common/code-type/{error,success}/*.ts` (theo chuẩn `ErrorType` / `SuccessType`) và import qua alias `@common` (ví dụ: `throw new UnauthorizedException(authErrorTypes().AUTH_INCORRECT);` và `return ok(data, authSuccessTypes().AUTH_LOGIN_SUCCESS);`).
+  - Ở Frontend (`apps/web`), dùng `useLocale()` / `extractApiErrorMessage()` để tự động hiển thị đúng ngôn ngữ `vi` hoặc `en` người dùng đang chọn.
 - **Tách hàm tiện ích (`utils`):** Không viết hàm helper dùng chung rải rác trong `service` hay `component`. Hàm thuần TS chạy được cả Node & Browser đặt vào `shared/shared-utils/src/*.utils.ts`; hàm đặc thù Node (`node:crypto`, stream…) đặt vào `apps/api/src/common/utils/*.utils.ts`; hàm đặc thù Browser/DOM đặt vào `apps/web/src/features/<domain>/utils/*.utils.ts` hoặc `apps/web/src/lib/`.
 - **Kiểm tra bắt buộc trước khi kết thúc tác vụ code:** chạy `pnpm format` (hoặc `pnpm format:check`), `pnpm typecheck` và `pnpm build` (và `pnpm db:generate` nếu sửa `schema.prisma`).

@@ -7,14 +7,15 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import type { AuthMeResponse } from '@devpulse/shared-types';
-import { parseDurationToMs, slugify } from '@devpulse/shared-utils';
-import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
 import {
+  authErrorTypes,
   generateSecureToken,
   generateShortHex,
   sha256Hex,
-} from '../../common/utils/crypto.utils';
+} from '@common';
+import type { AuthMeResponse } from '@devpulse/shared-types';
+import { parseDurationToMs, slugify } from '@devpulse/shared-utils';
+import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
 import { AuthMapper } from './auth.mapper';
 import { AuthRepository } from './auth.repository';
 import type { IssuedAuthResult, RequestClientMeta } from './auth.types';
@@ -36,7 +37,7 @@ export class AuthService {
   ): Promise<IssuedAuthResult> {
     const taken = await this.authRepository.emailExists(input.email);
     if (taken) {
-      throw new ConflictException('Email này đã được đăng ký');
+      throw new ConflictException(authErrorTypes().AUTH_EMAIL_ALREADY_EXISTS);
     }
 
     const passwordHash = await bcrypt.hash(input.password, PASSWORD_SALT_ROUNDS);
@@ -77,16 +78,16 @@ export class AuthService {
     const user = await this.authRepository.findUserForLogin(input.email);
 
     if (!user || !user.passwordHash) {
-      throw new UnauthorizedException('Email hoặc mật khẩu không chính xác');
+      throw new UnauthorizedException(authErrorTypes().AUTH_INCORRECT);
     }
 
     if (!user.isActive) {
-      throw new ForbiddenException('Tài khoản đã bị vô hiệu hóa');
+      throw new ForbiddenException(authErrorTypes().AUTH_USER_INACTIVE);
     }
 
     const isPasswordValid = await bcrypt.compare(input.password, user.passwordHash);
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Email hoặc mật khẩu không chính xác');
+      throw new UnauthorizedException(authErrorTypes().AUTH_INCORRECT);
     }
 
     const rawRefreshToken = generateSecureToken(48);
@@ -119,20 +120,18 @@ export class AuthService {
     meta: RequestClientMeta,
   ): Promise<IssuedAuthResult> {
     if (!incomingRawToken) {
-      throw new UnauthorizedException('Không tìm thấy phiên đăng nhập');
+      throw new UnauthorizedException(authErrorTypes().AUTH_REFRESH_TOKEN_MISSING);
     }
 
     const incomingHash = sha256Hex(incomingRawToken);
     const storedToken = await this.authRepository.findRefreshTokenWithUser(incomingHash);
 
     if (!storedToken || storedToken.revokedAt || storedToken.expiresAt <= new Date()) {
-      throw new UnauthorizedException(
-        'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại',
-      );
+      throw new UnauthorizedException(authErrorTypes().AUTH_REFRESH_TOKEN_EXPIRED);
     }
 
     if (!storedToken.user.isActive) {
-      throw new ForbiddenException('Tài khoản đã bị vô hiệu hóa');
+      throw new ForbiddenException(authErrorTypes().AUTH_USER_INACTIVE);
     }
 
     const nextRawRefreshToken = generateSecureToken(48);
@@ -176,7 +175,7 @@ export class AuthService {
     const user = await this.authRepository.findUserById(userId);
 
     if (!user || !user.isActive) {
-      throw new UnauthorizedException('Tài khoản không hợp lệ');
+      throw new UnauthorizedException(authErrorTypes().AUTH_USER_NOT_FOUND);
     }
 
     const memberships = await this.authRepository.listUserWorkspaces(user.id);

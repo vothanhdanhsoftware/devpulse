@@ -10,6 +10,17 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  CurrentUser,
+  JwtAuthGuard,
+  ok,
+  WorkspaceRoleGuard,
+  WorkspaceRoles,
+  workspaceSuccessTypes,
+  ZodValidationPipe,
+  type AuthenticatedRequest,
+  type AuthenticatedUser,
+} from '@common';
+import {
   addWorkspaceMemberSchema,
   createWorkspaceSchema,
   updateWorkspaceMemberRoleSchema,
@@ -19,16 +30,6 @@ import {
   type UpdateWorkspaceInput,
   type UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
-import { WorkspaceRoles } from '../../common/decorators/workspace-roles.decorator';
-import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
-import { WorkspaceRoleGuard } from '../../common/guards/workspace-role.guard';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
-import type {
-  AuthenticatedRequest,
-  AuthenticatedUser,
-} from '../../common/types/authenticated-request';
-import { ok } from '../../common/utils/api-response';
 import { WorkspaceService } from './workspace.service';
 
 @Controller('workspaces')
@@ -45,10 +46,11 @@ export class WorkspaceController {
   @Post()
   async create(
     @CurrentUser() user: AuthenticatedUser,
-    @Body(new ZodValidationPipe(createWorkspaceSchema)) body: CreateWorkspaceInput,
+    @Body(new ZodValidationPipe(createWorkspaceSchema))
+    body: CreateWorkspaceInput,
   ) {
     const created = await this.workspaceService.create(user.id, body);
-    return ok(created);
+    return ok(created, workspaceSuccessTypes().WORKSPACE_CREATED);
   }
 
   @Get(':workspaceId')
@@ -67,14 +69,15 @@ export class WorkspaceController {
   async update(
     @Param('workspaceId') workspaceId: string,
     @Req() req: AuthenticatedRequest,
-    @Body(new ZodValidationPipe(updateWorkspaceSchema)) body: UpdateWorkspaceInput,
+    @Body(new ZodValidationPipe(updateWorkspaceSchema))
+    body: UpdateWorkspaceInput,
   ) {
     const updated = await this.workspaceService.update(
       workspaceId,
       req.workspace!.role,
       body,
     );
-    return ok(updated);
+    return ok(updated, workspaceSuccessTypes().WORKSPACE_UPDATED);
   }
 
   @Get(':workspaceId/members')
@@ -93,7 +96,7 @@ export class WorkspaceController {
     body: AddWorkspaceMemberInput,
   ) {
     const created = await this.workspaceService.addMember(workspaceId, body);
-    return ok(created);
+    return ok(created, workspaceSuccessTypes().WORKSPACE_MEMBER_ADDED);
   }
 
   @Patch(':workspaceId/members/:memberId')
@@ -112,7 +115,7 @@ export class WorkspaceController {
       req.workspace!.role,
       body,
     );
-    return ok(updated);
+    return ok(updated, workspaceSuccessTypes().WORKSPACE_MEMBER_ROLE_UPDATED);
   }
 
   @Delete(':workspaceId/members/:memberId')
@@ -128,6 +131,6 @@ export class WorkspaceController {
       memberId,
       req.workspace!.role,
     );
-    return ok(result);
+    return ok(result, workspaceSuccessTypes().WORKSPACE_MEMBER_REMOVED);
   }
 }

@@ -9,6 +9,7 @@ import { Reflector } from '@nestjs/core';
 import { HTTP_HEADERS } from '@devpulse/shared-constants';
 import type { WorkspaceRole } from '@devpulse/shared-types';
 import { WorkspaceRepository } from '../../modules/workspace/workspace.repository';
+import { commonErrorTypes, workspaceErrorTypes } from '../code-type';
 import { WORKSPACE_ROLES_KEY } from '../decorators/workspace-roles.decorator';
 import type { AuthenticatedRequest } from '../types/authenticated-request';
 
@@ -24,7 +25,7 @@ export class WorkspaceRoleGuard implements CanActivate {
     const user = request.user;
 
     if (!user?.id) {
-      throw new ForbiddenException('Chưa xác thực người dùng');
+      throw new ForbiddenException(commonErrorTypes().UNAUTHORIZED);
     }
 
     const paramWorkspaceId = request.params?.workspaceId;
@@ -33,7 +34,7 @@ export class WorkspaceRoleGuard implements CanActivate {
     const workspaceId = paramWorkspaceId || headerWorkspaceId;
 
     if (!workspaceId) {
-      throw new BadRequestException('Thiếu thông tin workspaceId');
+      throw new BadRequestException(workspaceErrorTypes().WORKSPACE_ID_REQUIRED);
     }
 
     const memberRole = await this.workspaceRepository.findMemberRole(
@@ -42,7 +43,7 @@ export class WorkspaceRoleGuard implements CanActivate {
     );
 
     if (!memberRole) {
-      throw new ForbiddenException('Bạn không có quyền truy cập Workspace này');
+      throw new ForbiddenException(workspaceErrorTypes().WORKSPACE_ACCESS_DENIED);
     }
 
     const requiredRoles = this.reflector.getAllAndOverride<WorkspaceRole[] | undefined>(
@@ -55,9 +56,7 @@ export class WorkspaceRoleGuard implements CanActivate {
       requiredRoles.length > 0 &&
       !requiredRoles.includes(memberRole)
     ) {
-      throw new ForbiddenException(
-        'Bạn không đủ quyền thực hiện thao tác này trong Workspace',
-      );
+      throw new ForbiddenException(workspaceErrorTypes().WORKSPACE_NO_PERMISSION);
     }
 
     request.workspace = {

@@ -10,6 +10,14 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import {
+  authSuccessTypes,
+  CurrentUser,
+  JwtAuthGuard,
+  ok,
+  ZodValidationPipe,
+  type AuthenticatedUser,
+} from '@common';
 import { AUTH_COOKIE_NAMES } from '@devpulse/shared-constants';
 import {
   loginSchema,
@@ -17,11 +25,6 @@ import {
   type LoginInput,
   type RegisterInput,
 } from '@devpulse/shared-validation';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
-import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
-import type { AuthenticatedUser } from '../../common/types/authenticated-request';
-import { ok } from '../../common/utils/api-response';
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -40,7 +43,7 @@ export class AuthController {
     });
 
     this.setRefreshCookie(res, result.rawRefreshToken, result.refreshMaxAgeMs);
-    return ok(result.session);
+    return ok(result.session, authSuccessTypes().AUTH_REGISTER_SUCCESS);
   }
 
   @Post('login')
@@ -56,7 +59,7 @@ export class AuthController {
     });
 
     this.setRefreshCookie(res, result.rawRefreshToken, result.refreshMaxAgeMs);
-    return ok(result.session);
+    return ok(result.session, authSuccessTypes().AUTH_LOGIN_SUCCESS);
   }
 
   @Post('refresh')
@@ -71,7 +74,7 @@ export class AuthController {
     });
 
     this.setRefreshCookie(res, result.rawRefreshToken, result.refreshMaxAgeMs);
-    return ok(result.session);
+    return ok(result.session, authSuccessTypes().AUTH_REFRESH_SUCCESS);
   }
 
   @Post('logout')
@@ -82,7 +85,7 @@ export class AuthController {
 
     await this.authService.logout(rawCookie);
     this.clearRefreshCookie(res);
-    return ok({ loggedOut: true });
+    return ok({ loggedOut: true }, authSuccessTypes().AUTH_LOGOUT_SUCCESS);
   }
 
   @Get('me')

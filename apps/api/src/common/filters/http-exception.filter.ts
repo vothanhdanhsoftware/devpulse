@@ -7,7 +7,38 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import type { ApiErrorResponse } from '@devpulse/shared-types';
+import type {
+  ApiErrorResponse,
+  ErrorType,
+  LocalizedMessage,
+} from '@devpulse/shared-types';
+import { commonErrorTypes } from '../code-type';
+
+function isLocalizedMessage(val: unknown): val is LocalizedMessage {
+  if (typeof val !== 'object' || val === null) {
+    return false;
+  }
+  const record = val as Record<string, unknown>;
+  return typeof record.vi === 'string' && typeof record.en === 'string';
+}
+
+function fallbackErrorByStatus(status: number): ErrorType {
+  const common = commonErrorTypes();
+  switch (status) {
+    case HttpStatus.BAD_REQUEST:
+      return common.VALIDATION_ERROR;
+    case HttpStatus.UNAUTHORIZED:
+      return common.UNAUTHORIZED;
+    case HttpStatus.FORBIDDEN:
+      return common.FORBIDDEN;
+    case HttpStatus.NOT_FOUND:
+      return common.NOT_FOUND;
+    case HttpStatus.CONFLICT:
+      return common.CONFLICT;
+    default:
+      return common.INTERNAL_SERVER_ERROR;
+  }
+}
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
@@ -18,21 +49,21 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     const response = ctx.getResponse<Response>();
 
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
-    let message = 'Lỗi hệ thống nội bộ';
+    let resolvedError: ErrorType = commonErrorTypes().INTERNAL_SERVER_ERROR;
     let errors: Record<string, string[]> | undefined;
 
     if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
+      resolvedError = fallbackErrorByStatus(statusCode);
       const resBody = exception.getResponse();
 
-      if (typeof resBody === 'string') {
-        message = resBody;
-      } else if (typeof resBody === 'object' && resBody !== null) {
+      if (typeof resBody === 'object' && resBody !== null) {
         const record = resBody as Record<string, unknown>;
-        if (typeof record.message === 'string') {
-          message = record.message;
-        } else if (Array.isArray(record.message)) {
-          message = record.message.join(', ');
+        if (typeof record.errorCode === 'string' && isLocalizedMessage(record.message)) {
+          resolvedError = {
+            errorCode: record.errorCode,
+            message: record.message,
+          };
         }
         if (typeof record.errors === 'object' && record.errors !== null) {
           errors = record.errors as Record<string, string[]>;
@@ -48,7 +79,8 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     const body: ApiErrorResponse = {
       success: false,
       statusCode,
-      message,
+      errorCode: resolvedError.errorCode,
+      message: resolvedError.message,
       ...(errors ? { errors } : {}),
       timestamp: new Date().toISOString(),
     };

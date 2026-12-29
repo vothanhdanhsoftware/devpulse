@@ -4,13 +4,20 @@ import type {
   ApiErrorResponse,
   ApiSuccessResponse,
   AuthSessionResponse,
+  LocalizedMessage,
 } from '@devpulse/shared-types';
 import type { RetryableRequestConfig } from './api-client.types';
+import { getCurrentLocale, resolveLocalizedMessage } from './locale';
 
 export const STORAGE_KEYS = {
   ACCESS_TOKEN: 'devpulse_access_token',
   WORKSPACE_ID: 'devpulse_workspace_id',
 } as const;
+
+const DEFAULT_FALLBACK_MESSAGE: LocalizedMessage = {
+  vi: 'Đã có lỗi xảy ra, vui lòng thử lại',
+  en: 'Something went wrong, please try again',
+};
 
 const AUTH_BYPASS_PATHS = [
   '/auth/login',
@@ -36,6 +43,8 @@ export const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
+  config.headers['Accept-Language'] = getCurrentLocale();
+
   const token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -96,19 +105,28 @@ apiClient.interceptors.response.use(
 
 export function extractApiErrorMessage(
   error: unknown,
-  fallback = 'Đã có lỗi xảy ra, vui lòng thử lại',
+  fallback?: LocalizedMessage | string,
 ): string {
+  const locale = getCurrentLocale();
+
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
     const payload = error.response?.data;
+    const resolvedPayloadMsg = resolveLocalizedMessage(payload?.message, locale);
+
     if (payload?.errors) {
       const firstFieldErrors = Object.values(payload.errors)[0];
       if (firstFieldErrors && firstFieldErrors.length > 0) {
         return firstFieldErrors[0];
       }
     }
-    if (payload?.message) {
-      return payload.message;
+
+    if (resolvedPayloadMsg) {
+      return resolvedPayloadMsg;
     }
   }
-  return fallback;
+
+  return (
+    resolveLocalizedMessage(fallback ?? DEFAULT_FALLBACK_MESSAGE, locale) ??
+    DEFAULT_FALLBACK_MESSAGE[locale]
+  );
 }

@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { HealthCheckResponse } from '@devpulse/shared-types';
+import { LanguageSwitcher } from '../components/language-switcher';
 import { useAuth } from '../features/auth/hooks/auth-context';
 import { WorkspaceSwitcher } from '../features/workspace/components/workspace-switcher';
 import { apiClient } from '../lib/api-client';
@@ -130,6 +131,8 @@ export function DashboardLayout() {
           <WorkspaceSwitcher />
 
           <Space size={16}>
+            <LanguageSwitcher />
+
             {health && (
               <Tag
                 color={health.status === 'ok' ? 'success' : 'warning'}

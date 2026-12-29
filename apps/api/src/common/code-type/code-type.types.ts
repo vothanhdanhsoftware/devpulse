@@ -1,0 +1,57 @@
+import type {
+  ErrorType,
+  LocalizedMessage,
+  SuccessType,
+  SupportedLocale,
+} from '@devpulse/shared-types';
+
+export type { ErrorType, LocalizedMessage, SuccessType, SupportedLocale };
+
+export interface CommonErrorTypes {
+  VALIDATION_ERROR: ErrorType;
+  UNAUTHORIZED: ErrorType;
+  FORBIDDEN: ErrorType;
+  NOT_FOUND: ErrorType;
+  CONFLICT: ErrorType;
+  INTERNAL_SERVER_ERROR: ErrorType;
+}
+
+export interface AuthErrorTypes {
+  AUTH_EMAIL_ALREADY_EXISTS: ErrorType;
+  AUTH_LOGIN_FAILED: ErrorType;
+  AUTH_INCORRECT: ErrorType;
+  AUTH_MISSING_TOKEN: ErrorType;
+  AUTH_TOKEN_ERROR: ErrorType;
+  AUTH_REFRESH_TOKEN_MISSING: ErrorType;
+  AUTH_REFRESH_TOKEN_EXPIRED: ErrorType;
+  AUTH_USER_INACTIVE: ErrorType;
+  AUTH_USER_NOT_FOUND: ErrorType;
+}
+
+export interface WorkspaceErrorTypes {
+  WORKSPACE_ID_REQUIRED: ErrorType;
+  WORKSPACE_NOT_FOUND: ErrorType;
+  WORKSPACE_ACCESS_DENIED: ErrorType;
+  WORKSPACE_NO_PERMISSION: ErrorType;
+  WORKSPACE_SLUG_TAKEN: ErrorType;
+  WORKSPACE_MEMBER_USER_NOT_FOUND: ErrorType;
+  WORKSPACE_MEMBER_ALREADY_EXISTS: ErrorType;
+  WORKSPACE_MEMBER_NOT_FOUND: ErrorType;
+  WORKSPACE_CANNOT_MODIFY_OWNER: ErrorType;
+  WORKSPACE_ONLY_OWNER_MANAGES_ADMIN: ErrorType;
+}
+
+export interface AuthSuccessTypes {
+  AUTH_REGISTER_SUCCESS: SuccessType;
+  AUTH_LOGIN_SUCCESS: SuccessType;
+  AUTH_REFRESH_SUCCESS: SuccessType;
+  AUTH_LOGOUT_SUCCESS: SuccessType;
+}
+
+export interface WorkspaceSuccessTypes {
+  WORKSPACE_CREATED: SuccessType;
+  WORKSPACE_UPDATED: SuccessType;
+  WORKSPACE_MEMBER_ADDED: SuccessType;
+  WORKSPACE_MEMBER_ROLE_UPDATED: SuccessType;
+  WORKSPACE_MEMBER_REMOVED: SuccessType;
+}

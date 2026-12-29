@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable, PipeTransform } from '@nestjs/common';
 import type { ZodSchema } from 'zod';
+import { commonErrorTypes } from '../code-type';
 
 @Injectable()
 export class ZodValidationPipe<T> implements PipeTransform<unknown, T> {
@@ -21,7 +22,7 @@ export class ZodValidationPipe<T> implements PipeTransform<unknown, T> {
     }
 
     throw new BadRequestException({
-      message: 'Dữ liệu đầu vào không hợp lệ',
+      ...commonErrorTypes().VALIDATION_ERROR,
       errors: fieldErrors,
     });
   }

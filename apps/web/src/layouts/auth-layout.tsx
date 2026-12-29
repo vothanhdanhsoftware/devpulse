@@ -1,5 +1,6 @@
 import { Card, Typography } from 'antd';
 import { Activity } from 'lucide-react';
+import { LanguageSwitcher } from '../components/language-switcher';
 import type { AuthLayoutProps } from './auth-layout.types';
 
 const { Title, Text } = Typography;
@@ -14,9 +15,14 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 24,
+        position: 'relative',
         background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
       }}
     >
+      <div style={{ position: 'absolute', top: 20, right: 24 }}>
+        <LanguageSwitcher />
+      </div>
+
       <div
         style={{
           display: 'flex',

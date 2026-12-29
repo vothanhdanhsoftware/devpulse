@@ -13,6 +13,8 @@
     "sourceMap": true,
     "baseUrl": ".",
     "paths": {
+      "@common": ["apps/api/src/common/index.ts"],
+      "@common/*": ["apps/api/src/common/*"],
       "@devpulse/shared-types": ["shared/shared-types/src/index.ts"],
       "@devpulse/shared-constants": ["shared/shared-constants/src/index.ts"],
       "@devpulse/shared-utils": ["shared/shared-utils/src/index.ts"],

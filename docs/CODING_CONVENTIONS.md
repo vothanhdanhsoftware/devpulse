@@ -95,10 +95,14 @@ modules/workspace/
 └── guards/                   # Guard riêng của module (nếu có)
 ```
 
-### 4.2. Validation & Response Format
+### 4.2. Validation, Đa ngôn ngữ (`vi` / `en`) & Response Format (`common/code-type`)
 
-- **Validation:** Dùng chung Zod schema từ `@devpulse/shared-validation` qua Zod Validation Pipe.
-- **Response chuẩn:** Thống nhất theo `ApiSuccessResponse<T>` và `ApiErrorResponse` trong `@devpulse/shared-types`.
+- **Validation:** Dùng chung Zod schema từ `@devpulse/shared-validation` qua `ZodValidationPipe`.
+- **Mã lỗi & Thành công đa ngôn ngữ (`apps/api/src/common/code-type/`):**
+  - **Cấm** throw chuỗi text cứng trong `Service` / `Guard`. Toàn bộ thông báo phải định nghĩa song ngữ `{ vi, en }` trong `common/code-type/error/<feature>.error.ts` (`ErrorType`) và `common/code-type/success/<feature>.success.ts` (`SuccessType`), import qua alias `@common`.
+  - Ví dụ trong Service: `throw new UnauthorizedException(authErrorTypes().AUTH_INCORRECT);`
+  - Ví dụ trong Controller: `return ok(data, authSuccessTypes().AUTH_LOGIN_SUCCESS);`
+- **Response chuẩn:** Thống nhất theo `ApiSuccessResponse<T>` và `ApiErrorResponse` (luôn có `errorCode` và `message: { vi, en }`) trong `@devpulse/shared-types`.
 - **HTTP Status:** Dùng đúng chuẩn (`200 OK`, `201 Created`, `204 No Content`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `409 Conflict`).
 
 ### 4.3. Quy tắc Bảo mật & Multi-tenant (Bắt buộc)

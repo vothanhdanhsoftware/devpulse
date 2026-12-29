@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { generateShortHex, workspaceErrorTypes } from '@common';
 import type {
   WorkspaceDetail,
   WorkspaceMemberItem,
@@ -16,7 +17,6 @@ import type {
   UpdateWorkspaceInput,
   UpdateWorkspaceMemberRoleInput,
 } from '@devpulse/shared-validation';
-import { generateShortHex } from '../../common/utils/crypto.utils';
 import { WorkspaceMapper } from './workspace.mapper';
 import { WorkspaceRepository } from './workspace.repository';
 
@@ -49,7 +49,7 @@ export class WorkspaceService {
     const workspace = await this.workspaceRepository.findById(workspaceId);
 
     if (!workspace) {
-      throw new NotFoundException('Không tìm thấy Workspace');
+      throw new NotFoundException(workspaceErrorTypes().WORKSPACE_NOT_FOUND);
     }
 
     return WorkspaceMapper.toWorkspaceDetail(workspace, callerRole);
@@ -76,9 +76,7 @@ export class WorkspaceService {
     const targetUser = await this.workspaceRepository.findActiveUserByEmail(input.email);
 
     if (!targetUser) {
-      throw new NotFoundException(
-        'Không tìm thấy tài khoản DevPulse với email này (người dùng cần đăng ký trước)',
-      );
+      throw new NotFoundException(workspaceErrorTypes().WORKSPACE_MEMBER_USER_NOT_FOUND);
     }
 
     const existingRole = await this.workspaceRepository.findMemberRole(
@@ -87,7 +85,7 @@ export class WorkspaceService {
     );
 
     if (existingRole) {
-      throw new ConflictException('Người dùng này đã là thành viên của Workspace');
+      throw new ConflictException(workspaceErrorTypes().WORKSPACE_MEMBER_ALREADY_EXISTS);
     }
 
     const created = await this.workspaceRepository.createMember(
@@ -110,16 +108,16 @@ export class WorkspaceService {
     );
 
     if (!target) {
-      throw new NotFoundException('Không tìm thấy thành viên trong Workspace này');
+      throw new NotFoundException(workspaceErrorTypes().WORKSPACE_MEMBER_NOT_FOUND);
     }
 
     if (target.role === 'OWNER') {
-      throw new ForbiddenException('Không thể thay đổi quyền của chủ sở hữu (OWNER)');
+      throw new ForbiddenException(workspaceErrorTypes().WORKSPACE_CANNOT_MODIFY_OWNER);
     }
 
     if (callerRole === 'ADMIN' && (target.role === 'ADMIN' || input.role === 'ADMIN')) {
       throw new ForbiddenException(
-        'Chỉ OWNER mới có quyền cấp hoặc chỉnh sửa quyền ADMIN',
+        workspaceErrorTypes().WORKSPACE_ONLY_OWNER_MANAGES_ADMIN,
       );
     }
 
@@ -141,15 +139,17 @@ export class WorkspaceService {
     );
 
     if (!target) {
-      throw new NotFoundException('Không tìm thấy thành viên trong Workspace này');
+      throw new NotFoundException(workspaceErrorTypes().WORKSPACE_MEMBER_NOT_FOUND);
     }
 
     if (target.role === 'OWNER') {
-      throw new ForbiddenException('Không thể xóa chủ sở hữu (OWNER) khỏi Workspace');
+      throw new ForbiddenException(workspaceErrorTypes().WORKSPACE_CANNOT_MODIFY_OWNER);
     }
 
     if (callerRole === 'ADMIN' && target.role === 'ADMIN') {
-      throw new ForbiddenException('Chỉ OWNER mới có quyền xóa một ADMIN khác');
+      throw new ForbiddenException(
+        workspaceErrorTypes().WORKSPACE_ONLY_OWNER_MANAGES_ADMIN,
+      );
     }
 
     await this.workspaceRepository.deleteMember(target.id);
@@ -160,7 +160,7 @@ export class WorkspaceService {
   private async assertSlugAvailable(slug: string): Promise<string> {
     const exists = await this.workspaceRepository.slugExists(slug);
     if (exists) {
-      throw new ConflictException('Slug workspace này đã được sử dụng');
+      throw new ConflictException(workspaceErrorTypes().WORKSPACE_SLUG_TAKEN);
     }
     return slug;
   }

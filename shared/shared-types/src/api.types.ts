@@ -1,5 +1,24 @@
+export type SupportedLocale = 'vi' | 'en';
+
+export interface LocalizedMessage {
+  vi: string;
+  en: string;
+}
+
+export interface ErrorType {
+  errorCode: string;
+  message: LocalizedMessage;
+}
+
+export interface SuccessType {
+  successCode: string;
+  message: LocalizedMessage;
+}
+
 export interface ApiSuccessResponse<T> {
   success: true;
+  successCode?: string;
+  message?: LocalizedMessage;
   data: T;
   timestamp: string;
 }
@@ -7,7 +26,8 @@ export interface ApiSuccessResponse<T> {
 export interface ApiErrorResponse {
   success: false;
   statusCode: number;
-  message: string;
+  errorCode: string;
+  message: LocalizedMessage;
   errors?: Record<string, string[]>;
   timestamp: string;
 }
