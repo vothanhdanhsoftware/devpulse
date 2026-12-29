@@ -4,6 +4,7 @@ import { Worker, type Job } from 'bullmq';
 import { QUEUE_NAMES } from '@devpulse/shared-constants';
 import { executeHttpProbe } from './http-probe.utils';
 import { MonitorWorkerRepository } from './monitor-worker.repository';
+import { NotificationWorkerService } from './notification-worker.service';
 import type { UptimeCheckJobData } from './monitor-worker.types';
 
 const DEFAULT_CONCURRENCY = 10;
@@ -16,6 +17,7 @@ export class UptimeWorkerService implements OnModuleInit, OnModuleDestroy {
   constructor(
     private readonly configService: ConfigService,
     private readonly monitorRepository: MonitorWorkerRepository,
+    private readonly notificationWorkerService: NotificationWorkerService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -82,10 +84,36 @@ export class UptimeWorkerService implements OnModuleInit, OnModuleDestroy {
       this.logger.warn(
         `[INCIDENT OPENED] ${monitor.name} (${monitor.url}) -> DOWN (${probe.errorMessage ?? 'failed'})`,
       );
+      await this.notificationWorkerService.enqueue({
+        workspaceId: monitor.project.workspaceId,
+        projectId: monitor.projectId,
+        projectName: monitor.project.name,
+        environmentName: monitor.environment.name,
+        monitorId: monitor.id,
+        monitorName: monitor.name,
+        monitorUrl: monitor.url,
+        event: 'INCIDENT_OPENED',
+        cause: probe.errorMessage,
+        responseTimeMs: probe.responseTimeMs,
+        occurredAt: probe.checkedAt.toISOString(),
+      });
     } else if (outcome.incidentResolved) {
       this.logger.log(
         `[INCIDENT RESOLVED] ${monitor.name} (${monitor.url}) -> UP (${probe.responseTimeMs}ms)`,
       );
+      await this.notificationWorkerService.enqueue({
+        workspaceId: monitor.project.workspaceId,
+        projectId: monitor.projectId,
+        projectName: monitor.project.name,
+        environmentName: monitor.environment.name,
+        monitorId: monitor.id,
+        monitorName: monitor.name,
+        monitorUrl: monitor.url,
+        event: 'INCIDENT_RESOLVED',
+        cause: null,
+        responseTimeMs: probe.responseTimeMs,
+        occurredAt: probe.checkedAt.toISOString(),
+      });
     } else if (outcome.previousStatus !== outcome.nextStatus) {
       this.logger.log(
         `[STATUS] ${monitor.name}: ${outcome.previousStatus} -> ${outcome.nextStatus} (${probe.responseTimeMs}ms)`,

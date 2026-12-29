@@ -1,3 +1,4 @@
+export * from './alert.api';
 export * from './api-client';
 export * from './api-key.api';
 export * from './auth.api';

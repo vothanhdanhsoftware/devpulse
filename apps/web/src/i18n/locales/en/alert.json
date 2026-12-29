@@ -1,0 +1,116 @@
+{
+  "title": "Alert Rules & Channels",
+  "subtitle": "Configure Telegram Bot, Email, Webhook channels and automated downtime / recovery alert rules",
+  "tabs": {
+    "rules": "Alert Rules ({{count}})",
+    "channels": "Channels ({{count}})"
+  },
+  "createRuleButton": "Create Rule",
+  "createChannelButton": "Add Channel",
+  "noChannelHint": "Add at least one notification channel before creating an alert rule",
+  "allProjects": "All Projects",
+  "neverTriggered": "Never triggered",
+  "summary": {
+    "totalRules": "Total Rules",
+    "activeRules": "Active Rules",
+    "totalChannels": "Channels",
+    "telegramChannels": "Telegram Channels"
+  },
+  "filters": {
+    "searchRules": "Search by rule name or channel...",
+    "allProjects": "All Projects",
+    "reset": "Clear filters",
+    "resultRules": "Showing {{count}} of {{total}} rules",
+    "resultChannels": "Showing {{count}} of {{total}} channels"
+  },
+  "channelTypes": {
+    "TELEGRAM": "Telegram Bot",
+    "EMAIL": "Email",
+    "WEBHOOK": "Webhook"
+  },
+  "ruleColumns": {
+    "name": "Rule",
+    "scope": "Project Scope",
+    "channel": "Channel",
+    "events": "Triggers",
+    "cooldown": "Cooldown",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "channelColumns": {
+    "name": "Channel",
+    "type": "Type",
+    "target": "Destination",
+    "rules": "Linked Rules",
+    "createdAt": "Created",
+    "actions": "Actions"
+  },
+  "events": {
+    "down": "On DOWN",
+    "recovered": "On RECOVERED"
+  },
+  "status": {
+    "active": "Active",
+    "paused": "Paused"
+  },
+  "emptyRules": "No alert rules configured yet",
+  "emptyRulesFiltered": "No alert rules match the current filter",
+  "emptyChannels": "No notification channels yet (Telegram, Email, Webhook)",
+  "actions": {
+    "test": "Send test",
+    "pause": "Pause",
+    "resume": "Resume",
+    "edit": "Edit",
+    "delete": "Delete",
+    "more": "More actions",
+    "deleteRuleTitle": "Delete rule \"{{name}}\"?",
+    "confirmDeleteRule": "Are you sure you want to delete this alert rule?",
+    "deleteChannelTitle": "Delete channel \"{{name}}\"?",
+    "confirmDeleteChannel": "Deleting this channel will also remove all alert rules linked to it. Continue?"
+  },
+  "channelModal": {
+    "title": "Add Notification Channel",
+    "nameLabel": "Channel name",
+    "namePlaceholder": "e.g. Telegram Ops Group",
+    "typeLabel": "Channel type",
+    "botTokenLabel": "Telegram Bot Token",
+    "botTokenPlaceholder": "123456789:AAH...",
+    "chatIdLabel": "Telegram Chat ID",
+    "chatIdPlaceholder": "-1001234567890",
+    "recipientsLabel": "Email recipients (comma-separated)",
+    "recipientsPlaceholder": "ops@company.com, dev@company.com",
+    "webhookUrlLabel": "Webhook URL",
+    "webhookUrlPlaceholder": "https://hooks.example.com/devpulse",
+    "webhookSecretLabel": "Secret Header (optional)",
+    "webhookSecretPlaceholder": "Sent in X-DevPulse-Secret header"
+  },
+  "ruleModal": {
+    "createTitle": "Create Alert Rule",
+    "editTitle": "Update Alert Rule",
+    "nameLabel": "Rule name",
+    "namePlaceholder": "e.g. Production Alerts to Telegram",
+    "projectLabel": "Project scope (blank = all projects)",
+    "channelLabel": "Notification channel",
+    "channelPlaceholder": "Select a channel",
+    "notifyOnDownLabel": "Notify on incident opened (DOWN)",
+    "notifyOnRecoveredLabel": "Notify on service recovered (RECOVERED)",
+    "cooldownLabel": "Cooldown between alerts (minutes)"
+  },
+  "toast": {
+    "channelCreated": "Added channel \"{{name}}\"",
+    "channelCreateFailed": "Failed to create notification channel",
+    "channelTestSent": "Test notification sent successfully",
+    "channelTestFailed": "Failed to send test notification",
+    "channelDeleted": "Notification channel deleted",
+    "channelDeleteFailed": "Failed to delete notification channel",
+    "ruleCreated": "Created rule \"{{name}}\"",
+    "ruleCreateFailed": "Failed to create alert rule",
+    "ruleUpdated": "Alert rule updated",
+    "ruleUpdateFailed": "Failed to update alert rule",
+    "rulePaused": "Alert rule paused",
+    "ruleResumed": "Alert rule resumed",
+    "ruleToggleFailed": "Failed to toggle alert rule",
+    "ruleDeleted": "Alert rule deleted",
+    "ruleDeleteFailed": "Failed to delete alert rule"
+  }
+}

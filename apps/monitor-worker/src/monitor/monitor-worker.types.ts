@@ -1,5 +1,9 @@
 import type { Prisma } from '@prisma/client';
-import type { HttpMethod, MonitorStatus } from '@devpulse/shared-types';
+import type {
+  HttpMethod,
+  MonitorStatus,
+  NotificationChannelType,
+} from '@devpulse/shared-types';
 
 export interface UptimeCheckJobData {
   monitorId: string;
@@ -15,6 +19,7 @@ export interface DueMonitorRecord {
 
 export interface MonitorForProbeRecord {
   id: string;
+  projectId: string;
   name: string;
   url: string;
   method: HttpMethod;
@@ -26,6 +31,26 @@ export interface MonitorForProbeRecord {
   isActive: boolean;
   status: MonitorStatus;
   consecutiveFailures: number;
+  project: {
+    workspaceId: string;
+    name: string;
+  };
+  environment: {
+    name: string;
+  };
+}
+
+export interface MatchingAlertRuleRecord {
+  id: string;
+  name: string;
+  cooldownMinutes: number;
+  lastTriggeredAt: Date | null;
+  channel: {
+    id: string;
+    name: string;
+    type: NotificationChannelType;
+    config: Prisma.JsonValue;
+  };
 }
 
 export interface HttpProbeParams {

@@ -1,3 +1,4 @@
+export * from './alert.error';
 export * from './api-key.error';
 export * from './auth.error';
 export * from './common.error';

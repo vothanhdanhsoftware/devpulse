@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ROUTES } from '../configs';
 import { MainLayout } from '../layouts/main-layout';
+import { AlertRulesPage } from '../pages/alert-rule/alert-rules-page';
 import { ApiKeysPage } from '../pages/api-key/api-keys-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { RegisterPage } from '../pages/auth/register-page';
@@ -28,6 +29,7 @@ export function AppRouter() {
             <Route path={ROUTES.API_KEYS} element={<ApiKeysPage />} />
             <Route path={ROUTES.MONITORS} element={<MonitorsPage />} />
             <Route path={ROUTES.INCIDENTS} element={<IncidentsPage />} />
+            <Route path={ROUTES.ALERT_RULES} element={<AlertRulesPage />} />
             <Route path={ROUTES.WORKSPACE_MEMBERS} element={<WorkspaceMembersPage />} />
           </Route>
         </Route>

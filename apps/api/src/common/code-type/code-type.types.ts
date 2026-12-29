@@ -106,3 +106,20 @@ export interface IncidentSuccessTypes {
   INCIDENT_ACKNOWLEDGED: SuccessType;
   INCIDENT_RESOLVED: SuccessType;
 }
+
+export interface AlertErrorTypes {
+  CHANNEL_NOT_FOUND: ErrorType;
+  ALERT_RULE_NOT_FOUND: ErrorType;
+  CHANNEL_TEST_FAILED: ErrorType;
+}
+
+export interface AlertSuccessTypes {
+  CHANNEL_CREATED: SuccessType;
+  CHANNEL_DELETED: SuccessType;
+  CHANNEL_TEST_SENT: SuccessType;
+  ALERT_RULE_CREATED: SuccessType;
+  ALERT_RULE_UPDATED: SuccessType;
+  ALERT_RULE_DELETED: SuccessType;
+  ALERT_RULE_PAUSED: SuccessType;
+  ALERT_RULE_RESUMED: SuccessType;
+}

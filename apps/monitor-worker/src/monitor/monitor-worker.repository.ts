@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import type { MonitorStatus } from '@devpulse/shared-types';
+import type { AlertEventType, MonitorStatus } from '@devpulse/shared-types';
 import { PrismaService } from '../prisma/prisma.service';
 import type {
   DueMonitorRecord,
+  MatchingAlertRuleRecord,
   MonitorForProbeRecord,
   RecordCheckOutcome,
   RecordCheckResultParams,
@@ -37,6 +38,7 @@ export class MonitorWorkerRepository {
       where: { id: monitorId },
       select: {
         id: true,
+        projectId: true,
         name: true,
         url: true,
         method: true,
@@ -48,7 +50,57 @@ export class MonitorWorkerRepository {
         isActive: true,
         status: true,
         consecutiveFailures: true,
+        project: {
+          select: {
+            workspaceId: true,
+            name: true,
+          },
+        },
+        environment: {
+          select: {
+            name: true,
+          },
+        },
       },
+    });
+  }
+
+  async findMatchingAlertRules(
+    workspaceId: string,
+    projectId: string,
+    event: AlertEventType,
+  ): Promise<MatchingAlertRuleRecord[]> {
+    return this.prisma.alertRule.findMany({
+      where: {
+        workspaceId,
+        isActive: true,
+        channel: { isActive: true },
+        OR: [{ projectId: null }, { projectId }],
+        ...(event === 'INCIDENT_OPENED'
+          ? { notifyOnDown: true }
+          : { notifyOnRecovered: true }),
+      },
+      select: {
+        id: true,
+        name: true,
+        cooldownMinutes: true,
+        lastTriggeredAt: true,
+        channel: {
+          select: {
+            id: true,
+            name: true,
+            type: true,
+            config: true,
+          },
+        },
+      },
+    });
+  }
+
+  async markAlertRuleTriggered(ruleId: string, triggeredAt: Date): Promise<void> {
+    await this.prisma.alertRule.update({
+      where: { id: ruleId },
+      data: { lastTriggeredAt: triggeredAt },
     });
   }
 

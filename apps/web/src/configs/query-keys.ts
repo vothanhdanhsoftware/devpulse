@@ -27,4 +27,8 @@ export const QUERY_KEYS = {
   incidents: (workspaceId: string) => ['workspaces', workspaceId, 'incidents'] as const,
   dashboardOverview: (workspaceId: string) =>
     ['workspaces', workspaceId, 'dashboard', 'overview'] as const,
+  notificationChannels: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'alerts', 'channels'] as const,
+  alertRules: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'alerts', 'rules'] as const,
 } as const;
