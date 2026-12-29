@@ -96,3 +96,13 @@ export interface MonitorSuccessTypes {
   MONITOR_PAUSED: SuccessType;
   MONITOR_RESUMED: SuccessType;
 }
+
+export interface IncidentErrorTypes {
+  INCIDENT_NOT_FOUND: ErrorType;
+  INCIDENT_ALREADY_RESOLVED: ErrorType;
+}
+
+export interface IncidentSuccessTypes {
+  INCIDENT_ACKNOWLEDGED: SuccessType;
+  INCIDENT_RESOLVED: SuccessType;
+}

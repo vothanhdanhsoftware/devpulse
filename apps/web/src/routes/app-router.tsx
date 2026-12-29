@@ -5,6 +5,7 @@ import { ApiKeysPage } from '../pages/api-key/api-keys-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { RegisterPage } from '../pages/auth/register-page';
 import { OverviewPage } from '../pages/dashboard/overview-page';
+import { IncidentsPage } from '../pages/incident/incidents-page';
 import { MonitorsPage } from '../pages/monitor/monitors-page';
 import { ProjectsPage } from '../pages/project/projects-page';
 import { WorkspaceMembersPage } from '../pages/workspace/workspace-members-page';
@@ -26,6 +27,7 @@ export function AppRouter() {
             <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
             <Route path={ROUTES.API_KEYS} element={<ApiKeysPage />} />
             <Route path={ROUTES.MONITORS} element={<MonitorsPage />} />
+            <Route path={ROUTES.INCIDENTS} element={<IncidentsPage />} />
             <Route path={ROUTES.WORKSPACE_MEMBERS} element={<WorkspaceMembersPage />} />
           </Route>
         </Route>

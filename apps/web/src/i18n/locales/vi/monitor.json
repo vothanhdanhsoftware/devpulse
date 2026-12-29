@@ -74,6 +74,7 @@
   "drawer": {
     "title": "Chi tiết Monitor — {{name}}",
     "configTitle": "Cấu hình kiểm tra",
+    "latencyChartTitle": "Biểu đồ tốc độ phản hồi (ms)",
     "checksTitle": "Lịch sử kiểm tra gần nhất ({{count}})",
     "emptyChecks": "Chưa có lượt kiểm tra nào. Monitor Worker sẽ ghi nhận kết quả tại đây.",
     "checkColumns": {

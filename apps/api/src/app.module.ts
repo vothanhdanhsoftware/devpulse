@@ -2,7 +2,9 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ApiKeyModule } from './modules/api-key/api-key.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { HealthModule } from './modules/health/health.module';
+import { IncidentModule } from './modules/incident/incident.module';
 import { MonitorModule } from './modules/monitor/monitor.module';
 import { ProjectModule } from './modules/project/project.module';
 import { WorkspaceModule } from './modules/workspace/workspace.module';
@@ -20,6 +22,8 @@ import { PrismaModule } from './prisma/prisma.module';
     ProjectModule,
     ApiKeyModule,
     MonitorModule,
+    IncidentModule,
+    DashboardModule,
     HealthModule,
   ],
 })

@@ -1,0 +1,43 @@
+{
+  "title": "Incidents",
+  "subtitle": "Track downtime incidents automatically detected by Monitor Worker and manage resolution",
+  "searchPlaceholder": "Search by title, cause, monitor, or URL...",
+  "filterAllProjects": "All Projects",
+  "filterAllStatuses": "All statuses",
+  "empty": "No incidents recorded — all monitored services are healthy!",
+  "emptyFiltered": "No incidents match the current filter",
+  "ongoing": "Ongoing",
+  "summary": {
+    "totalIncidents": "Total Incidents",
+    "openIncidents": "Open",
+    "acknowledgedIncidents": "Acknowledged",
+    "resolvedIncidents": "Resolved"
+  },
+  "filters": {
+    "reset": "Clear filters",
+    "result": "Showing {{count}} of {{total}} incidents"
+  },
+  "status": {
+    "OPEN": "Open",
+    "ACKNOWLEDGED": "Acknowledged",
+    "RESOLVED": "Resolved"
+  },
+  "columns": {
+    "incident": "Incident",
+    "scope": "Project / Environment",
+    "status": "Status",
+    "startedAt": "Started",
+    "duration": "Duration",
+    "actions": "Actions"
+  },
+  "actions": {
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve"
+  },
+  "toast": {
+    "acknowledgeSuccess": "Incident acknowledged",
+    "acknowledgeFailed": "Failed to acknowledge incident",
+    "resolveSuccess": "Incident marked as resolved",
+    "resolveFailed": "Failed to resolve incident"
+  }
+}

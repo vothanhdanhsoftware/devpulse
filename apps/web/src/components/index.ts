@@ -1,3 +1,4 @@
+export * from './echart';
 export * from './language-switcher';
 export * from './pagination';
 export * from './summary-card';

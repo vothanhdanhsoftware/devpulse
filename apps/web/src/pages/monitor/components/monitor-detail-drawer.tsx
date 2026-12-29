@@ -1,6 +1,8 @@
-import { useState, type ReactElement } from 'react';
+import { useMemo, useState, type ReactElement } from 'react';
+import type { EChartsCoreOption } from 'echarts/core';
 import { Check, Copy, Pause, Play } from 'lucide-react';
 import type { MonitorCheckItem } from '@devpulse/shared-types';
+import { EChart } from '../../../components/echart';
 import {
   Button,
   Descriptions,
@@ -16,7 +18,7 @@ import {
   toast,
   type TableColumnsType,
 } from '../../../components/ui';
-import { TAG_COLORS } from '../../../configs';
+import { COLORS, TAG_COLORS } from '../../../configs';
 import { useLocale, useMonitorDetailQuery, useTranslation } from '../../../hooks';
 import { copyToClipboard } from '../../../utils';
 import type { MonitorDetailDrawerProps } from './monitor-components.types';
@@ -35,7 +37,55 @@ export function MonitorDetailDrawer({
 
   const detailQuery = useMonitorDetailQuery(workspaceId, monitor?.id);
   const activeMonitor = detailQuery.data ?? monitor;
-  const checks = detailQuery.data?.recentChecks ?? [];
+  const checks = useMemo(
+    () => detailQuery.data?.recentChecks ?? [],
+    [detailQuery.data?.recentChecks],
+  );
+
+  const latencyChartOption = useMemo<EChartsCoreOption>(() => {
+    const ordered = [...checks].reverse();
+    return {
+      tooltip: {
+        trigger: 'axis',
+        valueFormatter: (value: unknown) => `${String(value)} ms`,
+      },
+      grid: {
+        top: 12,
+        left: 44,
+        right: 16,
+        bottom: 28,
+      },
+      xAxis: {
+        type: 'category',
+        data: ordered.map((item) =>
+          new Date(item.checkedAt).toLocaleTimeString(
+            locale === 'en' ? 'en-US' : 'vi-VN',
+            { hour: '2-digit', minute: '2-digit', second: '2-digit' },
+          ),
+        ),
+        axisLine: { lineStyle: { color: COLORS.border } },
+        axisLabel: { color: COLORS.text.subtle, fontSize: 10 },
+      },
+      yAxis: {
+        type: 'value',
+        splitLine: { lineStyle: { color: COLORS.border, type: 'dashed' } },
+        axisLabel: { color: COLORS.text.subtle, fontSize: 10, formatter: '{value}ms' },
+      },
+      series: [
+        {
+          type: 'line',
+          smooth: true,
+          symbolSize: 6,
+          lineStyle: { width: 2, color: COLORS.primary },
+          areaStyle: { color: COLORS.primary, opacity: 0.12 },
+          data: ordered.map((item) => ({
+            value: item.responseTimeMs,
+            itemStyle: { color: item.isUp ? COLORS.success : COLORS.error },
+          })),
+        },
+      ],
+    };
+  }, [checks, locale]);
 
   const handleCopyUrl = async (url: string) => {
     const copied = await copyToClipboard(url);
@@ -194,6 +244,15 @@ export function MonitorDetailDrawer({
               {activeMonitor.failureThreshold}
             </DescriptionsItem>
           </Descriptions>
+
+          {checks.length > 0 && (
+            <div className="rounded-xl border border-solid border-border bg-surface p-3.5">
+              <Text strong className="mb-2 block text-sm">
+                {t('drawer.latencyChartTitle')}
+              </Text>
+              <EChart option={latencyChartOption} className="h-[190px] w-full" />
+            </div>
+          )}
 
           <div>
             <Text strong className="mb-2.5 block text-sm">

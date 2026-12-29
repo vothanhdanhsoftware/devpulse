@@ -1,22 +1,22 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Activity,
-  AlertTriangle,
-  CheckCircle2,
-  FolderKanban,
-  Gauge,
-  Users,
-} from 'lucide-react';
+import { FolderKanban, Server, Users } from 'lucide-react';
 import { DEFAULT_ENVIRONMENTS } from '@devpulse/shared-constants';
-import { SummaryCard } from '../../components/summary-card';
-import { Button, Card, Col, Row, Space, Tag, Text, Title } from '../../components/ui';
+import { Button, Card, Space, Tag, Text, Title } from '../../components/ui';
 import { ROUTES, TAG_COLORS } from '../../configs';
-import { useAuth, useTranslation } from '../../hooks';
+import { useAuth, useDashboardOverviewQuery, useTranslation } from '../../hooks';
+import {
+  DashboardCharts,
+  DashboardRecentIncidents,
+  DashboardSummaryCards,
+} from './components';
 
 export function OverviewPage(): ReactElement {
   const { currentWorkspace, user } = useAuth();
   const { t } = useTranslation('dashboard');
+
+  const overviewQuery = useDashboardOverviewQuery(currentWorkspace?.id);
+  const overview = overviewQuery.data;
 
   return (
     <Space direction="vertical" size={20} className="w-full">
@@ -42,47 +42,26 @@ export function OverviewPage(): ReactElement {
             <Button icon={<Users size={16} />}>{t('header.manageMembersButton')}</Button>
           </Link>
           <Link to={ROUTES.PROJECTS}>
-            <Button type="primary" icon={<FolderKanban size={16} />}>
+            <Button icon={<FolderKanban size={16} />}>
               {t('header.viewProjectsButton')}
+            </Button>
+          </Link>
+          <Link to={ROUTES.MONITORS}>
+            <Button type="primary" icon={<Server size={16} />}>
+              {t('header.viewMonitorsButton')}
             </Button>
           </Link>
         </Space>
       </div>
 
-      <Row gutter={[16, 16]}>
-        <Col xs={24} sm={12} lg={6}>
-          <SummaryCard
-            label={t('stats.activeMonitors')}
-            value={0}
-            tone="primary"
-            icon={<Activity size={20} />}
-          />
-        </Col>
-        <Col xs={24} sm={12} lg={6}>
-          <SummaryCard
-            label={t('stats.overallUptime')}
-            value="100.00%"
-            tone="success"
-            icon={<CheckCircle2 size={20} />}
-          />
-        </Col>
-        <Col xs={24} sm={12} lg={6}>
-          <SummaryCard
-            label={t('stats.openIncidents')}
-            value={0}
-            tone="warning"
-            icon={<AlertTriangle size={20} />}
-          />
-        </Col>
-        <Col xs={24} sm={12} lg={6}>
-          <SummaryCard
-            label={t('stats.avgResponseTime')}
-            value="0 ms"
-            tone="info"
-            icon={<Gauge size={20} />}
-          />
-        </Col>
-      </Row>
+      <DashboardSummaryCards overview={overview} />
+
+      <DashboardCharts overview={overview} />
+
+      <DashboardRecentIncidents
+        incidents={overview?.recentIncidents ?? []}
+        loading={overviewQuery.isLoading}
+      />
 
       <Card
         title={t('onboarding.defaultEnvsTitle')}
