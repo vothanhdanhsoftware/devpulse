@@ -5,4 +5,5 @@ export * from './common.error';
 export * from './incident.error';
 export * from './monitor.error';
 export * from './project.error';
+export * from './telemetry.error';
 export * from './workspace.error';

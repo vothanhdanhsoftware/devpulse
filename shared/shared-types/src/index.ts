@@ -5,4 +5,5 @@ export * from './health.types';
 export * from './incident.types';
 export * from './monitor.types';
 export * from './project.types';
+export * from './telemetry.types';
 export * from './workspace.types';

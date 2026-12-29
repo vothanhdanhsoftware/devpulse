@@ -128,3 +128,12 @@ export interface AlertSuccessTypes {
   ALERT_RULE_PAUSED: SuccessType;
   ALERT_RULE_RESUMED: SuccessType;
 }
+
+export interface TelemetryErrorTypes {
+  ERROR_GROUP_NOT_FOUND: ErrorType;
+}
+
+export interface TelemetrySuccessTypes {
+  TELEMETRY_ACCEPTED: SuccessType;
+  ERROR_GROUP_STATUS_UPDATED: SuccessType;
+}

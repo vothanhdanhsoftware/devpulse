@@ -8,6 +8,7 @@ import { HealthModule } from './modules/health/health.module';
 import { IncidentModule } from './modules/incident/incident.module';
 import { MonitorModule } from './modules/monitor/monitor.module';
 import { ProjectModule } from './modules/project/project.module';
+import { TelemetryModule } from './modules/telemetry/telemetry.module';
 import { WorkspaceModule } from './modules/workspace/workspace.module';
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -26,6 +27,7 @@ import { PrismaModule } from './prisma/prisma.module';
     IncidentModule,
     DashboardModule,
     AlertModule,
+    TelemetryModule,
     HealthModule,
   ],
 })
