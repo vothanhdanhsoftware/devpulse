@@ -1,0 +1,43 @@
+{
+  "title": "Incidents",
+  "subtitle": "Theo dõi sự cố downtime tự động phát hiện bởi Monitor Worker và tiến độ xử lý",
+  "searchPlaceholder": "Tìm theo tiêu đề, nguyên nhân, monitor hoặc URL...",
+  "filterAllProjects": "Tất cả Project",
+  "filterAllStatuses": "Tất cả trạng thái",
+  "empty": "Chưa có sự cố nào — mọi dịch vụ đều đang ổn định!",
+  "emptyFiltered": "Không tìm thấy Incident nào khớp với bộ lọc hiện tại",
+  "ongoing": "Đang diễn ra",
+  "summary": {
+    "totalIncidents": "Tổng sự cố",
+    "openIncidents": "Đang mở (OPEN)",
+    "acknowledgedIncidents": "Đang xử lý",
+    "resolvedIncidents": "Đã khắc phục"
+  },
+  "filters": {
+    "reset": "Xóa bộ lọc",
+    "result": "Hiển thị {{count}} / {{total}} Incident"
+  },
+  "status": {
+    "OPEN": "Đang mở",
+    "ACKNOWLEDGED": "Đang xử lý",
+    "RESOLVED": "Đã khắc phục"
+  },
+  "columns": {
+    "incident": "Sự cố",
+    "scope": "Project / Môi trường",
+    "status": "Trạng thái",
+    "startedAt": "Bắt đầu lúc",
+    "duration": "Thời lượng",
+    "actions": "Thao tác"
+  },
+  "actions": {
+    "acknowledge": "Xác nhận xử lý",
+    "resolve": "Đánh dấu xong"
+  },
+  "toast": {
+    "acknowledgeSuccess": "Đã xác nhận đang xử lý sự cố",
+    "acknowledgeFailed": "Không thể xác nhận sự cố",
+    "resolveSuccess": "Đã đánh dấu hoàn tất sự cố",
+    "resolveFailed": "Không thể đóng sự cố"
+  }
+}

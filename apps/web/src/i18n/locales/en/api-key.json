@@ -1,0 +1,66 @@
+{
+  "title": "API Keys",
+  "subtitle": "Manage SDK authentication keys scoped per Project & Environment",
+  "tableTitle": "API Key List",
+  "createButton": "Create API Key",
+  "searchPlaceholder": "Search by key name, masked key, or project...",
+  "filterAllProjects": "All Projects",
+  "filterAllStatuses": "All statuses",
+  "empty": "No API keys yet",
+  "emptyFiltered": "No API keys match the current filter",
+  "neverUsed": "Never used",
+  "summary": {
+    "totalKeys": "Total API Keys",
+    "activeKeys": "Active",
+    "revokedKeys": "Revoked",
+    "totalProjects": "Projects with Keys"
+  },
+  "filters": {
+    "reset": "Clear filters",
+    "result": "Showing {{count}} of {{total}} API keys"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "REVOKED": "Revoked"
+  },
+  "columns": {
+    "name": "Key Name",
+    "key": "API Key",
+    "project": "Project",
+    "environment": "Environment",
+    "status": "Status",
+    "lastUsed": "Last Used",
+    "createdAt": "Created",
+    "actions": "Actions"
+  },
+  "actions": {
+    "more": "More actions",
+    "revoke": "Revoke",
+    "confirmRevokeTitle": "Revoke \"{{name}}\"?",
+    "confirmRevoke": "Once revoked, any SDK using this key will be rejected immediately. Continue?",
+    "copy": "Copy",
+    "copied": "API Key copied to clipboard"
+  },
+  "createModal": {
+    "title": "Create new API Key",
+    "nameLabel": "API Key name",
+    "namePlaceholder": "e.g. Smart HACCP Production SDK",
+    "projectLabel": "Project",
+    "projectPlaceholder": "Select a project",
+    "environmentLabel": "Environment",
+    "environmentPlaceholder": "Select an environment",
+    "submitButton": "Generate key"
+  },
+  "revealModal": {
+    "title": "Save your API Key now",
+    "warningTitle": "Shown only once",
+    "warningDesc": "For security, DevPulse stores only a SHA-256 hash. After closing this dialog, you will not be able to view the full key again.",
+    "doneButton": "I have saved it"
+  },
+  "toast": {
+    "createSuccess": "API Key created successfully",
+    "createFailed": "Failed to create API Key",
+    "revokeSuccess": "API Key revoked",
+    "revokeFailed": "Failed to revoke API Key"
+  }
+}

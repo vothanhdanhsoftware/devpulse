@@ -1,0 +1,66 @@
+{
+  "title": "API Keys",
+  "subtitle": "Quản lý khóa xác thực cho DevPulse SDK theo từng Project & Environment",
+  "tableTitle": "Danh sách API Key",
+  "createButton": "Tạo API Key",
+  "searchPlaceholder": "Tìm theo tên key, mã key hoặc project...",
+  "filterAllProjects": "Tất cả Project",
+  "filterAllStatuses": "Tất cả trạng thái",
+  "empty": "Chưa có API Key nào",
+  "emptyFiltered": "Không tìm thấy API Key nào khớp với bộ lọc hiện tại",
+  "neverUsed": "Chưa sử dụng",
+  "summary": {
+    "totalKeys": "Tổng API Key",
+    "activeKeys": "Đang hoạt động",
+    "revokedKeys": "Đã thu hồi",
+    "totalProjects": "Project có Key"
+  },
+  "filters": {
+    "reset": "Xóa bộ lọc",
+    "result": "Hiển thị {{count}} / {{total}} API Key"
+  },
+  "status": {
+    "ACTIVE": "Hoạt động",
+    "REVOKED": "Đã thu hồi"
+  },
+  "columns": {
+    "name": "Tên Key",
+    "key": "API Key",
+    "project": "Project",
+    "environment": "Môi trường",
+    "status": "Trạng thái",
+    "lastUsed": "Dùng gần nhất",
+    "createdAt": "Ngày tạo",
+    "actions": "Thao tác"
+  },
+  "actions": {
+    "more": "Thao tác khác",
+    "revoke": "Thu hồi",
+    "confirmRevokeTitle": "Thu hồi \"{{name}}\"?",
+    "confirmRevoke": "Sau khi thu hồi, SDK dùng key này sẽ bị từ chối ngay lập tức. Bạn chắc chắn?",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép API Key vào bộ nhớ tạm"
+  },
+  "createModal": {
+    "title": "Tạo API Key mới",
+    "nameLabel": "Tên API Key",
+    "namePlaceholder": "Ví dụ: Smart HACCP Production SDK",
+    "projectLabel": "Chọn Project",
+    "projectPlaceholder": "Chọn Project",
+    "environmentLabel": "Chọn môi trường",
+    "environmentPlaceholder": "Chọn Environment",
+    "submitButton": "Tạo key"
+  },
+  "revealModal": {
+    "title": "Lưu API Key của bạn ngay bây giờ",
+    "warningTitle": "Chỉ hiển thị một lần duy nhất",
+    "warningDesc": "Vì lý do bảo mật, DevPulse chỉ lưu mã băm (SHA-256). Sau khi đóng hộp thoại này, bạn sẽ không thể xem lại key gốc.",
+    "doneButton": "Tôi đã lưu lại"
+  },
+  "toast": {
+    "createSuccess": "Đã tạo API Key thành công",
+    "createFailed": "Không thể tạo API Key",
+    "revokeSuccess": "Đã thu hồi API Key",
+    "revokeFailed": "Không thể thu hồi API Key"
+  }
+}

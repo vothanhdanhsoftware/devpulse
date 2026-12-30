@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "overview": "Tổng quan",
+    "workspaceMembers": "Workspace & Thành viên",
+    "projects": "Dự án",
+    "apiKeys": "API Keys",
+    "monitors": "Uptime Monitors",
+    "incidents": "Sự cố",
+    "alertRules": "Quy tắc cảnh báo",
+    "telemetry": "Telemetry & Lỗi"
+  },
+  "header": {
+    "toggleSidebar": "Đóng / mở thanh bên",
+    "notifications": "Thông báo sự cố",
+    "noNotifications": "Chưa có sự cố nào — mọi dịch vụ đều ổn định",
+    "activeCount": "{{count}} đang mở",
+    "viewAllIncidents": "Xem tất cả sự cố"
+  }
+}

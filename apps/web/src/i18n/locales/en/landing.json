@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "features": "Features",
+    "sdk": "SDK Integration",
+    "workflow": "How it works",
+    "login": "Sign in",
+    "getStarted": "Get started",
+    "goToDashboard": "Open Dashboard"
+  },
+  "hero": {
+    "badge": "All-in-one observability platform for engineering teams",
+    "title": "Monitor Uptime, API Telemetry & Runtime Errors in One Place",
+    "subtitle": "DevPulse detects outages before your users do, tracks p95 latency per endpoint, and delivers instant alerts via Email & Telegram.",
+    "primaryCta": "Create free account",
+    "secondaryCta": "View SDK quickstart",
+    "dashboardCta": "Open Dashboard",
+    "highlights": {
+      "failOpen": "Fail-open SDK, zero app overhead",
+      "multiTenant": "Multi-Workspace & RBAC built-in",
+      "selfHosted": "One-command Docker deploy on VPS"
+    },
+    "preview": {
+      "status": "All systems operational",
+      "uptime": "30-day Uptime",
+      "latency": "p95 Latency",
+      "requests": "Requests / 24h",
+      "incidents": "Open Incidents",
+      "recentTitle": "Live service status"
+    }
+  },
+  "showcase": {
+    "eyebrow": "PRODUCT PREVIEW",
+    "title": "Explore the DevPulse workspace",
+    "subtitle": "Switch tabs below to preview live operational views from Uptime and Telemetry to Multi-channel Alerts.",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "monitors": "Uptime Monitors",
+      "telemetry": "Telemetry & Errors",
+      "alerts": "Alert Rules"
+    },
+    "dashboard": {
+      "uptime": "Average Uptime",
+      "monitors": "Active Monitors",
+      "latency": "Avg Latency",
+      "incidents": "Open Incidents",
+      "chartTitle": "Response latency trend (last 24h)",
+      "chartLegend": "p95 Latency (ms)"
+    },
+    "monitors": {
+      "title": "Monitored HTTP Endpoints",
+      "interval": "Interval",
+      "response": "Response",
+      "status": "Status"
+    },
+    "telemetry": {
+      "routesTitle": "Slowest Routes (p95)",
+      "errorsTitle": "Recent Error Groups",
+      "events": "events"
+    },
+    "alerts": {
+      "channelsTitle": "Connected Notification Channels",
+      "rulesTitle": "Active Alert Rules",
+      "active": "Enabled",
+      "connected": "Connected"
+    }
+  },
+  "features": {
+    "eyebrow": "CORE CAPABILITIES",
+    "title": "Everything you need to run Production with confidence",
+    "subtitle": "Combine external synthetic monitoring (Uptime) with deep application telemetry and error tracking.",
+    "items": {
+      "uptime": {
+        "title": "Uptime & Incident Monitoring",
+        "description": "Scheduled HTTP/HTTPS probes that detect downtime automatically and track full incident lifecycle & duration."
+      },
+      "alerts": {
+        "title": "Smart Multi-channel Alerts",
+        "description": "Send rich HTML alerts via Email (Resend) and Telegram on DOWN or RECOVERY events with flexible alert rules."
+      },
+      "telemetry": {
+        "title": "APM & HTTP Telemetry",
+        "description": "Inspect request throughput, 4xx/5xx error rates, and pinpoint your slowest p95 endpoints with interactive charts."
+      },
+      "errors": {
+        "title": "Error Tracking & Multi-tenant",
+        "description": "Group runtime exceptions by fingerprint with full stack traces, isolated cleanly by Workspace, Project, and Environment."
+      }
+    }
+  },
+  "sdk": {
+    "eyebrow": "FAST INTEGRATION",
+    "title": "Instrument your backend in 5 lines of code",
+    "subtitle": "First-class SDKs for NestJS and Node.js/Express, plus a standard HTTP ingest endpoint for Python, Go, PHP, Java, and more.",
+    "copy": "Copy",
+    "copied": "Snippet copied to clipboard",
+    "tabs": {
+      "nestjs": "NestJS SDK",
+      "express": "Express SDK",
+      "http": "HTTP / cURL"
+    },
+    "points": {
+      "batch": "Automatic in-memory batching to minimize network overhead",
+      "normalize": "Normalizes UUIDs and numeric IDs into /:id for clean route grouping",
+      "safe": "Strict timeouts and swallowed network errors — never crashes your server"
+    }
+  },
+  "workflow": {
+    "eyebrow": "3-STEP WORKFLOW",
+    "title": "Up and monitoring in 3 minutes",
+    "steps": {
+      "one": {
+        "title": "Create Project & API Key",
+        "description": "Organize services by Workspace and Development, Staging, or Production environments."
+      },
+      "two": {
+        "title": "Add Monitors & Alert Channels",
+        "description": "Configure target URLs and connect Telegram Bot or Email for instant outage alerts."
+      },
+      "three": {
+        "title": "Install SDK & Watch Realtime",
+        "description": "Send telemetry via SDK or REST API to inspect p95 latency, error rates, and stack traces."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to get full visibility into your services?",
+    "subtitle": "Start monitoring Uptime, Telemetry, and Error Tracking across all your projects today.",
+    "primary": "Get started now",
+    "secondary": "Sign in"
+  },
+  "footer": {
+    "tagline": "Modern Uptime, Telemetry & Error Tracking platform built for reliable production engineering.",
+    "copyright": "© {{year}} DevPulse. Built for resilient production operations."
+  }
+}

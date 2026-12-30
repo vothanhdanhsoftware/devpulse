@@ -1,0 +1,41 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "delete": "Remove"
+  },
+  "badges": {
+    "you": "You",
+    "comingSoon": "Coming soon"
+  },
+  "errors": {
+    "invalidData": "Invalid input data"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backButton": "Go back",
+    "homeButton": "Back to dashboard"
+  },
+  "quickstart": {
+    "button": "Integration Guide",
+    "title": "Telemetry & Error Tracking Quickstart",
+    "subtitle": "Choose your language or framework. Events are authenticated via the x-devpulse-api-key header.",
+    "endpointLabel": "Ingest Endpoint",
+    "headerLabel": "Auth Header",
+    "copy": "Copy",
+    "copied": "Snippet copied to clipboard",
+    "installTitle": "1. Install SDK",
+    "codeTitle": "2. Initialize & send telemetry",
+    "httpOnlyTitle": "Send directly via HTTP REST (no SDK required)",
+    "close": "Close",
+    "tabs": {
+      "nestjs": "NestJS",
+      "express": "Express",
+      "python": "Python",
+      "go": "Go",
+      "php": "PHP",
+      "curl": "cURL"
+    }
+  }
+}

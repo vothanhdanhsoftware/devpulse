@@ -6,7 +6,7 @@
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsx watch --tsconfig apps/monitor-worker/tsconfig.json apps/monitor-worker/src/main.ts"
+        "command": "node scripts/dev-nest.mjs monitor-worker"
       }
     },
     "build": {
