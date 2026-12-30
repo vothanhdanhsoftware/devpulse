@@ -46,7 +46,7 @@ export function LandingFeatures() {
         <Row gutter={[20, 20]} className="mt-12">
           {features.map((item) => (
             <Col xs={24} md={12} key={item.key}>
-              <Card className="h-full border-border bg-surface shadow-sm transition-shadow hover:shadow-md">
+              <Card className="h-full bg-surface shadow-sm transition-shadow hover:shadow-md">
                 <div
                   className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${item.badgeClass}`}
                 >

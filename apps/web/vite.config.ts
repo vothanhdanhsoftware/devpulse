@@ -35,5 +35,28 @@ export default defineConfig({
   build: {
     outDir: path.resolve(rootDir, 'dist/apps/web'),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/echarts') ||
+            id.includes('node_modules/zrender')
+          ) {
+            return 'vendor-echarts';
+          }
+          if (id.includes('node_modules/antd') || id.includes('node_modules/rc-')) {
+            return 'vendor-antd';
+          }
+          if (
+            id.includes('node_modules/react') ||
+            id.includes('node_modules/react-dom') ||
+            id.includes('node_modules/react-router')
+          ) {
+            return 'vendor-react';
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });

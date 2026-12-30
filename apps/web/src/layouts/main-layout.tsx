@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -14,6 +14,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Server,
+  User,
   Users,
 } from 'lucide-react';
 import { LanguageSwitcher } from '../components/language-switcher';
@@ -28,6 +29,7 @@ import {
   LayoutSider,
   Menu,
   Space,
+  Spin,
   Tag,
   Text,
   Tooltip,
@@ -128,6 +130,12 @@ export function MainLayout() {
       ),
     },
     { type: 'divider' },
+    {
+      key: 'profile',
+      icon: <User size={14} />,
+      label: t('auth:profile.menuLabel'),
+      onClick: () => navigate(ROUTES.PROFILE),
+    },
     {
       key: 'logout',
       danger: true,
@@ -250,7 +258,11 @@ export function MainLayout() {
                 type="button"
                 className="flex cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2 py-1 transition-colors hover:bg-layout"
               >
-                <Avatar size={30} className="!bg-primary">
+                <Avatar
+                  size={30}
+                  src={user?.avatarUrl ?? undefined}
+                  className="!bg-primary"
+                >
                   {userInitial}
                 </Avatar>
                 <Text strong>{user?.fullName}</Text>
@@ -261,7 +273,15 @@ export function MainLayout() {
         </LayoutHeader>
 
         <LayoutContent className="p-6">
-          <Outlet />
+          <Suspense
+            fallback={
+              <div className="flex min-h-[320px] items-center justify-center">
+                <Spin size="large" />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </LayoutContent>
       </Layout>
     </Layout>

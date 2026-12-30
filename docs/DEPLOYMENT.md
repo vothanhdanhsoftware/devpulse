@@ -1,6 +1,6 @@
 # Hướng dẫn Deploy DevPulse lên VPS (Production)
 
-Tài liệu hướng dẫn triển khai trọn bộ DevPulse (`postgres`, `redis`, `api`, `monitor-worker`, `telemetry-worker`, `web`) lên VPS bằng Docker Compose trên **1 subdomain duy nhất** (ví dụ `https://devpulse.dienlanhduynhat.io.vn`), chạy song song an toàn với các dự án khác trên cùng VPS.
+Tài liệu hướng dẫn triển khai trọn bộ DevPulse (`postgres`, `redis`, `api`, `monitor-worker`, `telemetry-worker`, `web`) lên VPS bằng Docker Compose trên **1 subdomain duy nhất** (ví dụ `https://devpulse.vothanhdanh.io.vn`), chạy song song an toàn với các dự án khác trên cùng VPS.
 
 ---
 
@@ -34,12 +34,12 @@ JWT_REFRESH_SECRET=<openssl_rand_hex_32>
 JWT_ACCESS_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES_IN=7d
 
-CORS_ORIGIN=https://devpulse.dienlanhduynhat.io.vn
-WEB_APP_URL=https://devpulse.dienlanhduynhat.io.vn
+CORS_ORIGIN=https://devpulse.vothanhdanh.io.vn
+WEB_APP_URL=https://devpulse.vothanhdanh.io.vn
 WEB_PORT=8080
 
 RESEND_API_KEY=<re_xxxxxxxxx>
-MAIL_FROM=DevPulse Alerts <onboarding@resend.dev>
+MAIL_FROM=DevPulse Alerts <alerts@vothanhdanh.io.vn>
 ```
 
 > Lưu ý: `WEB_PORT=8080` chỉ bind vào `127.0.0.1:8080` trên VPS nên không xung đột cổng 80/443 của các dự án khác.
@@ -70,12 +70,12 @@ curl -s http://127.0.0.1:8080/api/health
 
 ## 4. Cấu hình Nginx Reverse Proxy + SSL (Host VPS)
 
-Tạo file `/etc/nginx/sites-available/devpulse.dienlanhduynhat.io.vn`:
+Tạo file `/etc/nginx/sites-available/devpulse.vothanhdanh.io.vn`:
 
 ```nginx
 server {
     listen 80;
-    server_name devpulse.dienlanhduynhat.io.vn;
+    server_name devpulse.vothanhdanh.io.vn;
 
     client_max_body_size 5m;
 
@@ -95,9 +95,9 @@ server {
 Kích hoạt site và cấp SSL miễn phí với Certbot:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/devpulse.dienlanhduynhat.io.vn /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/devpulse.vothanhdanh.io.vn /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d devpulse.dienlanhduynhat.io.vn
+sudo certbot --nginx -d devpulse.vothanhdanh.io.vn
 ```
 
 ---
