@@ -3,6 +3,7 @@ import { ROUTES } from '../configs';
 import { MainLayout } from '../layouts/main-layout';
 import { AlertRulesPage } from '../pages/alert-rule/alert-rules-page';
 import { ApiKeysPage } from '../pages/api-key/api-keys-page';
+import { GithubCallbackPage } from '../pages/auth/github-callback-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { RegisterPage } from '../pages/auth/register-page';
 import { OverviewPage } from '../pages/dashboard/overview-page';
@@ -40,6 +41,7 @@ export function AppRouter() {
         </Route>
 
         <Route path={ROUTES.HOME} element={<LandingPage />} />
+        <Route path={ROUTES.GITHUB_CALLBACK} element={<GithubCallbackPage />} />
         <Route path={ROUTES.INVITE} element={<AcceptInvitePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

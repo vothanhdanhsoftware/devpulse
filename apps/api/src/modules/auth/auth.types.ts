@@ -23,6 +23,19 @@ export interface CreateRegisteredAccountParams {
   ipAddress?: string;
 }
 
+export interface CreateGithubAccountParams {
+  email: string;
+  fullName: string;
+  githubId: string;
+  avatarUrl: string | null;
+  workspaceName: string;
+  workspaceSlug: string;
+  tokenHash: string;
+  expiresAt: Date;
+  userAgent?: string;
+  ipAddress?: string;
+}
+
 export interface CreateRefreshTokenParams {
   userId: string;
   tokenHash: string;
@@ -35,6 +48,7 @@ export interface UserPublicRecord {
   id: string;
   email: string;
   fullName: string;
+  avatarUrl: string | null;
 }
 
 export interface WorkspaceSummaryRecord {
@@ -47,4 +61,24 @@ export interface WorkspaceSummaryRecord {
 export interface WorkspaceMembershipRecord {
   role: WorkspaceRole;
   workspace: WorkspaceSummaryRecord;
+}
+
+export interface GithubTokenResponse {
+  access_token?: string;
+  error?: string;
+  error_description?: string;
+}
+
+export interface GithubUserProfile {
+  id: number;
+  login: string;
+  name: string | null;
+  email: string | null;
+  avatar_url: string | null;
+}
+
+export interface GithubUserEmail {
+  email: string;
+  primary: boolean;
+  verified: boolean;
 }

@@ -12,6 +12,7 @@ export class AuthMapper {
       id: record.id,
       email: record.email,
       fullName: record.fullName,
+      avatarUrl: record.avatarUrl,
     };
   }
 

@@ -4,6 +4,7 @@ export * from './decorators/workspace-roles.decorator';
 export * from './filters/http-exception.filter';
 export * from './guards/api-key.guard';
 export * from './guards/jwt-auth.guard';
+export * from './guards/rate-limit.guard';
 export * from './guards/workspace-role.guard';
 export * from './pipes/zod-validation.pipe';
 export * from './types/authenticated-request';

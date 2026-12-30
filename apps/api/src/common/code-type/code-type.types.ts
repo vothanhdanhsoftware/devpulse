@@ -13,6 +13,7 @@ export interface CommonErrorTypes {
   FORBIDDEN: ErrorType;
   NOT_FOUND: ErrorType;
   CONFLICT: ErrorType;
+  TOO_MANY_REQUESTS: ErrorType;
   INTERNAL_SERVER_ERROR: ErrorType;
 }
 
@@ -26,6 +27,10 @@ export interface AuthErrorTypes {
   AUTH_REFRESH_TOKEN_EXPIRED: ErrorType;
   AUTH_USER_INACTIVE: ErrorType;
   AUTH_USER_NOT_FOUND: ErrorType;
+  AUTH_GITHUB_NOT_CONFIGURED: ErrorType;
+  AUTH_GITHUB_INVALID_STATE: ErrorType;
+  AUTH_GITHUB_EXCHANGE_FAILED: ErrorType;
+  AUTH_GITHUB_EMAIL_REQUIRED: ErrorType;
 }
 
 export interface WorkspaceErrorTypes {

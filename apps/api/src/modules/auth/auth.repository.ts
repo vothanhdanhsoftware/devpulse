@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import type {
+  CreateGithubAccountParams,
   CreateRefreshTokenParams,
   CreateRegisteredAccountParams,
   WorkspaceMembershipRecord,
@@ -26,7 +27,53 @@ export class AuthRepository {
         id: true,
         email: true,
         fullName: true,
+        avatarUrl: true,
         passwordHash: true,
+        isActive: true,
+      },
+    });
+  }
+
+  async findUserByGithubId(githubId: string) {
+    return this.prisma.user.findUnique({
+      where: { githubId },
+      select: {
+        id: true,
+        email: true,
+        fullName: true,
+        avatarUrl: true,
+        githubId: true,
+        isActive: true,
+      },
+    });
+  }
+
+  async findUserByEmailForOAuth(email: string) {
+    return this.prisma.user.findUnique({
+      where: { email },
+      select: {
+        id: true,
+        email: true,
+        fullName: true,
+        avatarUrl: true,
+        githubId: true,
+        isActive: true,
+      },
+    });
+  }
+
+  async linkGithubToUser(userId: string, githubId: string, avatarUrl: string | null) {
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        githubId,
+        ...(avatarUrl ? { avatarUrl } : {}),
+      },
+      select: {
+        id: true,
+        email: true,
+        fullName: true,
+        avatarUrl: true,
         isActive: true,
       },
     });
@@ -39,6 +86,7 @@ export class AuthRepository {
         id: true,
         email: true,
         fullName: true,
+        avatarUrl: true,
         isActive: true,
       },
     });
@@ -64,6 +112,57 @@ export class AuthRepository {
           id: true,
           email: true,
           fullName: true,
+          avatarUrl: true,
+        },
+      });
+
+      const workspace = await tx.workspace.create({
+        data: {
+          name: params.workspaceName,
+          slug: params.workspaceSlug,
+          members: {
+            create: {
+              userId: user.id,
+              role: 'OWNER',
+            },
+          },
+        },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          createdAt: true,
+        },
+      });
+
+      await tx.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: params.tokenHash,
+          expiresAt: params.expiresAt,
+          userAgent: params.userAgent,
+          ipAddress: params.ipAddress,
+        },
+      });
+
+      return { user, workspace };
+    });
+  }
+
+  async createGithubAccountWithWorkspaceAndSession(params: CreateGithubAccountParams) {
+    return this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const user = await tx.user.create({
+        data: {
+          email: params.email,
+          fullName: params.fullName,
+          githubId: params.githubId,
+          avatarUrl: params.avatarUrl,
+        },
+        select: {
+          id: true,
+          email: true,
+          fullName: true,
+          avatarUrl: true,
         },
       });
 
@@ -121,6 +220,7 @@ export class AuthRepository {
             id: true,
             email: true,
             fullName: true,
+            avatarUrl: true,
             isActive: true,
           },
         },

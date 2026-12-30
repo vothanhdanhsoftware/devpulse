@@ -4,6 +4,7 @@ export interface AuthUserSummary {
   id: string;
   email: string;
   fullName: string;
+  avatarUrl?: string | null;
 }
 
 export interface AuthSessionResponse {

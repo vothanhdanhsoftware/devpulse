@@ -1,7 +1,9 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
+  ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -18,10 +20,17 @@ import { parseDurationToMs, slugify } from '@devpulse/shared-utils';
 import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
 import { AuthMapper } from './auth.mapper';
 import { AuthRepository } from './auth.repository';
-import type { IssuedAuthResult, RequestClientMeta } from './auth.types';
+import type {
+  GithubTokenResponse,
+  GithubUserEmail,
+  GithubUserProfile,
+  IssuedAuthResult,
+  RequestClientMeta,
+} from './auth.types';
 
 const PASSWORD_SALT_ROUNDS = 10;
 const DEFAULT_REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const GITHUB_OAUTH_TIMEOUT_MS = 10_000;
 
 @Injectable()
 export class AuthService {
@@ -180,6 +189,246 @@ export class AuthService {
 
     const memberships = await this.authRepository.listUserWorkspaces(user.id);
     return AuthMapper.toAuthMeResponse(user, memberships);
+  }
+
+  getGithubAuthorizeUrl(state: string): string {
+    const clientId = this.configService.get<string>('GITHUB_CLIENT_ID')?.trim();
+    const callbackUrl = this.configService.get<string>('GITHUB_CALLBACK_URL')?.trim();
+
+    if (!clientId || !callbackUrl) {
+      throw new ServiceUnavailableException(authErrorTypes().AUTH_GITHUB_NOT_CONFIGURED);
+    }
+
+    const params = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: callbackUrl,
+      scope: 'read:user user:email',
+      state,
+    });
+
+    return `https://github.com/login/oauth/authorize?${params.toString()}`;
+  }
+
+  async authenticateWithGithubCode(
+    code: string,
+    meta: RequestClientMeta,
+  ): Promise<IssuedAuthResult> {
+    const clientId = this.configService.get<string>('GITHUB_CLIENT_ID')?.trim();
+    const clientSecret = this.configService.get<string>('GITHUB_CLIENT_SECRET')?.trim();
+    const callbackUrl = this.configService.get<string>('GITHUB_CALLBACK_URL')?.trim();
+
+    if (!clientId || !clientSecret || !callbackUrl) {
+      throw new ServiceUnavailableException(authErrorTypes().AUTH_GITHUB_NOT_CONFIGURED);
+    }
+
+    const accessTokenFromGithub = await this.exchangeGithubCode(
+      code,
+      clientId,
+      clientSecret,
+      callbackUrl,
+    );
+
+    const profile = await this.fetchGithubProfile(accessTokenFromGithub);
+    const verifiedEmail = await this.resolveGithubEmail(accessTokenFromGithub, profile);
+
+    if (!verifiedEmail) {
+      throw new BadRequestException(authErrorTypes().AUTH_GITHUB_EMAIL_REQUIRED);
+    }
+
+    const githubId = String(profile.id);
+    const normalizedEmail = verifiedEmail.trim().toLowerCase();
+    const displayName = (profile.name?.trim() || profile.login || 'GitHub User').slice(
+      0,
+      100,
+    );
+    const avatarUrl = profile.avatar_url ?? null;
+
+    const existingByGithub = await this.authRepository.findUserByGithubId(githubId);
+    let user = existingByGithub;
+
+    if (!user) {
+      const existingByEmail =
+        await this.authRepository.findUserByEmailForOAuth(normalizedEmail);
+      if (existingByEmail) {
+        if (!existingByEmail.isActive) {
+          throw new ForbiddenException(authErrorTypes().AUTH_USER_INACTIVE);
+        }
+        const linked = await this.authRepository.linkGithubToUser(
+          existingByEmail.id,
+          githubId,
+          avatarUrl,
+        );
+        user = { ...linked, githubId };
+      }
+    }
+
+    const rawRefreshToken = generateSecureToken(48);
+    const tokenHash = sha256Hex(rawRefreshToken);
+    const refreshMaxAgeMs = this.getRefreshTtlMs();
+    const expiresAt = new Date(Date.now() + refreshMaxAgeMs);
+
+    if (user) {
+      if (!user.isActive) {
+        throw new ForbiddenException(authErrorTypes().AUTH_USER_INACTIVE);
+      }
+
+      await this.authRepository.createRefreshToken({
+        userId: user.id,
+        tokenHash,
+        expiresAt,
+        userAgent: meta.userAgent,
+        ipAddress: meta.ipAddress,
+      });
+
+      const [accessToken, memberships] = await Promise.all([
+        this.signAccessToken(user.id, user.email),
+        this.authRepository.listUserWorkspaces(user.id),
+      ]);
+
+      return {
+        session: AuthMapper.toAuthSessionResponse(accessToken, user, memberships),
+        rawRefreshToken,
+        refreshMaxAgeMs,
+      };
+    }
+
+    const workspaceName = `${displayName} Workspace`;
+    const workspaceSlug = await this.generateUniqueWorkspaceSlug(workspaceName);
+    const created = await this.authRepository.createGithubAccountWithWorkspaceAndSession({
+      email: normalizedEmail,
+      fullName: displayName,
+      githubId,
+      avatarUrl,
+      workspaceName,
+      workspaceSlug,
+      tokenHash,
+      expiresAt,
+      userAgent: meta.userAgent,
+      ipAddress: meta.ipAddress,
+    });
+
+    const accessToken = await this.signAccessToken(created.user.id, created.user.email);
+    const session = AuthMapper.toAuthSessionResponse(accessToken, created.user, [
+      { role: 'OWNER', workspace: created.workspace },
+    ]);
+
+    return {
+      session,
+      rawRefreshToken,
+      refreshMaxAgeMs,
+    };
+  }
+
+  private async exchangeGithubCode(
+    code: string,
+    clientId: string,
+    clientSecret: string,
+    callbackUrl: string,
+  ): Promise<string> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), GITHUB_OAUTH_TIMEOUT_MS);
+
+    try {
+      const response = await fetch('https://github.com/login/oauth/access_token', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          client_id: clientId,
+          client_secret: clientSecret,
+          code,
+          redirect_uri: callbackUrl,
+        }),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new UnauthorizedException(authErrorTypes().AUTH_GITHUB_EXCHANGE_FAILED);
+      }
+
+      const payload = (await response.json()) as GithubTokenResponse;
+      if (!payload.access_token) {
+        throw new UnauthorizedException(authErrorTypes().AUTH_GITHUB_EXCHANGE_FAILED);
+      }
+      return payload.access_token;
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
+      throw new UnauthorizedException(authErrorTypes().AUTH_GITHUB_EXCHANGE_FAILED);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  private async fetchGithubProfile(
+    githubAccessToken: string,
+  ): Promise<GithubUserProfile> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), GITHUB_OAUTH_TIMEOUT_MS);
+
+    try {
+      const response = await fetch('https://api.github.com/user', {
+        headers: {
+          Authorization: `Bearer ${githubAccessToken}`,
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'DevPulse-OAuth/1.0',
+        },
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new UnauthorizedException(authErrorTypes().AUTH_GITHUB_EXCHANGE_FAILED);
+      }
+
+      return (await response.json()) as GithubUserProfile;
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
+      throw new UnauthorizedException(authErrorTypes().AUTH_GITHUB_EXCHANGE_FAILED);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  private async resolveGithubEmail(
+    githubAccessToken: string,
+    profile: GithubUserProfile,
+  ): Promise<string | null> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), GITHUB_OAUTH_TIMEOUT_MS);
+
+    try {
+      const response = await fetch('https://api.github.com/user/emails', {
+        headers: {
+          Authorization: `Bearer ${githubAccessToken}`,
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'DevPulse-OAuth/1.0',
+        },
+        signal: controller.signal,
+      });
+
+      if (response.ok) {
+        const emails = (await response.json()) as GithubUserEmail[];
+        const primaryVerified = emails.find((item) => item.primary && item.verified);
+        if (primaryVerified) {
+          return primaryVerified.email;
+        }
+        const anyVerified = emails.find((item) => item.verified);
+        if (anyVerified) {
+          return anyVerified.email;
+        }
+      }
+    } catch {
+      // Fallback to public profile email below
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    return profile.email ?? null;
   }
 
   private async signAccessToken(userId: string, email: string): Promise<string> {
