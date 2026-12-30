@@ -2,7 +2,7 @@ import { Activity, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Col, Row } from '../../../components/ui';
-import { ROUTES } from '../../../configs';
+import { ENV, ROUTES } from '../../../configs';
 
 export function LandingFooter() {
   const { t } = useTranslation('landing');
@@ -21,6 +21,9 @@ export function LandingFooter() {
                 <Activity className="h-4 w-4" />
               </span>
               <span className="text-lg tracking-tight text-base">DevPulse</span>
+              <span className="rounded-md bg-layout px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted">
+                v{ENV.APP_VERSION}
+              </span>
             </Link>
             <p className="mt-3 mb-0 max-w-sm text-sm leading-relaxed text-secondary">
               {t('footer.tagline')}
