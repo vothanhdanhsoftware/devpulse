@@ -30,7 +30,8 @@ RUN if [ "${APP_NAME}" != "api" ]; then \
 
 RUN pnpm db:generate \
   && pnpm exec tsc -p apps/${APP_NAME}/tsconfig.json \
-  && pnpm prune --prod
+  && pnpm prune --prod --ignore-scripts \
+  && node -e "const { PrismaClient } = require('@prisma/client'); new PrismaClient();"
 
 FROM node:22-slim AS runner
 
