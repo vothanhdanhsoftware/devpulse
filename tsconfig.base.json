@@ -18,7 +18,9 @@
       "@devpulse/shared-types": ["shared/shared-types/src/index.ts"],
       "@devpulse/shared-constants": ["shared/shared-constants/src/index.ts"],
       "@devpulse/shared-utils": ["shared/shared-utils/src/index.ts"],
-      "@devpulse/shared-validation": ["shared/shared-validation/src/index.ts"]
+      "@devpulse/shared-validation": ["shared/shared-validation/src/index.ts"],
+      "@devpulse/node-sdk": ["packages/node-sdk/src/index.ts"],
+      "@devpulse/nestjs-sdk": ["packages/nestjs-sdk/src/index.ts"]
     }
   }
 }
