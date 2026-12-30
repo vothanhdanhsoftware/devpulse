@@ -37,7 +37,7 @@ import {
   type MenuProps,
 } from '../components/ui';
 import { WorkspaceSwitcher } from '../components/workspace-switcher';
-import { ROUTES, TAG_COLORS } from '../configs';
+import { ENV, ROUTES, TAG_COLORS } from '../configs';
 import { useAuth, useHealth, useTranslation } from '../hooks';
 
 const ICON_SIZE = 16;
@@ -148,7 +148,7 @@ export function MainLayout() {
   const userInitial = user?.fullName.trim().charAt(0).toUpperCase() ?? '?';
 
   return (
-    <Layout className="min-h-screen">
+    <Layout className="h-screen overflow-hidden">
       <LayoutSider
         width={240}
         theme="light"
@@ -157,7 +157,7 @@ export function MainLayout() {
         trigger={null}
         collapsed={collapsed}
         onCollapse={setCollapsed}
-        className="border-0 border-r border-solid border-border bg-sider"
+        className="h-screen overflow-hidden border-0 border-r border-solid border-border bg-sider"
       >
         <div className="flex h-full flex-col">
           <div
@@ -186,7 +186,7 @@ export function MainLayout() {
             />
           </div>
 
-          <div className="shrink-0 border-0 border-t border-solid border-border p-3">
+          <div className="shrink-0 space-y-2 border-0 border-t border-solid border-border p-3">
             <Tooltip
               title={collapsed ? t('auth:logout.button') : undefined}
               placement="right"
@@ -207,12 +207,20 @@ export function MainLayout() {
                 {!collapsed && t('auth:logout.button')}
               </Button>
             </Tooltip>
+
+            <div
+              className={`font-mono text-[11px] text-muted ${
+                collapsed ? 'text-center' : 'px-3'
+              }`}
+            >
+              v{ENV.APP_VERSION}
+            </div>
           </div>
         </div>
       </LayoutSider>
 
-      <Layout>
-        <LayoutHeader className="flex h-16 items-center justify-between border-0 border-b border-solid border-border !px-4">
+      <Layout className="flex h-screen flex-col overflow-hidden">
+        <LayoutHeader className="z-30 flex h-16 shrink-0 items-center justify-between border-0 border-b border-solid border-border !px-4">
           <Space size={12}>
             <Button
               type="text"
@@ -272,7 +280,7 @@ export function MainLayout() {
           </Space>
         </LayoutHeader>
 
-        <LayoutContent className="p-6">
+        <LayoutContent className="flex-1 overflow-y-auto p-6">
           <Suspense
             fallback={
               <div className="flex min-h-[320px] items-center justify-center">

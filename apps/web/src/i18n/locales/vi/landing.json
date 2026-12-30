@@ -124,13 +124,18 @@
     }
   },
   "cta": {
+    "badge": "Sẵn sàng cho Production",
     "title": "Sẵn sàng nắm trọn tình trạng hệ thống của bạn?",
     "subtitle": "Bắt đầu giám sát Uptime, Telemetry và Error Tracking cho mọi dự án ngay hôm nay.",
     "primary": "Bắt đầu ngay",
-    "secondary": "Đăng nhập tài khoản"
+    "secondary": "Đăng nhập tài khoản",
+    "note": "Thiết lập trong 3 phút · Hỗ trợ GitHub Login · Cảnh báo Email & Telegram"
   },
   "footer": {
     "tagline": "Nền tảng giám sát Uptime, Telemetry & Error Tracking hiện đại cho đội ngũ phát triển phần mềm.",
+    "productHeading": "Sản phẩm",
+    "legalHeading": "Pháp lý & Tài nguyên",
+    "npmPackage": "NestJS SDK trên npm",
     "terms": "Điều khoản sử dụng",
     "privacy": "Chính sách bảo mật",
     "copyright": "© {{year}} DevPulse by vothanhdanhsoftware."
