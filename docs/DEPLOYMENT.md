@@ -102,10 +102,39 @@ sudo certbot --nginx -d devpulse.vothanhdanh.io.vn
 
 ---
 
-## 5. Cập nhật phiên bản mới
+## 5. Cập nhật phiên bản mới thủ công
 
 ```bash
-cd /opt/devpulse
+cd ~/devpulse
 git pull origin main
 docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env up -d --build
 ```
+
+---
+
+## 6. Tự động Deploy Production (CD với GitHub Actions)
+
+Workflow `.github/workflows/cd-production.yml` tự động deploy lên VPS mỗi khi bạn merge vào nhánh `main` (hoặc bấm **Run workflow** trên GitHub Actions).
+
+### Bước 1: Tạo cặp SSH Key riêng cho GitHub Actions trên VPS
+
+```bash
+ssh-keygen -t ed25519 -C "github-actions-devpulse" -f ~/.ssh/devpulse_cd -N ""
+cat ~/.ssh/devpulse_cd.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+cat ~/.ssh/devpulse_cd
+```
+
+Copy toàn bộ nội dung private key vừa in ra (từ `-----BEGIN OPENSSH PRIVATE KEY-----` đến `-----END OPENSSH PRIVATE KEY-----`).
+
+### Bước 2: Thêm Secrets trên GitHub
+
+Vào repo GitHub → **Settings → Secrets and variables → Actions → New repository secret**, thêm:
+
+| Secret Name       | Giá trị                                                          |
+| ----------------- | ---------------------------------------------------------------- |
+| `VPS_HOST`        | IPv4 công khai của VPS                                           |
+| `VPS_USER`        | `danhdev` (user SSH trên VPS)                                    |
+| `VPS_SSH_KEY`     | Toàn bộ private key ở Bước 1                                     |
+| `VPS_PORT`        | _(Tùy chọn)_ Cổng SSH (mặc định `22`)                            |
+| `VPS_DEPLOY_PATH` | _(Tùy chọn)_ Đường dẫn repo trên VPS (mặc định `$HOME/devpulse`) |

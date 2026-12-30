@@ -1,0 +1,71 @@
+name: CD Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Production VPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          command_timeout: 15m
+          script_stop: true
+          envs: VPS_DEPLOY_PATH
+          script: |
+            set -euo pipefail
+
+            DEPLOY_PATH="${VPS_DEPLOY_PATH:-$HOME/devpulse}"
+            cd "$DEPLOY_PATH"
+
+            echo "==> Pulling latest main..."
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
+
+            if [ ! -f .env ]; then
+              echo "ERROR: Missing .env file in $DEPLOY_PATH"
+              exit 1
+            fi
+
+            echo "==> Building & restarting containers..."
+            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env up -d --build --remove-orphans
+
+            echo "==> Syncing Prisma schema..."
+            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env run --rm --no-deps \
+              api sh -c "npx --yes prisma@6.2.1 db push --schema=apps/api/prisma/schema.prisma"
+
+            echo "==> Cleaning unused Docker images..."
+            docker image prune -f
+
+            WEB_PORT=$(grep -E '^WEB_PORT=' .env | tail -n 1 | cut -d '=' -f2 | tr -d '[:space:]' || true)
+            WEB_PORT="${WEB_PORT:-8088}"
+
+            echo "==> Waiting for healthcheck on 127.0.0.1:${WEB_PORT}/api/health..."
+            for i in $(seq 1 15); do
+              if curl -fsS "http://127.0.0.1:${WEB_PORT}/api/health" > /dev/null; then
+                echo "Healthcheck passed!"
+                docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env ps
+                exit 0
+              fi
+              echo "Attempt $i/15: waiting..."
+              sleep 3
+            done
+
+            echo "ERROR: Healthcheck failed after 15 attempts"
+            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env logs --tail=50 api web
+            exit 1
+        env:
+          VPS_DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
