@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
-import { RotateCcw, Search } from 'lucide-react';
+import { Code2, RotateCcw, Search } from 'lucide-react';
 import {
   ERROR_GROUP_STATUS_VALUES,
   WORKSPACE_ROLE_WEIGHT,
@@ -10,6 +10,7 @@ import type {
   WorkspaceRole,
 } from '@devpulse/shared-types';
 import { extractApiErrorMessage } from '../../apis';
+import { TelemetryQuickstartModal } from '../../components';
 import { PaginationComponent } from '../../components/pagination';
 import {
   Button,
@@ -47,6 +48,7 @@ const DEFAULT_PAGE_SIZE = 10;
 export function TelemetryPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('telemetry');
+  const { t: tCommon } = useTranslation('common');
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
@@ -64,6 +66,7 @@ export function TelemetryPage(): ReactElement {
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [selectedError, setSelectedError] = useState<ErrorGroupItem | null>(null);
   const [actingId, setActingId] = useState<string | null>(null);
+  const [quickstartOpen, setQuickstartOpen] = useState(false);
 
   const debouncedSearch = useDebounce(search, 250);
 
@@ -172,14 +175,23 @@ export function TelemetryPage(): ReactElement {
           </Text>
         </div>
 
-        <Select<string | undefined>
-          allowClear
-          value={selectedProjectId}
-          onChange={setSelectedProjectId}
-          placeholder={t('filterAllProjects')}
-          className="w-full sm:w-[220px]"
-          options={projects.map((p) => ({ value: p.id, label: p.name }))}
-        />
+        <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
+          <Select<string | undefined>
+            allowClear
+            value={selectedProjectId}
+            onChange={setSelectedProjectId}
+            placeholder={t('filterAllProjects')}
+            className="w-full sm:w-[220px]"
+            options={projects.map((p) => ({ value: p.id, label: p.name }))}
+          />
+          <Button
+            icon={<Code2 size={15} />}
+            onClick={() => setQuickstartOpen(true)}
+            className="w-full sm:w-auto"
+          >
+            {tCommon('quickstart.button')}
+          </Button>
+        </div>
       </div>
 
       <TelemetrySummaryCards overview={overview} />
@@ -314,6 +326,11 @@ export function TelemetryPage(): ReactElement {
           void handleChangeErrorStatus(errorGroup, status)
         }
         onClose={() => setSelectedError(null)}
+      />
+
+      <TelemetryQuickstartModal
+        open={quickstartOpen}
+        onClose={() => setQuickstartOpen(false)}
       />
     </Space>
   );

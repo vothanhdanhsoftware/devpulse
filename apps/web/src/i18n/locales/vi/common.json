@@ -16,5 +16,26 @@
     "description": "Đường dẫn bạn truy cập không tồn tại hoặc đã bị di chuyển.",
     "backButton": "Quay lại",
     "homeButton": "Về trang chủ"
+  },
+  "quickstart": {
+    "button": "Hướng dẫn tích hợp",
+    "title": "Hướng dẫn tích hợp Telemetry & Error Tracking",
+    "subtitle": "Chọn ngôn ngữ hoặc framework của dự án bạn. Dữ liệu sẽ được gửi qua header x-devpulse-api-key về endpoint bên dưới.",
+    "endpointLabel": "Ingest Endpoint",
+    "headerLabel": "Auth Header",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép đoạn mã",
+    "installTitle": "1. Cài đặt SDK",
+    "codeTitle": "2. Khởi tạo & gửi dữ liệu",
+    "httpOnlyTitle": "Gửi trực tiếp qua HTTP REST (không cần SDK)",
+    "close": "Đóng",
+    "tabs": {
+      "nestjs": "NestJS",
+      "express": "Express",
+      "python": "Python",
+      "go": "Go",
+      "php": "PHP",
+      "curl": "cURL"
+    }
   }
 }
