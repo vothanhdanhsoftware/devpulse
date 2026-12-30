@@ -100,5 +100,12 @@ export const authErrorTypes = function (_id?: string): AuthErrorTypes {
         en: 'Current password is incorrect',
       },
     },
+    AUTH_RESET_TOKEN_INVALID: {
+      errorCode: 'AUTH_RESET_TOKEN_INVALID',
+      message: {
+        vi: 'Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn',
+        en: 'Password reset link is invalid or has expired',
+      },
+    },
   };
 };

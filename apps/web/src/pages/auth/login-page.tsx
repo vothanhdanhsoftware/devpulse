@@ -107,6 +107,12 @@ export function LoginPage() {
           )}
         />
 
+        <div className="-mt-2 mb-3 text-right">
+          <Link to={ROUTES.FORGOT_PASSWORD} className="text-xs font-medium text-primary">
+            {t('login.forgotPasswordLink')}
+          </Link>
+        </div>
+
         <Button
           type="primary"
           htmlType="submit"

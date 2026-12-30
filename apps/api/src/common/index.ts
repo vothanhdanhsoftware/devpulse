@@ -10,3 +10,5 @@ export * from './pipes/zod-validation.pipe';
 export * from './types/authenticated-request';
 export * from './utils/api-response';
 export * from './utils/crypto.utils';
+export * from './utils/mail.utils';
+export * from './utils/template.utils';

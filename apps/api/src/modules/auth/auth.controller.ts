@@ -27,12 +27,16 @@ import {
 import { AUTH_COOKIE_NAMES } from '@devpulse/shared-constants';
 import {
   changePasswordSchema,
+  forgotPasswordSchema,
   loginSchema,
   registerSchema,
+  resetPasswordSchema,
   updateProfileSchema,
   type ChangePasswordInput,
+  type ForgotPasswordInput,
   type LoginInput,
   type RegisterInput,
+  type ResetPasswordInput,
   type UpdateProfileInput,
 } from '@devpulse/shared-validation';
 import { AuthService } from './auth.service';
@@ -176,6 +180,28 @@ export class AuthController {
     await this.authService.logout(rawCookie);
     this.clearRefreshCookie(res);
     return ok({ loggedOut: true }, authSuccessTypes().AUTH_LOGOUT_SUCCESS);
+  }
+
+  @Post('forgot-password')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(RateLimitGuard)
+  @RateLimit({ limit: 5, windowMs: 60_000 })
+  async forgotPassword(
+    @Body(new ZodValidationPipe(forgotPasswordSchema)) body: ForgotPasswordInput,
+  ) {
+    await this.authService.forgotPassword(body);
+    return ok({ sent: true }, authSuccessTypes().AUTH_FORGOT_PASSWORD_SENT);
+  }
+
+  @Post('reset-password')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(RateLimitGuard)
+  @RateLimit({ limit: 10, windowMs: 60_000 })
+  async resetPassword(
+    @Body(new ZodValidationPipe(resetPasswordSchema)) body: ResetPasswordInput,
+  ) {
+    await this.authService.resetPassword(body);
+    return ok({ reset: true }, authSuccessTypes().AUTH_PASSWORD_RESET_SUCCESS);
   }
 
   @Get('me')

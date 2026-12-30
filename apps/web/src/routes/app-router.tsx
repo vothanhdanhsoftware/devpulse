@@ -3,9 +3,11 @@ import { ROUTES } from '../configs';
 import { MainLayout } from '../layouts/main-layout';
 import { AlertRulesPage } from '../pages/alert-rule/alert-rules-page';
 import { ApiKeysPage } from '../pages/api-key/api-keys-page';
+import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
 import { GithubCallbackPage } from '../pages/auth/github-callback-page';
 import { LoginPage } from '../pages/auth/login-page';
 import { RegisterPage } from '../pages/auth/register-page';
+import { ResetPasswordPage } from '../pages/auth/reset-password-page';
 import { OverviewPage } from '../pages/dashboard/overview-page';
 import { NotFoundPage } from '../pages/error/not-found-page';
 import { IncidentsPage } from '../pages/incident/incidents-page';
@@ -26,6 +28,8 @@ export function AppRouter() {
         <Route element={<GuestRoute />}>
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
           <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+          <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+          <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
         </Route>
 
         <Route element={<ProtectedRoute />}>

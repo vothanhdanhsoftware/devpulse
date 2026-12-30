@@ -119,6 +119,66 @@ export class AuthRepository {
     });
   }
 
+  async createPasswordResetToken(
+    userId: string,
+    tokenHash: string,
+    expiresAt: Date,
+  ): Promise<void> {
+    await this.prisma.$transaction([
+      this.prisma.passwordResetToken.updateMany({
+        where: { userId, usedAt: null },
+        data: { usedAt: new Date() },
+      }),
+      this.prisma.passwordResetToken.create({
+        data: {
+          userId,
+          tokenHash,
+          expiresAt,
+        },
+      }),
+    ]);
+  }
+
+  async findValidPasswordResetToken(tokenHash: string) {
+    return this.prisma.passwordResetToken.findUnique({
+      where: { tokenHash },
+      select: {
+        id: true,
+        userId: true,
+        expiresAt: true,
+        usedAt: true,
+        user: {
+          select: {
+            id: true,
+            isActive: true,
+          },
+        },
+      },
+    });
+  }
+
+  async consumePasswordResetTokenAndRevokeSessions(
+    tokenId: string,
+    userId: string,
+    nextPasswordHash: string,
+  ): Promise<void> {
+    const now = new Date();
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: userId },
+        data: { passwordHash: nextPasswordHash },
+      }),
+      this.prisma.passwordResetToken.update({
+        where: { id: tokenId },
+        data: { usedAt: now },
+      }),
+      this.prisma.refreshToken.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: now },
+      }),
+    ]);
+  }
+
   async workspaceSlugExists(slug: string): Promise<boolean> {
     const existing = await this.prisma.workspace.findUnique({
       where: { slug },

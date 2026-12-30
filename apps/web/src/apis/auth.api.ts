@@ -6,8 +6,10 @@ import type {
 } from '@devpulse/shared-types';
 import type {
   ChangePasswordInput,
+  ForgotPasswordInput,
   LoginInput,
   RegisterInput,
+  ResetPasswordInput,
   UpdateProfileInput,
 } from '@devpulse/shared-validation';
 import { apiClient } from './api-client';
@@ -55,4 +57,12 @@ export async function updateProfileApi(
 
 export async function changePasswordApi(payload: ChangePasswordInput): Promise<void> {
   await apiClient.patch('/auth/me/password', payload);
+}
+
+export async function forgotPasswordApi(payload: ForgotPasswordInput): Promise<void> {
+  await apiClient.post('/auth/forgot-password', payload);
+}
+
+export async function resetPasswordApi(payload: ResetPasswordInput): Promise<void> {
+  await apiClient.post('/auth/reset-password', payload);
 }

@@ -2,6 +2,8 @@ export const ROUTES = {
   HOME: '/',
   LOGIN: '/login',
   REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
   GITHUB_CALLBACK: '/auth/github/callback',
   DASHBOARD: '/dashboard',
   WORKSPACE_MEMBERS: '/workspaces/members',

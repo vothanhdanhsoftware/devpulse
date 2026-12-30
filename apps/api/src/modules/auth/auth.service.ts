@@ -3,6 +3,7 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -13,14 +14,18 @@ import {
   authErrorTypes,
   generateSecureToken,
   generateShortHex,
+  renderHtmlTemplate,
+  sendTransactionalEmail,
   sha256Hex,
 } from '@common';
 import type { AuthMeResponse, AuthUserSummary } from '@devpulse/shared-types';
 import { parseDurationToMs, slugify } from '@devpulse/shared-utils';
 import type {
   ChangePasswordInput,
+  ForgotPasswordInput,
   LoginInput,
   RegisterInput,
+  ResetPasswordInput,
   UpdateProfileInput,
 } from '@devpulse/shared-validation';
 import { AuthMapper } from './auth.mapper';
@@ -36,9 +41,12 @@ import type {
 const PASSWORD_SALT_ROUNDS = 10;
 const DEFAULT_REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const GITHUB_OAUTH_TIMEOUT_MS = 10_000;
+const PASSWORD_RESET_TTL_MINUTES = 30;
+const PASSWORD_RESET_TTL_MS = PASSWORD_RESET_TTL_MINUTES * 60 * 1000;
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
   constructor(
     private readonly authRepository: AuthRepository,
     private readonly jwtService: JwtService,
@@ -228,6 +236,67 @@ export class AuthService {
 
     const nextHash = await bcrypt.hash(input.newPassword, PASSWORD_SALT_ROUNDS);
     await this.authRepository.updateUserPassword(userId, nextHash);
+  }
+
+  async forgotPassword(input: ForgotPasswordInput): Promise<void> {
+    const user = await this.authRepository.findUserByEmailForOAuth(input.email);
+    if (!user || !user.isActive) {
+      // Do not reveal whether the email exists in the system
+      return;
+    }
+
+    const rawToken = generateSecureToken(32);
+    const tokenHash = sha256Hex(rawToken);
+    const expiresAt = new Date(Date.now() + PASSWORD_RESET_TTL_MS);
+
+    await this.authRepository.createPasswordResetToken(user.id, tokenHash, expiresAt);
+
+    const webBaseUrl = (
+      this.configService.get<string>('WEB_APP_URL') ?? 'http://localhost:5173'
+    ).replace(/\/$/, '');
+    const resetUrl = `${webBaseUrl}/reset-password?token=${encodeURIComponent(rawToken)}`;
+
+    const html = renderHtmlTemplate('reset-password.html', {
+      fullName: user.fullName,
+      resetUrl,
+      expiresMinutes: PASSWORD_RESET_TTL_MINUTES,
+      year: new Date().getFullYear(),
+    });
+
+    const sent = await sendTransactionalEmail({
+      resendApiKey: this.configService.get<string>('RESEND_API_KEY'),
+      from:
+        this.configService.get<string>('MAIL_FROM') ??
+        'DevPulse Alerts <onboarding@resend.dev>',
+      to: user.email,
+      subject: '[DevPulse] Yêu cầu đặt lại mật khẩu',
+      html,
+    });
+
+    if (!sent && process.env.NODE_ENV !== 'production') {
+      this.logger.log(`[DEV] Password reset link for ${user.email}: ${resetUrl}`);
+    }
+  }
+
+  async resetPassword(input: ResetPasswordInput): Promise<void> {
+    const tokenHash = sha256Hex(input.token);
+    const record = await this.authRepository.findValidPasswordResetToken(tokenHash);
+
+    if (
+      !record ||
+      record.usedAt ||
+      record.expiresAt <= new Date() ||
+      !record.user.isActive
+    ) {
+      throw new BadRequestException(authErrorTypes().AUTH_RESET_TOKEN_INVALID);
+    }
+
+    const nextHash = await bcrypt.hash(input.newPassword, PASSWORD_SALT_ROUNDS);
+    await this.authRepository.consumePasswordResetTokenAndRevokeSessions(
+      record.id,
+      record.userId,
+      nextHash,
+    );
   }
 
   getGithubAuthorizeUrl(state: string): string {
