@@ -35,4 +35,12 @@ export const QUERY_KEYS = {
     ['workspaces', workspaceId, 'alerts', 'channels'] as const,
   alertRules: (workspaceId: string) =>
     ['workspaces', workspaceId, 'alerts', 'rules'] as const,
+  telemetryOverviewRoot: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'telemetry', 'overview'] as const,
+  telemetryOverview: (workspaceId: string, projectId?: string) =>
+    ['workspaces', workspaceId, 'telemetry', 'overview', projectId ?? 'all'] as const,
+  telemetryErrorsRoot: (workspaceId: string) =>
+    ['workspaces', workspaceId, 'telemetry', 'errors'] as const,
+  telemetryErrors: (workspaceId: string, projectId?: string) =>
+    ['workspaces', workspaceId, 'telemetry', 'errors', projectId ?? 'all'] as const,
 } as const;

@@ -7,4 +7,5 @@ export * from './health.api';
 export * from './incident.api';
 export * from './monitor.api';
 export * from './project.api';
+export * from './telemetry.api';
 export * from './workspace.api';

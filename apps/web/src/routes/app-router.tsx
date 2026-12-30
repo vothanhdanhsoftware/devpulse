@@ -10,6 +10,7 @@ import { NotFoundPage } from '../pages/error/not-found-page';
 import { IncidentsPage } from '../pages/incident/incidents-page';
 import { MonitorsPage } from '../pages/monitor/monitors-page';
 import { ProjectsPage } from '../pages/project/projects-page';
+import { TelemetryPage } from '../pages/telemetry/telemetry-page';
 import { AcceptInvitePage } from '../pages/workspace/accept-invite-page';
 import { WorkspaceMembersPage } from '../pages/workspace/workspace-members-page';
 import { GuestRoute } from './guest-route';
@@ -32,6 +33,7 @@ export function AppRouter() {
             <Route path={ROUTES.MONITORS} element={<MonitorsPage />} />
             <Route path={ROUTES.INCIDENTS} element={<IncidentsPage />} />
             <Route path={ROUTES.ALERT_RULES} element={<AlertRulesPage />} />
+            <Route path={ROUTES.TELEMETRY} element={<TelemetryPage />} />
             <Route path={ROUTES.WORKSPACE_MEMBERS} element={<WorkspaceMembersPage />} />
           </Route>
         </Route>

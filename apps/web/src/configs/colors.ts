@@ -1,6 +1,7 @@
 import type {
   ApiKeyStatus,
   EnvironmentType,
+  ErrorGroupStatus,
   HttpMethod,
   IncidentStatus,
   MonitorStatus,
@@ -98,4 +99,9 @@ export const TAG_COLORS = {
     EMAIL: 'purple',
     WEBHOOK: 'cyan',
   } satisfies Record<NotificationChannelType, string>,
+  errorGroupStatus: {
+    OPEN: 'error',
+    RESOLVED: 'success',
+    IGNORED: 'default',
+  } satisfies Record<ErrorGroupStatus, string>,
 } as const;

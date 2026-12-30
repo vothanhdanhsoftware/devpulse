@@ -7,6 +7,7 @@ import type incidentVi from './locales/vi/incident.json';
 import type layoutVi from './locales/vi/layout.json';
 import type monitorVi from './locales/vi/monitor.json';
 import type projectVi from './locales/vi/project.json';
+import type telemetryVi from './locales/vi/telemetry.json';
 import type workspaceVi from './locales/vi/workspace.json';
 
 export type I18nResources = {
@@ -20,6 +21,7 @@ export type I18nResources = {
   monitor: typeof monitorVi;
   incident: typeof incidentVi;
   alert: typeof alertVi;
+  telemetry: typeof telemetryVi;
 };
 
 export type I18nNamespace = keyof I18nResources;

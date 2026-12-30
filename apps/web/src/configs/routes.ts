@@ -8,5 +8,6 @@ export const ROUTES = {
   MONITORS: '/monitors',
   INCIDENTS: '/incidents',
   ALERT_RULES: '/alert-rules',
+  TELEMETRY: '/telemetry',
   INVITE: '/invite/:token',
 } as const;
