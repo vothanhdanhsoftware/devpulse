@@ -1,4 +1,4 @@
-import { ArrowRight, KeyRound, LineChart, Radar } from 'lucide-react';
+import { ArrowRight, KeyRound, LineChart, Radar, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Button, Col, Row } from '../../../components/ui';
@@ -61,44 +61,54 @@ export function LandingWorkflow({ isAuthenticated }: LandingAuthAwareProps) {
           ))}
         </Row>
 
-        <div className="mt-12 rounded-2xl bg-gradient-to-r from-auth-from to-auth-to p-6 text-center text-inverse shadow-auth sm:mt-16 sm:p-12">
-          <h2 className="m-0 text-xl font-bold tracking-tight text-inverse sm:text-3xl">
-            {t('cta.title')}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">
-            {t('cta.subtitle')}
-          </p>
-          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            {isAuthenticated ? (
-              <Link to={ROUTES.DASHBOARD} className="w-full sm:w-auto">
-                <Button
-                  type="primary"
-                  size="large"
-                  block
-                  icon={<ArrowRight className="h-4 w-4" />}
-                >
-                  {t('hero.dashboardCta')}
-                </Button>
-              </Link>
-            ) : (
-              <>
-                <Link to={ROUTES.REGISTER} className="w-full sm:w-auto">
+        <div className="mt-10 rounded-2xl bg-surface p-8 text-center shadow-sm sm:p-12">
+          <div className="mx-auto max-w-2xl">
+            <div className="text-xs font-bold uppercase tracking-widest text-primary">
+              {t('cta.badge')}
+            </div>
+            <h2 className="mt-2.5 mb-0 text-2xl font-bold tracking-tight text-base sm:text-3xl">
+              {t('cta.title')}
+            </h2>
+            <p className="mx-auto mt-3 mb-0 max-w-xl text-sm leading-relaxed text-secondary sm:text-base">
+              {t('cta.subtitle')}
+            </p>
+
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              {isAuthenticated ? (
+                <Link to={ROUTES.DASHBOARD} className="w-full sm:w-auto">
                   <Button
                     type="primary"
                     size="large"
                     block
+                    className="!h-11 !px-6 !font-semibold"
                     icon={<ArrowRight className="h-4 w-4" />}
                   >
-                    {t('cta.primary')}
+                    {t('hero.dashboardCta')}
                   </Button>
                 </Link>
-                <Link to={ROUTES.LOGIN} className="w-full sm:w-auto">
-                  <Button size="large" block>
-                    {t('cta.secondary')}
-                  </Button>
-                </Link>
-              </>
-            )}
+              ) : (
+                <>
+                  <Link to={ROUTES.REGISTER} className="w-full sm:w-auto">
+                    <Button
+                      type="primary"
+                      size="large"
+                      block
+                      className="!h-11 !px-6 !font-semibold"
+                      icon={<ArrowRight className="h-4 w-4" />}
+                    >
+                      {t('cta.primary')}
+                    </Button>
+                  </Link>
+                  <Link to={ROUTES.LOGIN} className="w-full sm:w-auto">
+                    <Button size="large" block className="!h-11 !px-6 !font-medium">
+                      {t('cta.secondary')}
+                    </Button>
+                  </Link>
+                </>
+              )}
+            </div>
+
+            <p className="mt-5 mb-0 text-xs text-muted">{t('cta.note')}</p>
           </div>
         </div>
       </div>
