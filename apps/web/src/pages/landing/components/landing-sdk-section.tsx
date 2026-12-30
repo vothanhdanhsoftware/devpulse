@@ -6,7 +6,7 @@ import type { SdkSnippetTab } from './landing-components.types';
 
 const SNIPPETS: Record<SdkSnippetTab, string> = {
   nestjs: `import { Module } from '@nestjs/common';
-import { DevPulseModule } from '@devpulse/nestjs-sdk';
+import { DevPulseModule } from '@vothanhdanhsoftware/nestjs-sdk';
 
 @Module({
   imports: [
@@ -22,7 +22,7 @@ import {
   DevPulseClient,
   createDevPulseExpressMiddleware,
   createDevPulseExpressErrorMiddleware,
-} from '@devpulse/node-sdk';
+} from '@vothanhdanhsoftware/node-sdk';
 
 const app = express();
 const devpulse = new DevPulseClient({
@@ -33,7 +33,7 @@ const devpulse = new DevPulseClient({
 app.use(createDevPulseExpressMiddleware(devpulse));
 // ...your routes...
 app.use(createDevPulseExpressErrorMiddleware(devpulse));`,
-  http: `curl -X POST https://devpulse.yourdomain.com/api/ingest/batch \\
+  http: `curl -X POST https://devpulse.vothanhdanh.io.vn/api/ingest/batch \\
   -H "Content-Type: application/json" \\
   -H "x-devpulse-api-key: dp_live_xxxxxxxxxxxx" \\
   -d '{

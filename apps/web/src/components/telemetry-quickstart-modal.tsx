@@ -25,9 +25,9 @@ function buildSnippets(
 
   return {
     nestjs: {
-      install: 'pnpm add @devpulse/nestjs-sdk',
+      install: 'pnpm add @vothanhdanhsoftware/nestjs-sdk',
       code: `import { Module } from '@nestjs/common';
-import { DevPulseModule } from '@devpulse/nestjs-sdk';
+import { DevPulseModule } from '@vothanhdanhsoftware/nestjs-sdk';
 
 @Module({
   imports: [
@@ -40,13 +40,13 @@ import { DevPulseModule } from '@devpulse/nestjs-sdk';
 export class AppModule {}`,
     },
     express: {
-      install: 'pnpm add @devpulse/node-sdk',
+      install: 'pnpm add @vothanhdanhsoftware/node-sdk',
       code: `import express from 'express';
 import {
   DevPulseClient,
   createDevPulseExpressMiddleware,
   createDevPulseExpressErrorMiddleware,
-} from '@devpulse/node-sdk';
+} from '@vothanhdanhsoftware/node-sdk';
 
 const app = express();
 const devpulse = new DevPulseClient({
