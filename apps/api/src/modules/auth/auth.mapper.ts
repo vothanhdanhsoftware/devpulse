@@ -13,6 +13,9 @@ export class AuthMapper {
       email: record.email,
       fullName: record.fullName,
       avatarUrl: record.avatarUrl,
+      hasGithub: Boolean(record.githubId),
+      hasPassword: Boolean(record.passwordHash),
+      createdAt: record.createdAt?.toISOString(),
     };
   }
 

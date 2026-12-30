@@ -11,5 +11,6 @@ export const ROUTES = {
   INCIDENTS: '/incidents',
   ALERT_RULES: '/alert-rules',
   TELEMETRY: '/telemetry',
+  PROFILE: '/profile',
   INVITE: '/invite/:token',
 } as const;

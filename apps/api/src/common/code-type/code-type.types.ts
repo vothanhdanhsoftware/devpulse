@@ -31,6 +31,7 @@ export interface AuthErrorTypes {
   AUTH_GITHUB_INVALID_STATE: ErrorType;
   AUTH_GITHUB_EXCHANGE_FAILED: ErrorType;
   AUTH_GITHUB_EMAIL_REQUIRED: ErrorType;
+  AUTH_CURRENT_PASSWORD_INCORRECT: ErrorType;
 }
 
 export interface WorkspaceErrorTypes {
@@ -53,6 +54,8 @@ export interface AuthSuccessTypes {
   AUTH_LOGIN_SUCCESS: SuccessType;
   AUTH_REFRESH_SUCCESS: SuccessType;
   AUTH_LOGOUT_SUCCESS: SuccessType;
+  AUTH_PROFILE_UPDATED: SuccessType;
+  AUTH_PASSWORD_UPDATED: SuccessType;
 }
 
 export interface WorkspaceSuccessTypes {

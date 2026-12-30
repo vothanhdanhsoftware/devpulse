@@ -15,9 +15,14 @@ import {
   generateShortHex,
   sha256Hex,
 } from '@common';
-import type { AuthMeResponse } from '@devpulse/shared-types';
+import type { AuthMeResponse, AuthUserSummary } from '@devpulse/shared-types';
 import { parseDurationToMs, slugify } from '@devpulse/shared-utils';
-import type { LoginInput, RegisterInput } from '@devpulse/shared-validation';
+import type {
+  ChangePasswordInput,
+  LoginInput,
+  RegisterInput,
+  UpdateProfileInput,
+} from '@devpulse/shared-validation';
 import { AuthMapper } from './auth.mapper';
 import { AuthRepository } from './auth.repository';
 import type {
@@ -189,6 +194,40 @@ export class AuthService {
 
     const memberships = await this.authRepository.listUserWorkspaces(user.id);
     return AuthMapper.toAuthMeResponse(user, memberships);
+  }
+
+  async updateProfile(
+    userId: string,
+    input: UpdateProfileInput,
+  ): Promise<AuthUserSummary> {
+    const existing = await this.authRepository.findUserById(userId);
+    if (!existing || !existing.isActive) {
+      throw new UnauthorizedException(authErrorTypes().AUTH_USER_NOT_FOUND);
+    }
+
+    const updated = await this.authRepository.updateUserProfile(
+      userId,
+      input.fullName.trim(),
+    );
+    return AuthMapper.toUserSummary(updated);
+  }
+
+  async changePassword(userId: string, input: ChangePasswordInput): Promise<void> {
+    const existing = await this.authRepository.findUserById(userId);
+    if (!existing || !existing.isActive) {
+      throw new UnauthorizedException(authErrorTypes().AUTH_USER_NOT_FOUND);
+    }
+
+    if (existing.passwordHash) {
+      const current = input.currentPassword ?? '';
+      const valid = await bcrypt.compare(current, existing.passwordHash);
+      if (!valid) {
+        throw new BadRequestException(authErrorTypes().AUTH_CURRENT_PASSWORD_INCORRECT);
+      }
+    }
+
+    const nextHash = await bcrypt.hash(input.newPassword, PASSWORD_SALT_ROUNDS);
+    await this.authRepository.updateUserPassword(userId, nextHash);
   }
 
   getGithubAuthorizeUrl(state: string): string {

@@ -93,5 +93,12 @@ export const authErrorTypes = function (_id?: string): AuthErrorTypes {
         en: 'Your GitHub account must have a verified email address',
       },
     },
+    AUTH_CURRENT_PASSWORD_INCORRECT: {
+      errorCode: 'AUTH_CURRENT_PASSWORD_INCORRECT',
+      message: {
+        vi: 'Mật khẩu hiện tại không chính xác',
+        en: 'Current password is incorrect',
+      },
+    },
   };
 };

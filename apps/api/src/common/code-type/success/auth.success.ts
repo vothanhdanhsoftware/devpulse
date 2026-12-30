@@ -30,5 +30,19 @@ export const authSuccessTypes = function (_id?: string): AuthSuccessTypes {
         en: 'Signed out successfully',
       },
     },
+    AUTH_PROFILE_UPDATED: {
+      successCode: 'AUTH_PROFILE_UPDATED',
+      message: {
+        vi: 'Cập nhật thông tin cá nhân thành công',
+        en: 'Profile updated successfully',
+      },
+    },
+    AUTH_PASSWORD_UPDATED: {
+      successCode: 'AUTH_PASSWORD_UPDATED',
+      message: {
+        vi: 'Cập nhật mật khẩu thành công',
+        en: 'Password updated successfully',
+      },
+    },
   };
 };

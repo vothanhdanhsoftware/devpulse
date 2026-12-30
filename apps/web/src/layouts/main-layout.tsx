@@ -14,6 +14,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Server,
+  User,
   Users,
 } from 'lucide-react';
 import { LanguageSwitcher } from '../components/language-switcher';
@@ -128,6 +129,12 @@ export function MainLayout() {
       ),
     },
     { type: 'divider' },
+    {
+      key: 'profile',
+      icon: <User size={14} />,
+      label: t('auth:profile.menuLabel'),
+      onClick: () => navigate(ROUTES.PROFILE),
+    },
     {
       key: 'logout',
       danger: true,
@@ -250,7 +257,11 @@ export function MainLayout() {
                 type="button"
                 className="flex cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2 py-1 transition-colors hover:bg-layout"
               >
-                <Avatar size={30} className="!bg-primary">
+                <Avatar
+                  size={30}
+                  src={user?.avatarUrl ?? undefined}
+                  className="!bg-primary"
+                >
                   {userInitial}
                 </Avatar>
                 <Text strong>{user?.fullName}</Text>

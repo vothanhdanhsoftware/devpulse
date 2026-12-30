@@ -49,6 +49,9 @@ export interface UserPublicRecord {
   email: string;
   fullName: string;
   avatarUrl: string | null;
+  githubId?: string | null;
+  passwordHash?: string | null;
+  createdAt?: Date;
 }
 
 export interface WorkspaceSummaryRecord {

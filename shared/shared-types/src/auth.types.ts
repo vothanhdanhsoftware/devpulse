@@ -5,6 +5,9 @@ export interface AuthUserSummary {
   email: string;
   fullName: string;
   avatarUrl?: string | null;
+  hasGithub?: boolean;
+  hasPassword?: boolean;
+  createdAt?: string;
 }
 
 export interface AuthSessionResponse {

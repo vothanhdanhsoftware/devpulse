@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Patch,
   Post,
   Query,
   Req,
@@ -25,10 +26,14 @@ import {
 } from '@common';
 import { AUTH_COOKIE_NAMES } from '@devpulse/shared-constants';
 import {
+  changePasswordSchema,
   loginSchema,
   registerSchema,
+  updateProfileSchema,
+  type ChangePasswordInput,
   type LoginInput,
   type RegisterInput,
+  type UpdateProfileInput,
 } from '@devpulse/shared-validation';
 import { AuthService } from './auth.service';
 
@@ -178,6 +183,26 @@ export class AuthController {
   async getMe(@CurrentUser() user: AuthenticatedUser) {
     const data = await this.authService.getMe(user.id);
     return ok(data);
+  }
+
+  @Patch('me')
+  @UseGuards(JwtAuthGuard)
+  async updateProfile(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new ZodValidationPipe(updateProfileSchema)) body: UpdateProfileInput,
+  ) {
+    const updated = await this.authService.updateProfile(user.id, body);
+    return ok(updated, authSuccessTypes().AUTH_PROFILE_UPDATED);
+  }
+
+  @Patch('me/password')
+  @UseGuards(JwtAuthGuard)
+  async changePassword(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new ZodValidationPipe(changePasswordSchema)) body: ChangePasswordInput,
+  ) {
+    await this.authService.changePassword(user.id, body);
+    return ok({ updated: true }, authSuccessTypes().AUTH_PASSWORD_UPDATED);
   }
 
   private getWebBaseUrl(): string {

@@ -87,8 +87,35 @@ export class AuthRepository {
         email: true,
         fullName: true,
         avatarUrl: true,
+        githubId: true,
+        passwordHash: true,
+        createdAt: true,
         isActive: true,
       },
+    });
+  }
+
+  async updateUserProfile(userId: string, fullName: string) {
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { fullName },
+      select: {
+        id: true,
+        email: true,
+        fullName: true,
+        avatarUrl: true,
+        githubId: true,
+        passwordHash: true,
+        createdAt: true,
+        isActive: true,
+      },
+    });
+  }
+
+  async updateUserPassword(userId: string, passwordHash: string): Promise<void> {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash },
     });
   }
 
