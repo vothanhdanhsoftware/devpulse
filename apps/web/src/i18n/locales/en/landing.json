@@ -124,13 +124,18 @@
     }
   },
   "cta": {
+    "badge": "Production-ready observability",
     "title": "Ready to get full visibility into your services?",
     "subtitle": "Start monitoring Uptime, Telemetry, and Error Tracking across all your projects today.",
     "primary": "Get started now",
-    "secondary": "Sign in"
+    "secondary": "Sign in",
+    "note": "Set up in 3 minutes · GitHub Login supported · Email & Telegram alerts"
   },
   "footer": {
     "tagline": "Modern Uptime, Telemetry & Error Tracking platform built for reliable production engineering.",
+    "productHeading": "Product",
+    "legalHeading": "Legal & Resources",
+    "npmPackage": "NestJS SDK on npm",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
     "copyright": "© {{year}} DevPulse by vothanhdanhsoftware."
