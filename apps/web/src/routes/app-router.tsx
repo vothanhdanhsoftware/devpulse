@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ROUTES } from '../configs';
 import { MainLayout } from '../layouts/main-layout';
 import { AlertRulesPage } from '../pages/alert-rule/alert-rules-page';
@@ -8,6 +8,7 @@ import { RegisterPage } from '../pages/auth/register-page';
 import { OverviewPage } from '../pages/dashboard/overview-page';
 import { NotFoundPage } from '../pages/error/not-found-page';
 import { IncidentsPage } from '../pages/incident/incidents-page';
+import { LandingPage } from '../pages/landing/landing-page';
 import { MonitorsPage } from '../pages/monitor/monitors-page';
 import { ProjectsPage } from '../pages/project/projects-page';
 import { TelemetryPage } from '../pages/telemetry/telemetry-page';
@@ -38,8 +39,8 @@ export function AppRouter() {
           </Route>
         </Route>
 
+        <Route path={ROUTES.HOME} element={<LandingPage />} />
         <Route path={ROUTES.INVITE} element={<AcceptInvitePage />} />
-        <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
