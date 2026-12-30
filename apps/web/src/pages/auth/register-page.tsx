@@ -1,7 +1,7 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { Building2, Lock, Mail, User } from 'lucide-react';
+import { Lock, Mail, User } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { registerSchema, type RegisterInput } from '@devpulse/shared-validation';
 import { extractApiErrorMessage } from '../../apis';
@@ -17,6 +17,7 @@ import {
 import { ROUTES } from '../../configs';
 import { useAuth, useTranslation } from '../../hooks';
 import { AuthLayout } from '../../layouts';
+import { GithubOAuthButton } from './components/github-oauth-button';
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -35,7 +36,6 @@ export function RegisterPage() {
       fullName: '',
       email: '',
       password: '',
-      workspaceName: undefined,
     },
   });
 
@@ -102,24 +102,6 @@ export function RegisterPage() {
           )}
         />
 
-        <FormField
-          control={control}
-          name="workspaceName"
-          label={t('register.workspaceName')}
-          render={(field) => (
-            <Input
-              name={field.name}
-              ref={field.ref}
-              onBlur={field.onBlur}
-              value={field.value ?? ''}
-              onChange={(e) => field.onChange(e.target.value || undefined)}
-              size="large"
-              prefix={<Building2 size={16} className="text-muted" />}
-              placeholder={t('register.workspaceNamePlaceholder')}
-            />
-          )}
-        />
-
         <Button
           type="primary"
           htmlType="submit"
@@ -131,6 +113,8 @@ export function RegisterPage() {
           {t('register.submitButton')}
         </Button>
       </Form>
+
+      <GithubOAuthButton redirect={rawRedirect} />
 
       <div className="mt-5 text-center">
         <Text type="secondary">

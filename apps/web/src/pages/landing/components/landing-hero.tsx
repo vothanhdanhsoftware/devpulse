@@ -23,11 +23,11 @@ export function LandingHero({ isAuthenticated }: LandingAuthAwareProps) {
   const { t } = useTranslation('landing');
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-surface to-layout py-16 sm:py-24">
+    <section className="relative overflow-hidden bg-gradient-to-b from-surface to-layout py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Row gutter={[40, 36]} align="middle">
+        <Row gutter={[32, 32]} align="middle">
           <Col xs={24} lg={13}>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-primary shadow-sm">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-primary shadow-sm">
               <Zap className="h-3.5 w-3.5" />
               <span>{t('hero.badge')}</span>
             </div>
@@ -40,30 +40,32 @@ export function LandingHero({ isAuthenticated }: LandingAuthAwareProps) {
               {t('hero.subtitle')}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               {isAuthenticated ? (
-                <Link to={ROUTES.DASHBOARD}>
+                <Link to={ROUTES.DASHBOARD} className="w-full sm:w-auto">
                   <Button
                     type="primary"
                     size="large"
+                    block
                     icon={<ArrowRight className="h-4 w-4" />}
                   >
                     {t('hero.dashboardCta')}
                   </Button>
                 </Link>
               ) : (
-                <Link to={ROUTES.REGISTER}>
+                <Link to={ROUTES.REGISTER} className="w-full sm:w-auto">
                   <Button
                     type="primary"
                     size="large"
+                    block
                     icon={<ArrowRight className="h-4 w-4" />}
                   >
                     {t('hero.primaryCta')}
                   </Button>
                 </Link>
               )}
-              <a href="#sdk">
-                <Button size="large" icon={<Code2 className="h-4 w-4" />}>
+              <a href="#sdk" className="w-full sm:w-auto">
+                <Button size="large" block icon={<Code2 className="h-4 w-4" />}>
                   {t('hero.secondaryCta')}
                 </Button>
               </a>
@@ -86,8 +88,8 @@ export function LandingHero({ isAuthenticated }: LandingAuthAwareProps) {
           </Col>
 
           <Col xs={24} lg={11}>
-            <div className="rounded-2xl border border-border bg-gradient-to-br from-auth-from to-auth-to p-6 text-inverse shadow-auth">
-              <div className="flex items-center justify-between border-b border-inverse/10 pb-4">
+            <div className="rounded-2xl bg-gradient-to-br from-auth-from to-auth-to p-4 text-inverse shadow-auth sm:p-6">
+              <div className="flex items-center justify-between pb-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-2.5 w-2.5 rounded-full bg-success" />
                   <span className="text-sm font-semibold text-inverse">
@@ -98,19 +100,19 @@ export function LandingHero({ isAuthenticated }: LandingAuthAwareProps) {
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-inverse/10 bg-inverse/5 p-3.5">
+                <div className="rounded-xl bg-inverse/5 p-3.5">
                   <div className="text-xs text-muted">{t('hero.preview.uptime')}</div>
                   <div className="mt-1 text-2xl font-bold text-success">99.98%</div>
                 </div>
-                <div className="rounded-xl border border-inverse/10 bg-inverse/5 p-3.5">
+                <div className="rounded-xl bg-inverse/5 p-3.5">
                   <div className="text-xs text-muted">{t('hero.preview.latency')}</div>
                   <div className="mt-1 text-2xl font-bold text-inverse">42 ms</div>
                 </div>
-                <div className="rounded-xl border border-inverse/10 bg-inverse/5 p-3.5">
+                <div className="rounded-xl bg-inverse/5 p-3.5">
                   <div className="text-xs text-muted">{t('hero.preview.requests')}</div>
                   <div className="mt-1 text-2xl font-bold text-inverse">148.2K</div>
                 </div>
-                <div className="rounded-xl border border-inverse/10 bg-inverse/5 p-3.5">
+                <div className="rounded-xl bg-inverse/5 p-3.5">
                   <div className="text-xs text-muted">{t('hero.preview.incidents')}</div>
                   <div className="mt-1 text-2xl font-bold text-inverse">0</div>
                 </div>
@@ -125,13 +127,15 @@ export function LandingHero({ isAuthenticated }: LandingAuthAwareProps) {
                   {SAMPLE_SERVICES.map((service) => (
                     <div
                       key={service.name}
-                      className="flex items-center justify-between rounded-lg border border-inverse/10 bg-inverse/5 px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between rounded-lg bg-inverse/5 px-3.5 py-2.5 text-xs"
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-success" />
-                        <span className="font-medium text-inverse">{service.name}</span>
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-success" />
+                        <span className="truncate font-medium text-inverse">
+                          {service.name}
+                        </span>
                       </div>
-                      <div className="flex items-center gap-3 text-muted">
+                      <div className="flex shrink-0 items-center gap-2.5 text-muted sm:gap-3">
                         <span>{service.latency}</span>
                         <span className="font-semibold text-success">
                           {service.uptime}

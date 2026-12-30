@@ -12,6 +12,7 @@ import {
   useDebounce,
   useDeleteProjectMutation,
   useProjectsQuery,
+  useQueryParams,
   useTranslation,
 } from '../../hooks';
 import {
@@ -25,11 +26,18 @@ import {
 
 const DEFAULT_SORT: ProjectSortBy = 'newest';
 const DEFAULT_PAGE_SIZE = 10;
+const PROJECT_SORT_VALUES: readonly ProjectSortBy[] = [
+  'newest',
+  'oldest',
+  'nameAsc',
+  'mostEnvs',
+];
 
 export function ProjectsPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('project');
   const navigate = useNavigate();
+  const { getString, getEnum, getPositiveInt, setParams, clearParams } = useQueryParams();
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
@@ -39,15 +47,24 @@ export function ProjectsPage(): ReactElement {
   const projectsQuery = useProjectsQuery(workspaceId);
   const deleteMutation = useDeleteProjectMutation(workspaceId);
 
-  const [search, setSearch] = useState('');
-  const [sortBy, setSortBy] = useState<ProjectSortBy>(DEFAULT_SORT);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const urlSearch = getString('search') ?? '';
+  const sortBy = getEnum<ProjectSortBy>('sort', PROJECT_SORT_VALUES) ?? DEFAULT_SORT;
+  const currentPage = getPositiveInt('page', 1);
+  const pageSize = getPositiveInt('pageSize', DEFAULT_PAGE_SIZE);
+
+  const [search, setSearch] = useState(urlSearch);
   const [createOpen, setCreateOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<ProjectSummary | null>(null);
   const [envDrawerProject, setEnvDrawerProject] = useState<ProjectSummary | null>(null);
 
   const debouncedSearch = useDebounce(search, 250);
+
+  useEffect(() => {
+    const trimmed = debouncedSearch.trim();
+    if (trimmed !== urlSearch) {
+      setParams({ search: trimmed || undefined, page: undefined });
+    }
+  }, [debouncedSearch, urlSearch, setParams]);
 
   const projects = useMemo(() => projectsQuery.data ?? [], [projectsQuery.data]);
   const hasActiveFilter = search.trim().length > 0 || sortBy !== DEFAULT_SORT;
@@ -80,28 +97,32 @@ export function ProjectsPage(): ReactElement {
     return matched;
   }, [projects, debouncedSearch, sortBy]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [debouncedSearch, sortBy, workspaceId]);
-
   const pagedProjects = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredProjects.slice(start, start + pageSize);
   }, [filteredProjects, currentPage, pageSize]);
 
+  const handleSortChange = (nextSort: ProjectSortBy) => {
+    setParams({
+      sort: nextSort === DEFAULT_SORT ? undefined : nextSort,
+      page: undefined,
+    });
+  };
+
   const handlePageChange = (page: number, nextPageSize: number) => {
     if (nextPageSize !== pageSize) {
-      setPageSize(nextPageSize);
-      setCurrentPage(1);
+      setParams({
+        pageSize: nextPageSize === DEFAULT_PAGE_SIZE ? undefined : nextPageSize,
+        page: undefined,
+      });
       return;
     }
-    setCurrentPage(page);
+    setParams({ page: page <= 1 ? undefined : page });
   };
 
   const handleResetFilters = () => {
     setSearch('');
-    setSortBy(DEFAULT_SORT);
-    setCurrentPage(1);
+    clearParams(['search', 'sort', 'page']);
   };
 
   const handleDeleteProject = async (project: ProjectSummary): Promise<boolean> => {
@@ -151,7 +172,7 @@ export function ProjectsPage(): ReactElement {
           search={search}
           sortBy={sortBy}
           onSearchChange={setSearch}
-          onSortChange={setSortBy}
+          onSortChange={handleSortChange}
           onReset={handleResetFilters}
           hasActiveFilter={hasActiveFilter}
         />

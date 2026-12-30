@@ -65,5 +65,47 @@ export const authErrorTypes = function (_id?: string): AuthErrorTypes {
         en: 'User account not found or invalid',
       },
     },
+    AUTH_GITHUB_NOT_CONFIGURED: {
+      errorCode: 'AUTH_GITHUB_NOT_CONFIGURED',
+      message: {
+        vi: 'Đăng nhập bằng GitHub chưa được cấu hình trên máy chủ',
+        en: 'GitHub OAuth is not configured on this server',
+      },
+    },
+    AUTH_GITHUB_INVALID_STATE: {
+      errorCode: 'AUTH_GITHUB_INVALID_STATE',
+      message: {
+        vi: 'Phiên xác thực GitHub không hợp lệ hoặc đã hết hạn',
+        en: 'GitHub OAuth state is invalid or expired',
+      },
+    },
+    AUTH_GITHUB_EXCHANGE_FAILED: {
+      errorCode: 'AUTH_GITHUB_EXCHANGE_FAILED',
+      message: {
+        vi: 'Không thể xác thực tài khoản với GitHub, vui lòng thử lại',
+        en: 'Failed to authenticate with GitHub, please try again',
+      },
+    },
+    AUTH_GITHUB_EMAIL_REQUIRED: {
+      errorCode: 'AUTH_GITHUB_EMAIL_REQUIRED',
+      message: {
+        vi: 'Tài khoản GitHub cần có ít nhất một địa chỉ email đã xác minh',
+        en: 'Your GitHub account must have a verified email address',
+      },
+    },
+    AUTH_CURRENT_PASSWORD_INCORRECT: {
+      errorCode: 'AUTH_CURRENT_PASSWORD_INCORRECT',
+      message: {
+        vi: 'Mật khẩu hiện tại không chính xác',
+        en: 'Current password is incorrect',
+      },
+    },
+    AUTH_RESET_TOKEN_INVALID: {
+      errorCode: 'AUTH_RESET_TOKEN_INVALID',
+      message: {
+        vi: 'Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn',
+        en: 'Password reset link is invalid or has expired',
+      },
+    },
   };
 };

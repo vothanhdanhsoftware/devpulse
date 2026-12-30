@@ -3,6 +3,45 @@ import type { HttpProbeParams, HttpProbeResult } from './monitor-worker.types';
 
 const BODY_ALLOWED_METHODS = new Set(['POST', 'PUT', 'PATCH']);
 
+const PRIVATE_IPV4_PATTERNS = [
+  /^127\./,
+  /^10\./,
+  /^192\.168\./,
+  /^169\.254\./,
+  /^0\./,
+  /^172\.(1[6-9]|2\d|3[0-1])\./,
+];
+
+function isBlockedPrivateTarget(rawUrl: string): boolean {
+  if (process.env.NODE_ENV !== 'production') {
+    return false;
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return true;
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return true;
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  if (
+    host === 'localhost' ||
+    host === '::1' ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    !host.includes('.')
+  ) {
+    return true;
+  }
+
+  return PRIVATE_IPV4_PATTERNS.some((pattern) => pattern.test(host));
+}
+
 function parseCustomHeaders(raw: Prisma.JsonValue | null): Record<string, string> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return {};
@@ -20,6 +59,17 @@ function parseCustomHeaders(raw: Prisma.JsonValue | null): Record<string, string
 export async function executeHttpProbe(
   params: HttpProbeParams,
 ): Promise<HttpProbeResult> {
+  if (isBlockedPrivateTarget(params.url)) {
+    return {
+      isUp: false,
+      statusCode: null,
+      responseTimeMs: 0,
+      errorMessage:
+        'Target host is blocked by security policy (private/internal network)',
+      checkedAt: new Date(),
+    };
+  }
+
   const controller = new AbortController();
   const timeoutHandle = setTimeout(() => controller.abort(), params.timeoutMs);
   const startedAt = performance.now();

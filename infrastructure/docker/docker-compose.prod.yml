@@ -66,6 +66,9 @@ services:
       WEB_APP_URL: ${WEB_APP_URL:?WEB_APP_URL is required}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       MAIL_FROM: ${MAIL_FROM:-DevPulse Alerts <onboarding@resend.dev>}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_CALLBACK_URL: ${GITHUB_CALLBACK_URL:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -103,6 +106,9 @@ services:
       WEB_APP_URL: ${WEB_APP_URL:?WEB_APP_URL is required}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       MAIL_FROM: ${MAIL_FROM:-DevPulse Alerts <onboarding@resend.dev>}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_CALLBACK_URL: ${GITHUB_CALLBACK_URL:-}
     depends_on:
       postgres:
         condition: service_healthy

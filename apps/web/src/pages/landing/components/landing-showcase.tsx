@@ -99,7 +99,7 @@ export function LandingShowcase() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('dashboard');
 
   return (
-    <section id="showcase" className="border-b border-border bg-surface py-16 sm:py-24">
+    <section id="showcase" className="border-0 bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <div className="text-xs font-bold uppercase tracking-widest text-primary">
@@ -113,9 +113,9 @@ export function LandingShowcase() {
           </p>
         </div>
 
-        <div className="mt-8 flex justify-center overflow-x-auto pb-1">
+        <div className="mt-8 flex justify-start overflow-x-auto pb-2 sm:justify-center">
           <Segmented
-            size="large"
+            size="middle"
             value={activeTab}
             onChange={(value) => setActiveTab(value as ShowcaseTab)}
             options={[
@@ -143,28 +143,28 @@ export function LandingShowcase() {
           />
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-layout shadow-lg">
+        <div className="mt-8 overflow-hidden rounded-2xl shadow-sm bg-layout shadow-lg">
           {/* Browser Chrome */}
-          <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-3">
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-error/70" />
-              <span className="h-3 w-3 rounded-full bg-warning/70" />
-              <span className="h-3 w-3 rounded-full bg-success/70" />
+          <div className="flex items-center justify-between gap-2 border-0 bg-surface px-3 py-2.5 sm:px-4 sm:py-3">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-error/70 sm:h-3 sm:w-3" />
+              <span className="h-2.5 w-2.5 rounded-full bg-warning/70 sm:h-3 sm:w-3" />
+              <span className="h-2.5 w-2.5 rounded-full bg-success/70 sm:h-3 sm:w-3" />
             </div>
-            <div className="flex items-center gap-2 rounded-lg border border-border bg-layout px-3 py-1 font-mono text-xs text-secondary">
-              <Globe className="h-3.5 w-3.5 text-muted" />
-              <span>{TAB_URLS[activeTab]}</span>
+            <div className="flex min-w-0 max-w-[210px] items-center gap-1.5 rounded-lg bg-layout px-2.5 py-1 font-mono text-[11px] text-secondary shadow-sm sm:max-w-none sm:gap-2 sm:px-3 sm:text-xs">
+              <Globe className="h-3.5 w-3.5 shrink-0 text-muted" />
+              <span className="truncate">{TAB_URLS[activeTab]}</span>
             </div>
             <div className="hidden w-12 sm:block" />
           </div>
 
           {/* Interactive Screen Content */}
-          <div className="p-5 sm:p-8">
+          <div className="p-4 sm:p-8">
             {activeTab === 'dashboard' && (
               <div className="space-y-6">
                 <Row gutter={[16, 16]}>
                   <Col xs={12} md={6}>
-                    <div className="rounded-xl border border-border bg-surface p-4">
+                    <div className="rounded-xl shadow-sm bg-surface p-4">
                       <div className="text-xs text-secondary">
                         {t('showcase.dashboard.uptime')}
                       </div>
@@ -172,7 +172,7 @@ export function LandingShowcase() {
                     </div>
                   </Col>
                   <Col xs={12} md={6}>
-                    <div className="rounded-xl border border-border bg-surface p-4">
+                    <div className="rounded-xl shadow-sm bg-surface p-4">
                       <div className="text-xs text-secondary">
                         {t('showcase.dashboard.monitors')}
                       </div>
@@ -180,7 +180,7 @@ export function LandingShowcase() {
                     </div>
                   </Col>
                   <Col xs={12} md={6}>
-                    <div className="rounded-xl border border-border bg-surface p-4">
+                    <div className="rounded-xl shadow-sm bg-surface p-4">
                       <div className="text-xs text-secondary">
                         {t('showcase.dashboard.latency')}
                       </div>
@@ -188,7 +188,7 @@ export function LandingShowcase() {
                     </div>
                   </Col>
                   <Col xs={12} md={6}>
-                    <div className="rounded-xl border border-border bg-surface p-4">
+                    <div className="rounded-xl shadow-sm bg-surface p-4">
                       <div className="text-xs text-secondary">
                         {t('showcase.dashboard.incidents')}
                       </div>
@@ -197,23 +197,27 @@ export function LandingShowcase() {
                   </Col>
                 </Row>
 
-                <div className="rounded-xl border border-border bg-surface p-5">
+                <div className="rounded-xl shadow-sm bg-surface p-5">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-base">
                       {t('showcase.dashboard.chartTitle')}
                     </span>
                     <Tag color="blue">{t('showcase.dashboard.chartLegend')}</Tag>
                   </div>
-                  <div className="flex h-36 items-end justify-between gap-2 border-b border-border pb-2">
-                    {LATENCY_BARS.map((bar) => (
+                  <div className="flex h-36 items-end justify-between gap-1 border-0 pb-2 sm:gap-2">
+                    {LATENCY_BARS.map((bar, index) => (
                       <div
                         key={bar.label}
-                        className="flex flex-1 flex-col items-center gap-2"
+                        className="flex flex-1 flex-col items-center gap-1.5 sm:gap-2"
                       >
                         <div
                           className={`w-full max-w-8 rounded-t-md bg-primary/80 transition-colors hover:bg-primary ${bar.heightClass}`}
                         />
-                        <span className="text-[10px] text-muted">{bar.label}</span>
+                        <span
+                          className={`text-[10px] text-muted ${index % 2 === 1 ? 'hidden sm:inline' : ''}`}
+                        >
+                          {bar.label}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -222,7 +226,7 @@ export function LandingShowcase() {
             )}
 
             {activeTab === 'monitors' && (
-              <div className="rounded-xl border border-border bg-surface p-5">
+              <div className="rounded-xl shadow-sm bg-surface p-5">
                 <div className="mb-4 text-sm font-semibold text-base">
                   {t('showcase.monitors.title')}
                 </div>
@@ -263,7 +267,7 @@ export function LandingShowcase() {
             {activeTab === 'telemetry' && (
               <Row gutter={[16, 16]}>
                 <Col xs={24} lg={12}>
-                  <div className="h-full rounded-xl border border-border bg-surface p-5">
+                  <div className="h-full rounded-xl shadow-sm bg-surface p-5">
                     <div className="mb-4 text-sm font-semibold text-base">
                       {t('showcase.telemetry.routesTitle')}
                     </div>
@@ -290,7 +294,7 @@ export function LandingShowcase() {
                   </div>
                 </Col>
                 <Col xs={24} lg={12}>
-                  <div className="h-full rounded-xl border border-border bg-surface p-5">
+                  <div className="h-full rounded-xl shadow-sm bg-surface p-5">
                     <div className="mb-4 text-sm font-semibold text-base">
                       {t('showcase.telemetry.errorsTitle')}
                     </div>
@@ -298,7 +302,7 @@ export function LandingShowcase() {
                       {DEMO_ERRORS.map((err) => (
                         <div
                           key={err.name}
-                          className="rounded-lg border border-border bg-layout p-3.5"
+                          className="rounded-lg shadow-sm bg-layout p-3.5"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-mono text-xs font-bold text-error">
@@ -328,12 +332,12 @@ export function LandingShowcase() {
             {activeTab === 'alerts' && (
               <Row gutter={[16, 16]}>
                 <Col xs={24} md={12}>
-                  <div className="h-full rounded-xl border border-border bg-surface p-5">
+                  <div className="h-full rounded-xl shadow-sm bg-surface p-5">
                     <div className="mb-4 text-sm font-semibold text-base">
                       {t('showcase.alerts.channelsTitle')}
                     </div>
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between rounded-lg border border-border bg-layout p-3.5">
+                      <div className="flex items-center justify-between rounded-lg shadow-sm bg-layout p-3.5">
                         <div className="flex items-center gap-3">
                           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-info/10 text-info">
                             <Send className="h-4 w-4" />
@@ -349,7 +353,7 @@ export function LandingShowcase() {
                         </div>
                         <Tag color="success">{t('showcase.alerts.connected')}</Tag>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg border border-border bg-layout p-3.5">
+                      <div className="flex items-center justify-between rounded-lg shadow-sm bg-layout p-3.5">
                         <div className="flex items-center gap-3">
                           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                             <Mail className="h-4 w-4" />
@@ -369,7 +373,7 @@ export function LandingShowcase() {
                   </div>
                 </Col>
                 <Col xs={24} md={12}>
-                  <div className="h-full rounded-xl border border-border bg-surface p-5">
+                  <div className="h-full rounded-xl shadow-sm bg-surface p-5">
                     <div className="mb-4 text-sm font-semibold text-base">
                       {t('showcase.alerts.rulesTitle')}
                     </div>
@@ -381,7 +385,7 @@ export function LandingShowcase() {
                       ].map((rule) => (
                         <div
                           key={rule}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-border bg-layout px-3.5 py-3 text-xs"
+                          className="flex items-center justify-between gap-2 rounded-lg shadow-sm bg-layout px-3.5 py-3 text-xs"
                         >
                           <span className="flex items-center gap-2 font-medium text-base">
                             <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />

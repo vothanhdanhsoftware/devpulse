@@ -1,3 +1,5 @@
+import { ArrowUp } from 'lucide-react';
+import { BackTopButton } from '../../components/ui';
 import { useAuth } from '../../hooks';
 import {
   LandingFeatures,
@@ -13,7 +15,7 @@ export function LandingPage() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen bg-layout text-base">
+    <div className="min-h-screen overflow-x-clip bg-layout text-base">
       <LandingHeader isAuthenticated={isAuthenticated} />
       <main>
         <LandingHero isAuthenticated={isAuthenticated} />
@@ -23,6 +25,7 @@ export function LandingPage() {
         <LandingWorkflow isAuthenticated={isAuthenticated} />
       </main>
       <LandingFooter />
+      <BackTopButton type="primary" visibilityHeight={300} icon={<ArrowUp size={16} />} />
     </div>
   );
 }
