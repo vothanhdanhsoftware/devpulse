@@ -8,6 +8,7 @@ import authEn from './locales/en/auth.json';
 import commonEn from './locales/en/common.json';
 import dashboardEn from './locales/en/dashboard.json';
 import incidentEn from './locales/en/incident.json';
+import landingEn from './locales/en/landing.json';
 import layoutEn from './locales/en/layout.json';
 import monitorEn from './locales/en/monitor.json';
 import projectEn from './locales/en/project.json';
@@ -19,6 +20,7 @@ import authVi from './locales/vi/auth.json';
 import commonVi from './locales/vi/common.json';
 import dashboardVi from './locales/vi/dashboard.json';
 import incidentVi from './locales/vi/incident.json';
+import landingVi from './locales/vi/landing.json';
 import layoutVi from './locales/vi/layout.json';
 import monitorVi from './locales/vi/monitor.json';
 import projectVi from './locales/vi/project.json';
@@ -35,6 +37,7 @@ const viResources: I18nResources = {
   apiKey: apiKeyVi,
   monitor: monitorVi,
   incident: incidentVi,
+  landing: landingVi,
   alert: alertVi,
   telemetry: telemetryVi,
 };
@@ -50,6 +53,7 @@ const enResources: I18nResources = {
   apiKey: apiKeyEn,
   monitor: monitorEn,
   incident: incidentEn,
+  landing: landingEn,
   alert: alertEn,
   telemetry: telemetryEn,
 };
@@ -72,6 +76,7 @@ void i18n.use(initReactI18next).init({
     'apiKey',
     'monitor',
     'incident',
+    'landing',
     'alert',
     'telemetry',
   ],

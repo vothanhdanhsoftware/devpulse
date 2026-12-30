@@ -1,0 +1,135 @@
+{
+  "nav": {
+    "features": "Tính năng",
+    "sdk": "Tích hợp SDK",
+    "workflow": "Cách hoạt động",
+    "login": "Đăng nhập",
+    "getStarted": "Bắt đầu ngay",
+    "goToDashboard": "Vào Dashboard"
+  },
+  "hero": {
+    "badge": "Nền tảng giám sát toàn diện cho đội ngũ kỹ thuật",
+    "title": "Giám sát Uptime, API Telemetry & Lỗi hệ thống trong một nơi duy nhất",
+    "subtitle": "DevPulse giúp bạn phát hiện sự cố sớm trước khi khách hàng nhận ra, theo dõi độ trễ p95 từng endpoint và nhận cảnh báo tức thì qua Email & Telegram.",
+    "primaryCta": "Tạo tài khoản miễn phí",
+    "secondaryCta": "Xem hướng dẫn tích hợp",
+    "dashboardCta": "Mở bảng điều khiển",
+    "highlights": {
+      "failOpen": "SDK Fail-open, không làm chậm app",
+      "multiTenant": "Đa Workspace & Phân quyền RBAC",
+      "selfHosted": "Triển khai Docker 1 lệnh trên VPS"
+    },
+    "preview": {
+      "status": "Tất cả hệ thống hoạt động ổn định",
+      "uptime": "Uptime 30 ngày",
+      "latency": "Độ trễ p95",
+      "requests": "Requests / 24h",
+      "incidents": "Sự cố đang mở",
+      "recentTitle": "Trạng thái dịch vụ trực tiếp"
+    }
+  },
+  "showcase": {
+    "eyebrow": "GIAO DIỆN TRỰC QUAN",
+    "title": "Khám phá không gian làm việc của DevPulse",
+    "subtitle": "Chuyển tab bên dưới để xem trực tiếp các màn hình quản trị từ Uptime, Telemetry đến Cảnh báo đa kênh.",
+    "tabs": {
+      "dashboard": "Tổng quan",
+      "monitors": "Uptime Monitors",
+      "telemetry": "Telemetry & Lỗi",
+      "alerts": "Cảnh báo"
+    },
+    "dashboard": {
+      "uptime": "Uptime trung bình",
+      "monitors": "Monitors đang chạy",
+      "latency": "Độ trễ trung bình",
+      "incidents": "Sự cố đang mở",
+      "chartTitle": "Xu hướng độ trễ phản hồi (24 giờ qua)",
+      "chartLegend": "p95 Latency (ms)"
+    },
+    "monitors": {
+      "title": "Danh sách Endpoint đang giám sát",
+      "interval": "Chu kỳ",
+      "response": "Phản hồi",
+      "status": "Trạng thái"
+    },
+    "telemetry": {
+      "routesTitle": "Top Routes chậm nhất (p95)",
+      "errorsTitle": "Nhóm lỗi mới ghi nhận",
+      "events": "lần"
+    },
+    "alerts": {
+      "channelsTitle": "Kênh thông báo đã kết nối",
+      "rulesTitle": "Quy tắc cảnh báo đang bật",
+      "active": "Đang bật",
+      "connected": "Đã kết nối"
+    }
+  },
+  "features": {
+    "eyebrow": "TÍNH NĂNG CỐT LÕI",
+    "title": "Mọi công cụ bạn cần để vận hành Production tự tin",
+    "subtitle": "Kết hợp giám sát chủ động từ bên ngoài (Uptime) và đo lường sâu bên trong ứng dụng (Telemetry & Error Tracking).",
+    "items": {
+      "uptime": {
+        "title": "Giám sát Uptime & Sự cố",
+        "description": "Tự động kiểm tra HTTP/HTTPS theo chu kỳ, phát hiện downtime tức thì, mở và đóng Incident kèm thời lượng sự cố."
+      },
+      "alerts": {
+        "title": "Cảnh báo thông minh đa kênh",
+        "description": "Gửi thông báo chi tiết qua Email (Resend) và Telegram ngay khi dịch vụ gặp lỗi hoặc phục hồi, cấu hình linh hoạt theo quy tắc."
+      },
+      "telemetry": {
+        "title": "APM & HTTP Telemetry",
+        "description": "Phân tích lưu lượng request, tỷ lệ lỗi 4xx/5xx và tìm nhanh các route có độ trễ p95 cao nhất bằng biểu đồ trực quan."
+      },
+      "errors": {
+        "title": "Error Tracking & Đa Workspace",
+        "description": "Gom nhóm exception theo fingerprint kèm stack trace đầy đủ, tách biệt dữ liệu theo Workspace, Project và Environment."
+      }
+    }
+  },
+  "sdk": {
+    "eyebrow": "TÍCH HỢP NHANH",
+    "title": "Gắn vào dự án chỉ với 5 dòng code",
+    "subtitle": "Hỗ trợ sẵn SDK cho NestJS, Node.js/Express và chuẩn HTTP REST cho mọi ngôn ngữ khác (Python, Go, PHP, Java...).",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép đoạn mã",
+    "tabs": {
+      "nestjs": "NestJS SDK",
+      "express": "Express SDK",
+      "http": "HTTP / cURL"
+    },
+    "points": {
+      "batch": "Gom batch tự động trong bộ nhớ, giảm tải mạng",
+      "normalize": "Tự chuẩn hóa UUID & ID số thành /:id để nhóm route sạch sẽ",
+      "safe": "Timeout cứng và nuốt lỗi mạng — không bao giờ làm crash server"
+    }
+  },
+  "workflow": {
+    "eyebrow": "QUY TRÌNH 3 BƯỚC",
+    "title": "Sẵn sàng giám sát chỉ trong 3 phút",
+    "steps": {
+      "one": {
+        "title": "Tạo Project & API Key",
+        "description": "Tổ chức dịch vụ theo Workspace và môi trường Development, Staging, Production."
+      },
+      "two": {
+        "title": "Thêm Monitor & Kênh cảnh báo",
+        "description": "Nhập URL cần theo dõi và kết nối Telegram Bot hoặc Email để nhận thông báo tức thì."
+      },
+      "three": {
+        "title": "Gắn SDK & Theo dõi Realtime",
+        "description": "Kết nối SDK hoặc REST API để xem biểu đồ latency p95, tỷ lệ lỗi và stack trace ngay lập tức."
+      }
+    }
+  },
+  "cta": {
+    "title": "Sẵn sàng nắm trọn tình trạng hệ thống của bạn?",
+    "subtitle": "Bắt đầu giám sát Uptime, Telemetry và Error Tracking cho mọi dự án ngay hôm nay.",
+    "primary": "Bắt đầu ngay",
+    "secondary": "Đăng nhập tài khoản"
+  },
+  "footer": {
+    "tagline": "Nền tảng giám sát Uptime, Telemetry & Error Tracking hiện đại cho đội ngũ phát triển phần mềm.",
+    "copyright": "© {{year}} DevPulse. Xây dựng cho vận hành Production bền bỉ."
+  }
+}
