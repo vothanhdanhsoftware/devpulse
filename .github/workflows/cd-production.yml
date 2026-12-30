@@ -21,7 +21,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          command_timeout: 15m
+          command_timeout: 30m
           script_stop: true
           envs: VPS_DEPLOY_PATH
           script: |
@@ -40,8 +40,14 @@ jobs:
               exit 1
             fi
 
-            echo "==> Building & restarting containers..."
-            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env up -d --build --remove-orphans
+            echo "==> Building backend base & api image..."
+            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env build api
+
+            echo "==> Building worker & web images (reusing shared cache)..."
+            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env build monitor-worker telemetry-worker web
+
+            echo "==> Restarting containers..."
+            docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env up -d --remove-orphans
 
             echo "==> Syncing Prisma schema..."
             docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env run --rm --no-deps \
