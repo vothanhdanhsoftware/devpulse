@@ -23,6 +23,7 @@ devpulse/
 │   ├── docker/               # docker-compose.yml (PostgreSQL 16, Redis 7)
 │   └── nginx/                # Nginx reverse proxy config
 ├── docs/
+│   ├── CODING_CONVENTIONS.md # Quy chuẩn đặt tên, cấu trúc, Git & bảo mật
 │   ├── prd/                  # Product Requirement Document
 │   └── architecture/         # System Architecture
 ├── package.json              # Single root package.json
@@ -33,16 +34,19 @@ devpulse/
 ## Khởi chạy Local (Hybrid Docker Compose)
 
 ### 1. Cấu hình biến môi trường
+
 ```bash
 cp .env.example .env
 ```
 
 ### 2. Bật PostgreSQL & Redis bằng Docker
+
 ```bash
 pnpm docker:up
 ```
 
 ### 3. Cài đặt dependencies & tạo Prisma Client
+
 ```bash
 pnpm install
 pnpm db:generate
@@ -50,6 +54,7 @@ pnpm db:migrate
 ```
 
 ### 4. Chạy các ứng dụng ở chế độ dev
+
 ```bash
 # Chạy API + Web cùng lúc
 pnpm dev

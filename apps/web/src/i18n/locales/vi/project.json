@@ -1,0 +1,76 @@
+{
+  "title": "Dự án",
+  "subtitle": "Quản lý các ứng dụng và môi trường Development, Staging, Production",
+  "tableTitle": "Danh sách Project",
+  "createButton": "Tạo Project",
+  "searchPlaceholder": "Tìm theo tên, slug hoặc mô tả...",
+  "empty": "Chưa có Project nào trong Workspace này",
+  "emptyFiltered": "Không tìm thấy Project nào khớp với bộ lọc hiện tại",
+  "summary": {
+    "totalProjects": "Tổng Project",
+    "totalEnvironments": "Tổng môi trường",
+    "totalApiKeys": "Tổng API Key"
+  },
+  "filters": {
+    "reset": "Xóa bộ lọc",
+    "result": "Hiển thị {{count}} / {{total}} Project",
+    "sortLabel": "Sắp xếp",
+    "sort": {
+      "newest": "Mới nhất",
+      "oldest": "Cũ nhất",
+      "nameAsc": "Tên A → Z",
+      "mostEnvs": "Nhiều môi trường nhất"
+    }
+  },
+  "columns": {
+    "name": "Tên Project",
+    "slug": "Slug",
+    "environments": "Môi trường",
+    "apiKeys": "API Keys",
+    "createdAt": "Ngày tạo",
+    "actions": "Thao tác"
+  },
+  "actions": {
+    "more": "Thao tác khác",
+    "viewEnvs": "Quản lý môi trường",
+    "viewApiKeys": "Đi tới trang API Keys",
+    "copySlug": "Sao chép slug",
+    "copiedSlug": "Đã sao chép slug",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteTitle": "Xóa Project \"{{name}}\"?",
+    "confirmDelete": "Xóa Project này sẽ xóa toàn bộ Environment và API Key liên quan. Bạn chắc chắn?"
+  },
+  "modal": {
+    "createTitle": "Tạo Project mới",
+    "editTitle": "Cập nhật Project",
+    "nameLabel": "Tên Project",
+    "namePlaceholder": "Ví dụ: Smart HACCP",
+    "descriptionLabel": "Mô tả (tùy chọn)",
+    "descriptionPlaceholder": "Mô tả ngắn gọn về dịch vụ cần giám sát",
+    "defaultEnvNote": "Tự động tạo sẵn 3 môi trường: Development, Staging, Production."
+  },
+  "environments": {
+    "drawerTitle": "Môi trường — {{name}}",
+    "listTitle": "Danh sách môi trường ({{count}})",
+    "addButton": "Thêm môi trường",
+    "addFormTitle": "Tạo môi trường mới",
+    "nameLabel": "Tên môi trường",
+    "namePlaceholder": "Ví dụ: QA / Sandbox",
+    "typeLabel": "Loại môi trường",
+    "createdAt": "Ngày tạo",
+    "empty": "Chưa có môi trường nào"
+  },
+  "toast": {
+    "createSuccess": "Đã tạo Project \"{{name}}\"",
+    "createFailed": "Không thể tạo Project",
+    "updateSuccess": "Đã cập nhật Project",
+    "updateFailed": "Không thể cập nhật Project",
+    "deleteSuccess": "Đã xóa Project",
+    "deleteFailed": "Không thể xóa Project",
+    "envCreateSuccess": "Đã tạo môi trường \"{{name}}\"",
+    "envCreateFailed": "Không thể tạo môi trường",
+    "copySuccess": "Đã sao chép \"{{value}}\"",
+    "copyFailed": "Không thể sao chép vào clipboard"
+  }
+}

@@ -32,16 +32,36 @@ enum ApiKeyStatus {
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
-  passwordHash String   @map("password_hash")
+  passwordHash String?  @map("password_hash")
   fullName     String   @map("full_name")
   isActive     Boolean  @default(true) @map("is_active")
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  memberships WorkspaceMember[]
-  apiKeys     ApiKey[]          @relation("ApiKeyCreatedBy")
+  memberships      WorkspaceMember[]
+  refreshTokens    RefreshToken[]
+  apiKeys          ApiKey[]          @relation("ApiKeyCreatedBy")
+  workspaceInvites WorkspaceInvite[] @relation("WorkspaceInviteCreatedBy")
 
   @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  userAgent String?   @map("user_agent")
+  ipAddress String?   @map("ip_address")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
 }
 
 model Workspace {
@@ -51,8 +71,11 @@ model Workspace {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  members  WorkspaceMember[]
-  projects Project[]
+  members              WorkspaceMember[]
+  projects             Project[]
+  notificationChannels NotificationChannel[]
+  alertRules           AlertRule[]
+  invites              WorkspaceInvite[]
 
   @@map("workspaces")
 }
@@ -73,6 +96,27 @@ model WorkspaceMember {
   @@map("workspace_members")
 }
 
+model WorkspaceInvite {
+  id          String        @id @default(uuid())
+  workspaceId String        @map("workspace_id")
+  createdById String?       @map("created_by_id")
+  token       String        @unique
+  role        WorkspaceRole @default(MEMBER)
+  maxUses     Int?          @map("max_uses")
+  usedCount   Int           @default(0) @map("used_count")
+  expiresAt   DateTime      @map("expires_at")
+  revokedAt   DateTime?     @map("revoked_at")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy User?     @relation("WorkspaceInviteCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId])
+  @@index([expiresAt])
+  @@map("workspace_invites")
+}
+
 model Project {
   id          String   @id @default(uuid())
   workspaceId String   @map("workspace_id")
@@ -85,6 +129,10 @@ model Project {
   workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   environments Environment[]
   apiKeys      ApiKey[]
+  monitors     Monitor[]
+  alertRules   AlertRule[]
+  httpMetrics  HttpMetric[]
+  errorGroups  ErrorGroup[]
 
   @@unique([workspaceId, slug])
   @@index([workspaceId])
@@ -100,8 +148,11 @@ model Environment {
   createdAt DateTime        @default(now()) @map("created_at")
   updatedAt DateTime        @updatedAt @map("updated_at")
 
-  project Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  apiKeys ApiKey[]
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  apiKeys     ApiKey[]
+  monitors    Monitor[]
+  httpMetrics HttpMetric[]
+  errorGroups ErrorGroup[]
 
   @@unique([projectId, slug])
   @@index([projectId])
@@ -130,4 +181,209 @@ model ApiKey {
   @@index([projectId, environmentId])
   @@index([status])
   @@map("api_keys")
+}
+
+// ============================================================================
+// Phase 2: Uptime Monitoring (Monitor, MonitorCheck, Incident)
+// ============================================================================
+
+enum HttpMethod {
+  GET
+  POST
+  PUT
+  PATCH
+  DELETE
+  HEAD
+}
+
+enum MonitorStatus {
+  UP
+  DOWN
+  DEGRADED
+  PAUSED
+  PENDING
+}
+
+enum IncidentStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+model Monitor {
+  id                  String        @id @default(uuid())
+  projectId           String        @map("project_id")
+  environmentId       String        @map("environment_id")
+  name                String
+  url                 String
+  method              HttpMethod    @default(GET)
+  headers             Json?
+  body                String?
+  intervalSeconds     Int           @default(60) @map("interval_seconds")
+  timeoutMs           Int           @default(5000) @map("timeout_ms")
+  expectedStatus      Int           @default(200) @map("expected_status")
+  failureThreshold    Int           @default(3) @map("failure_threshold")
+  isActive            Boolean       @default(true) @map("is_active")
+  status              MonitorStatus @default(PENDING)
+  consecutiveFailures Int           @default(0) @map("consecutive_failures")
+  lastCheckedAt       DateTime?     @map("last_checked_at")
+  lastResponseTimeMs  Int?          @map("last_response_time_ms")
+  lastStatusCode      Int?          @map("last_status_code")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+
+  project     Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  environment Environment    @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  checks      MonitorCheck[]
+  incidents   Incident[]
+
+  @@index([projectId, environmentId])
+  @@index([isActive, status])
+  @@map("monitors")
+}
+
+model MonitorCheck {
+  id             String   @id @default(uuid())
+  monitorId      String   @map("monitor_id")
+  statusCode     Int?     @map("status_code")
+  responseTimeMs Int      @map("response_time_ms")
+  isUp           Boolean  @map("is_up")
+  errorMessage   String?  @map("error_message")
+  checkedAt      DateTime @default(now()) @map("checked_at")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  monitor Monitor @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+
+  @@index([monitorId, checkedAt(sort: Desc)])
+  @@index([checkedAt])
+  @@map("monitor_checks")
+}
+
+model Incident {
+  id             String         @id @default(uuid())
+  monitorId      String         @map("monitor_id")
+  status         IncidentStatus @default(OPEN)
+  title          String
+  cause          String?
+  startedAt      DateTime       @default(now()) @map("started_at")
+  acknowledgedAt DateTime?      @map("acknowledged_at")
+  resolvedAt     DateTime?      @map("resolved_at")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  monitor Monitor @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+
+  @@index([monitorId, status])
+  @@index([startedAt(sort: Desc)])
+  @@map("incidents")
+}
+
+// ============================================================================
+// Phase 3: Alerting & Notifications (NotificationChannel, AlertRule)
+// ============================================================================
+
+enum NotificationChannelType {
+  TELEGRAM
+  EMAIL
+  WEBHOOK
+}
+
+model NotificationChannel {
+  id          String                  @id @default(uuid())
+  workspaceId String                  @map("workspace_id")
+  name        String
+  type        NotificationChannelType
+  config      Json
+  isActive    Boolean                 @default(true) @map("is_active")
+  createdAt   DateTime                @default(now()) @map("created_at")
+  updatedAt   DateTime                @updatedAt @map("updated_at")
+
+  workspace  Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  alertRules AlertRule[]
+
+  @@index([workspaceId])
+  @@map("notification_channels")
+}
+
+model AlertRule {
+  id                String    @id @default(uuid())
+  workspaceId       String    @map("workspace_id")
+  projectId         String?   @map("project_id")
+  channelId         String    @map("channel_id")
+  name              String
+  notifyOnDown      Boolean   @default(true) @map("notify_on_down")
+  notifyOnRecovered Boolean   @default(true) @map("notify_on_recovered")
+  cooldownMinutes   Int       @default(5) @map("cooldown_minutes")
+  isActive          Boolean   @default(true) @map("is_active")
+  lastTriggeredAt   DateTime? @map("last_triggered_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  workspace Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project   Project?            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  channel   NotificationChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, isActive])
+  @@index([projectId])
+  @@index([channelId])
+  @@map("alert_rules")
+}
+
+// ============================================================================
+// Phase 4: Telemetry Ingestion & Error Tracking (HttpMetric, ErrorGroup)
+// ============================================================================
+
+enum ErrorEventStatus {
+  OPEN
+  RESOLVED
+  IGNORED
+}
+
+model HttpMetric {
+  id            String   @id @default(uuid())
+  projectId     String   @map("project_id")
+  environmentId String   @map("environment_id")
+  method        String
+  route         String
+  statusCode    Int      @map("status_code")
+  durationMs    Int      @map("duration_ms")
+  recordedAt    DateTime @default(now()) @map("recorded_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  environment Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, environmentId, recordedAt(sort: Desc)])
+  @@index([recordedAt])
+  @@map("http_metrics")
+}
+
+model ErrorGroup {
+  id              String           @id @default(uuid())
+  projectId       String           @map("project_id")
+  environmentId   String           @map("environment_id")
+  fingerprint     String
+  name            String
+  message         String
+  stack           String?
+  route           String?
+  method          String?
+  statusCode      Int?             @map("status_code")
+  status          ErrorEventStatus @default(OPEN)
+  occurrenceCount Int              @default(1) @map("occurrence_count")
+  firstSeenAt     DateTime         @default(now()) @map("first_seen_at")
+  lastSeenAt      DateTime         @default(now()) @map("last_seen_at")
+  resolvedAt      DateTime?        @map("resolved_at")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  environment Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, environmentId, fingerprint])
+  @@index([projectId, environmentId, status])
+  @@index([lastSeenAt(sort: Desc)])
+  @@map("error_groups")
 }

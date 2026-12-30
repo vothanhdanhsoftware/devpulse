@@ -1,0 +1,76 @@
+{
+  "title": "Telemetry & Error Tracking",
+  "subtitle": "Theo dõi lưu lượng API, tốc độ phản hồi (p95) và gom nhóm lỗi tự động từ SDK theo từng Project & Environment",
+  "filterAllProjects": "Tất cả Project",
+  "filterAllStatuses": "Tất cả trạng thái",
+  "searchRoutes": "Tìm theo route hoặc method...",
+  "searchErrors": "Tìm theo tên lỗi, thông báo hoặc route...",
+  "resetFilter": "Xóa bộ lọc",
+  "tabs": {
+    "routes": "API Endpoints ({{count}})",
+    "errors": "Nhóm lỗi ({{count}})"
+  },
+  "summary": {
+    "totalRequests": "Tổng Request (24h)",
+    "errorRate": "Tỉ lệ lỗi 5xx",
+    "avgLatency": "Latency TB (24h)",
+    "openErrors": "Nhóm lỗi đang mở"
+  },
+  "charts": {
+    "title": "Lưu lượng Request & Latency theo giờ (24h)",
+    "requestsSeries": "Requests",
+    "errorsSeries": "Lỗi 5xx",
+    "latencySeries": "Latency TB (ms)",
+    "empty": "Chưa có dữ liệu telemetry trong 24h qua — gửi batch từ SDK hoặc API Key để bắt đầu"
+  },
+  "routeColumns": {
+    "endpoint": "Endpoint",
+    "requests": "Requests",
+    "errors": "Lỗi 5xx",
+    "errorRate": "Tỉ lệ lỗi",
+    "avgLatency": "Avg",
+    "p95Latency": "p95"
+  },
+  "errorColumns": {
+    "error": "Lỗi",
+    "scope": "Project / Môi trường",
+    "occurrences": "Số lần",
+    "status": "Trạng thái",
+    "lastSeen": "Gần nhất",
+    "actions": "Thao tác"
+  },
+  "errorStatus": {
+    "OPEN": "Đang mở",
+    "RESOLVED": "Đã xử lý",
+    "IGNORED": "Bỏ qua"
+  },
+  "emptyRoutes": "Chưa có dữ liệu API route nào trong 24h qua",
+  "emptyErrors": "Chưa ghi nhận lỗi nào — ứng dụng đang chạy ổn định!",
+  "emptyFiltered": "Không tìm thấy dữ liệu khớp với bộ lọc hiện tại",
+  "resultRoutes": "Hiển thị {{count}} / {{total}} endpoints",
+  "resultErrors": "Hiển thị {{count}} / {{total}} nhóm lỗi",
+  "actions": {
+    "viewStack": "Xem stack trace",
+    "resolve": "Đánh dấu đã sửa",
+    "ignore": "Bỏ qua",
+    "reopen": "Mở lại",
+    "copyStack": "Sao chép stack trace",
+    "copiedStack": "Đã sao chép stack trace"
+  },
+  "drawer": {
+    "title": "Chi tiết lỗi",
+    "firstSeen": "Lần đầu gặp",
+    "lastSeen": "Gần nhất",
+    "occurrences": "Số lần xảy ra",
+    "httpStatus": "HTTP Status",
+    "endpoint": "Endpoint",
+    "stackTrace": "Stack Trace",
+    "noStack": "Không có stack trace đi kèm sự kiện lỗi này."
+  },
+  "toast": {
+    "statusUpdated": "Đã cập nhật trạng thái nhóm lỗi",
+    "statusUpdateFailed": "Không thể cập nhật trạng thái nhóm lỗi",
+    "copySuccess": "Đã sao chép stack trace vào bộ nhớ tạm",
+    "copyFailed": "Không thể sao chép"
+  }
+}

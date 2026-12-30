@@ -1,0 +1,139 @@
+{
+  "switcher": {
+    "newButton": "Workspace",
+    "createModalTitle": "Tạo Workspace mới",
+    "createButton": "Tạo Workspace",
+    "nameLabel": "Tên Workspace",
+    "namePlaceholder": "Ví dụ: Freelance Projects",
+    "slugLabel": "Slug (tùy chọn)",
+    "slugPlaceholder": "freelance-projects",
+    "slugHint": "Để trống hệ thống sẽ tự tạo từ tên Workspace",
+    "toastCreateSuccess": "Đã tạo Workspace \"{{name}}\"",
+    "toastCreateFailed": "Không thể tạo Workspace"
+  },
+  "info": {
+    "title": "Thông tin Workspace",
+    "renameButton": "Đổi tên",
+    "nameLabel": "Tên Workspace",
+    "slugLabel": "Slug",
+    "yourRoleLabel": "Quyền của bạn",
+    "copySlug": "Sao chép slug",
+    "copiedSlug": "Đã sao chép slug",
+    "copySuccess": "Đã sao chép \"{{value}}\"",
+    "copyFailed": "Không thể sao chép vào clipboard"
+  },
+  "rename": {
+    "modalTitle": "Đổi tên Workspace",
+    "newNameLabel": "Tên Workspace mới",
+    "toastSuccess": "Đã cập nhật tên Workspace",
+    "toastFailed": "Không thể đổi tên Workspace"
+  },
+  "members": {
+    "title": "Thành viên Workspace",
+    "subtitle": "Quản lý thành viên và phân quyền truy cập trong {{workspace}}",
+    "addButton": "Thêm thành viên",
+    "searchPlaceholder": "Tìm theo tên hoặc email...",
+    "filterAllRoles": "Tất cả quyền",
+    "empty": "Chưa có thành viên nào trong Workspace",
+    "emptyFiltered": "Không tìm thấy thành viên nào khớp với bộ lọc hiện tại",
+    "toastLoadFailed": "Không thể tải danh sách thành viên",
+    "summary": {
+      "totalMembers": "Tổng thành viên",
+      "admins": "Quản trị viên",
+      "yourRole": "Quyền của bạn"
+    },
+    "filters": {
+      "reset": "Xóa bộ lọc",
+      "result": "Hiển thị {{count}} / {{total}} thành viên"
+    },
+    "columns": {
+      "member": "Thành viên",
+      "role": "Quyền (Role)",
+      "joinedAt": "Ngày tham gia",
+      "actions": "Thao tác"
+    },
+    "confirmRemove": "Xóa thành viên này khỏi Workspace?",
+    "addModal": {
+      "title": "Thêm thành viên vào Workspace",
+      "emailLabel": "Email tài khoản DevPulse",
+      "emailPlaceholder": "teammate@company.com",
+      "roleLabel": "Phân quyền",
+      "roles": {
+        "admin": "ADMIN – Quản lý thành viên & cấu hình",
+        "member": "MEMBER – Tạo/sửa Project & Monitor",
+        "viewer": "VIEWER – Chỉ xem Dashboard & Incident"
+      }
+    },
+    "toast": {
+      "addSuccess": "Đã thêm thành viên vào Workspace",
+      "addFailed": "Không thể thêm thành viên",
+      "roleUpdateSuccess": "Đã cập nhật quyền {{name}} thành {{role}}",
+      "roleUpdateFailed": "Không thể đổi quyền",
+      "removeSuccess": "Đã xóa thành viên khỏi Workspace",
+      "removeFailed": "Không thể xóa thành viên"
+    }
+  },
+  "invites": {
+    "button": "Link mời",
+    "drawerTitle": "Link mời tham gia Workspace",
+    "createSectionTitle": "Tạo link mời mới",
+    "createButton": "Tạo link mời",
+    "roleLabel": "Quyền khi tham gia",
+    "expiresLabel": "Thời hạn hiệu lực",
+    "maxUsesLabel": "Giới hạn lượt dùng (tùy chọn)",
+    "maxUsesPlaceholder": "Để trống = không giới hạn",
+    "expiryOptions": {
+      "24": "24 giờ",
+      "168": "7 ngày",
+      "720": "30 ngày"
+    },
+    "latestLinkLabel": "Link mời vừa tạo — sao chép và gửi cho thành viên:",
+    "listTitle": "Danh sách link mời ({{count}})",
+    "empty": "Chưa có link mời nào",
+    "unlimited": "Không giới hạn",
+    "columns": {
+      "role": "Quyền",
+      "uses": "Lượt dùng",
+      "expiresAt": "Hết hạn",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Hết hiệu lực"
+    },
+    "actions": {
+      "copy": "Sao chép link",
+      "copied": "Đã sao chép link",
+      "revoke": "Thu hồi",
+      "confirmRevoke": "Thu hồi link mời này? Người có link sẽ không thể dùng nữa."
+    },
+    "toast": {
+      "createSuccess": "Đã tạo link mời mới",
+      "createFailed": "Không thể tạo link mời",
+      "revokeSuccess": "Đã thu hồi link mời",
+      "revokeFailed": "Không thể thu hồi link mời",
+      "copySuccess": "Đã sao chép link mời vào bộ nhớ tạm",
+      "copyFailed": "Không thể sao chép link mời",
+      "acceptSuccess": "Đã tham gia Workspace \"{{name}}\"",
+      "alreadyMember": "Bạn đã là thành viên của Workspace \"{{name}}\"",
+      "acceptFailed": "Không thể tham gia Workspace"
+    },
+    "acceptPage": {
+      "title": "Lời mời tham gia Workspace",
+      "subtitle": "Bạn được mời tham gia với quyền",
+      "expiresAt": "Hết hạn lúc {{date}}",
+      "joinButton": "Tham gia Workspace",
+      "loginToJoin": "Đăng nhập để tham gia",
+      "registerToJoin": "Đăng ký tài khoản mới",
+      "invalidTitle": "Link mời không còn hiệu lực",
+      "invalidReasons": {
+        "NOT_FOUND": "Link mời không tồn tại hoặc đường dẫn không chính xác.",
+        "REVOKED": "Link mời này đã bị quản trị viên thu hồi.",
+        "EXPIRED": "Link mời này đã hết hạn sử dụng.",
+        "EXHAUSTED": "Link mời này đã đạt giới hạn số lượt sử dụng."
+      },
+      "backHome": "Về trang chủ"
+    }
+  }
+}

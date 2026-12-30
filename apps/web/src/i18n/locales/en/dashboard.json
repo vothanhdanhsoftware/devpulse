@@ -1,0 +1,33 @@
+{
+  "header": {
+    "greeting": "Welcome back, {{name}}",
+    "currentWorkspace": "Current workspace",
+    "viewMonitorsButton": "Monitors",
+    "viewProjectsButton": "Manage Projects",
+    "manageMembersButton": "Members"
+  },
+  "stats": {
+    "activeMonitors": "Active Monitors",
+    "overallUptime": "Overall Uptime (24h)",
+    "openIncidents": "Open Incidents",
+    "avgResponseTime": "Avg Response Time"
+  },
+  "charts": {
+    "trendTitle": "Response Time & Uptime (24h)",
+    "trendEmpty": "No check data recorded in the last 24 hours",
+    "latencySeries": "Avg Latency (ms)",
+    "uptimeSeries": "Uptime (%)",
+    "statusTitle": "Monitor Status Breakdown",
+    "statusEmpty": "No monitors yet in this workspace",
+    "pending": "Pending"
+  },
+  "recentIncidents": {
+    "title": "Recent Incidents",
+    "viewAll": "View all",
+    "empty": "No recent incidents — all services are operating normally."
+  },
+  "onboarding": {
+    "defaultEnvsTitle": "Default Environments per Project",
+    "roadmapNote": "Each new project automatically initializes 3 standard environments to isolate monitoring configuration and API keys."
+  }
+}

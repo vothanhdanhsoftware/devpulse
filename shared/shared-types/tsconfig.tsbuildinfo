@@ -1,0 +1,1 @@
+{"root":["./src/api.types.ts","./src/auth.types.ts","./src/health.types.ts","./src/index.ts","./src/monitor.types.ts","./src/project.types.ts","./src/workspace.types.ts"],"version":"5.9.3"}

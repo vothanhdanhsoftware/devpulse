@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "overview": "Overview",
+    "workspaceMembers": "Workspace & Members",
+    "projects": "Projects",
+    "apiKeys": "API Keys",
+    "monitors": "Uptime Monitors",
+    "incidents": "Incidents",
+    "alertRules": "Alert Rules",
+    "telemetry": "Telemetry & Errors"
+  },
+  "header": {
+    "toggleSidebar": "Toggle sidebar",
+    "notifications": "Incident Notifications",
+    "noNotifications": "No incidents — all services are healthy",
+    "activeCount": "{{count}} active",
+    "viewAllIncidents": "View all incidents"
+  }
+}

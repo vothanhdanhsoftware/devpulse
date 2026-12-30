@@ -6,13 +6,19 @@
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsx watch --tsconfig apps/api/tsconfig.json apps/api/src/main.ts"
+        "command": "node scripts/dev-nest.mjs api"
       }
     },
     "build": {
       "executor": "nx:run-commands",
       "options": {
         "command": "tsc -p apps/api/tsconfig.json"
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "DEVPULSE_APP=api node --require ./scripts/register-dist-paths.cjs dist/apps/api/apps/api/src/main.js"
       }
     },
     "typecheck": {

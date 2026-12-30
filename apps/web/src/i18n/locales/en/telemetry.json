@@ -1,0 +1,76 @@
+{
+  "title": "Telemetry & Error Tracking",
+  "subtitle": "Inspect live API throughput, p95 latency, and grouped application errors ingested via SDK",
+  "filterAllProjects": "All Projects",
+  "filterAllStatuses": "All statuses",
+  "searchRoutes": "Search by route or method...",
+  "searchErrors": "Search by error name, message, or route...",
+  "resetFilter": "Clear filters",
+  "tabs": {
+    "routes": "API Endpoints ({{count}})",
+    "errors": "Error Groups ({{count}})"
+  },
+  "summary": {
+    "totalRequests": "Total Requests (24h)",
+    "errorRate": "5xx Error Rate",
+    "avgLatency": "Avg Latency (24h)",
+    "openErrors": "Open Error Groups"
+  },
+  "charts": {
+    "title": "Hourly Request Throughput & Latency (24h)",
+    "requestsSeries": "Requests",
+    "errorsSeries": "5xx Errors",
+    "latencySeries": "Avg Latency (ms)",
+    "empty": "No telemetry data recorded in the last 24h — ingest events via SDK or API Key"
+  },
+  "routeColumns": {
+    "endpoint": "Endpoint",
+    "requests": "Requests",
+    "errors": "5xx Errors",
+    "errorRate": "Error Rate",
+    "avgLatency": "Avg",
+    "p95Latency": "p95"
+  },
+  "errorColumns": {
+    "error": "Error",
+    "scope": "Project / Environment",
+    "occurrences": "Events",
+    "status": "Status",
+    "lastSeen": "Last Seen",
+    "actions": "Actions"
+  },
+  "errorStatus": {
+    "OPEN": "Open",
+    "RESOLVED": "Resolved",
+    "IGNORED": "Ignored"
+  },
+  "emptyRoutes": "No API route metrics recorded in the last 24h",
+  "emptyErrors": "No errors recorded — applications are running cleanly!",
+  "emptyFiltered": "No items match the current filter",
+  "resultRoutes": "Showing {{count}} of {{total}} endpoints",
+  "resultErrors": "Showing {{count}} of {{total}} error groups",
+  "actions": {
+    "viewStack": "View stack trace",
+    "resolve": "Mark resolved",
+    "ignore": "Ignore",
+    "reopen": "Reopen",
+    "copyStack": "Copy stack trace",
+    "copiedStack": "Stack trace copied"
+  },
+  "drawer": {
+    "title": "Error Details",
+    "firstSeen": "First seen",
+    "lastSeen": "Last seen",
+    "occurrences": "Occurrences",
+    "httpStatus": "HTTP Status",
+    "endpoint": "Endpoint",
+    "stackTrace": "Stack Trace",
+    "noStack": "No stack trace was attached to this error event."
+  },
+  "toast": {
+    "statusUpdated": "Error group status updated",
+    "statusUpdateFailed": "Failed to update error group status",
+    "copySuccess": "Stack trace copied to clipboard",
+    "copyFailed": "Failed to copy"
+  }
+}

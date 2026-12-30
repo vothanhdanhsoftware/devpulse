@@ -1,0 +1,76 @@
+{
+  "title": "Projects",
+  "subtitle": "Manage your applications and Development, Staging, Production environments",
+  "tableTitle": "Project List",
+  "createButton": "Create Project",
+  "searchPlaceholder": "Search by name, slug, or description...",
+  "empty": "No projects yet in this workspace",
+  "emptyFiltered": "No projects match the current filter",
+  "summary": {
+    "totalProjects": "Total Projects",
+    "totalEnvironments": "Total Environments",
+    "totalApiKeys": "Total API Keys"
+  },
+  "filters": {
+    "reset": "Clear filters",
+    "result": "Showing {{count}} of {{total}} projects",
+    "sortLabel": "Sort",
+    "sort": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "nameAsc": "Name A → Z",
+      "mostEnvs": "Most environments"
+    }
+  },
+  "columns": {
+    "name": "Project Name",
+    "slug": "Slug",
+    "environments": "Environments",
+    "apiKeys": "API Keys",
+    "createdAt": "Created",
+    "actions": "Actions"
+  },
+  "actions": {
+    "more": "More actions",
+    "viewEnvs": "Manage environments",
+    "viewApiKeys": "Go to API Keys",
+    "copySlug": "Copy slug",
+    "copiedSlug": "Copied slug",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete project \"{{name}}\"?",
+    "confirmDelete": "Deleting this project will remove all related environments and API keys. Continue?"
+  },
+  "modal": {
+    "createTitle": "Create new Project",
+    "editTitle": "Update Project",
+    "nameLabel": "Project name",
+    "namePlaceholder": "e.g. Smart HACCP",
+    "descriptionLabel": "Description (optional)",
+    "descriptionPlaceholder": "Short description of the monitored service",
+    "defaultEnvNote": "Automatically creates 3 default environments: Development, Staging, Production."
+  },
+  "environments": {
+    "drawerTitle": "Environments — {{name}}",
+    "listTitle": "Environments ({{count}})",
+    "addButton": "Add environment",
+    "addFormTitle": "Create new environment",
+    "nameLabel": "Environment name",
+    "namePlaceholder": "e.g. QA / Sandbox",
+    "typeLabel": "Environment type",
+    "createdAt": "Created",
+    "empty": "No environments yet"
+  },
+  "toast": {
+    "createSuccess": "Created project \"{{name}}\"",
+    "createFailed": "Failed to create project",
+    "updateSuccess": "Project updated",
+    "updateFailed": "Failed to update project",
+    "deleteSuccess": "Project deleted",
+    "deleteFailed": "Failed to delete project",
+    "envCreateSuccess": "Created environment \"{{name}}\"",
+    "envCreateFailed": "Failed to create environment",
+    "copySuccess": "Copied \"{{value}}\"",
+    "copyFailed": "Failed to copy to clipboard"
+  }
+}

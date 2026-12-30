@@ -1,0 +1,33 @@
+{
+  "header": {
+    "greeting": "Xin chào, {{name}}",
+    "currentWorkspace": "Workspace hiện tại",
+    "viewMonitorsButton": "Monitors",
+    "viewProjectsButton": "Quản lý Project",
+    "manageMembersButton": "Thành viên"
+  },
+  "stats": {
+    "activeMonitors": "Active Monitors",
+    "overallUptime": "Overall Uptime (24h)",
+    "openIncidents": "Open Incidents",
+    "avgResponseTime": "Avg Response Time"
+  },
+  "charts": {
+    "trendTitle": "Tốc độ phản hồi & Uptime (24h)",
+    "trendEmpty": "Chưa có dữ liệu check trong 24 giờ qua",
+    "latencySeries": "Latency TB (ms)",
+    "uptimeSeries": "Uptime (%)",
+    "statusTitle": "Phân bổ trạng thái Monitor",
+    "statusEmpty": "Chưa có Monitor nào trong Workspace",
+    "pending": "Đang chờ"
+  },
+  "recentIncidents": {
+    "title": "Sự cố gần đây",
+    "viewAll": "Xem tất cả",
+    "empty": "Không có sự cố nào — mọi dịch vụ đang hoạt động ổn định."
+  },
+  "onboarding": {
+    "defaultEnvsTitle": "Môi trường mặc định cho mỗi Project",
+    "roadmapNote": "Mỗi Project mới sẽ tự động khởi tạo sẵn 3 môi trường tiêu chuẩn để phân tách cấu hình giám sát và API Key."
+  }
+}

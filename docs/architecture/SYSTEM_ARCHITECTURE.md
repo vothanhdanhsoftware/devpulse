@@ -1,7 +1,9 @@
 # DevPulse – System Architecture
 
 ## 1. Kiến trúc tổng thể
+
 DevPulse được thiết kế theo mô hình **Modular Monolith + Separate Worker Processes** trong một **Nx + pnpm Monorepo**:
+
 - `apps/api`: NestJS REST API (Auth, Workspace, Project, Monitor CRUD, Incident, Alert, Telemetry Collector, Dashboard API) và **Prisma ORM** (`apps/api/prisma`).
 - `apps/monitor-worker`: Tiến trình NestJS Worker chuyên đọc BullMQ queue và thực hiện HTTP probes kiểm tra uptime.
 - `apps/telemetry-worker`: Tiến trình NestJS Worker chuyên xử lý bất đồng bộ dữ liệu telemetry từ SDK (metrics, errors, traces).
@@ -17,6 +19,7 @@ DevPulse được thiết kế theo mô hình **Modular Monolith + Separate Work
 ## 2. Hai luồng dữ liệu độc lập
 
 ### Luồng A – Uptime Monitoring (Active Probing)
+
 ```text
 User tạo Monitor (API)
   -> Scheduler (enqueue định kỳ)
@@ -28,6 +31,7 @@ User tạo Monitor (API)
 ```
 
 ### Luồng B – SDK Telemetry (Passive Ingestion – Tháng 4+)
+
 ```text
 Customer NestJS App (@devpulse/nestjs-sdk)
   -> Telemetry Collector API (apps/api)
@@ -40,6 +44,7 @@ Customer NestJS App (@devpulse/nestjs-sdk)
 ```
 
 ## 3. Chiến lược Database & Prisma ORM
+
 - **Vị trí ORM:** Đặt tại `apps/api/prisma/schema.prisma`.
 - **Database Engine:** PostgreSQL 16.
 - **Phân tầng Multi-tenancy:**
@@ -50,6 +55,7 @@ Customer NestJS App (@devpulse/nestjs-sdk)
   - **Phase 4–6 (Tháng 4–6):** `telemetry_events`, `api_metrics`, `error_groups`, `error_events`, `traces`, `cron_jobs`, `cron_executions`, `queue_metrics`, `plans`, `subscriptions`, `usage_records`.
 
 ## 4. Hạ tầng Local Development (Hybrid Docker Compose)
+
 - **Chạy trong Docker (`infrastructure/docker/docker-compose.yml`):**
   - `postgres` (`postgres:16-alpine`, port `5432`)
   - `redis` (`redis:7-alpine`, port `6379`, cấu hình `--maxmemory-policy noeviction` bắt buộc cho BullMQ)
