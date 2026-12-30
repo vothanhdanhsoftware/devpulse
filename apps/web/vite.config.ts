@@ -1,10 +1,17 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const rootDir = path.resolve(__dirname, '../..');
+const rootPkg = JSON.parse(
+  fs.readFileSync(path.resolve(rootDir, 'package.json'), 'utf8'),
+) as { version?: string };
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(rootPkg.version ?? '0.1.0'),
+  },
   plugins: [react()],
   css: {
     postcss: path.resolve(__dirname, 'postcss.config.cjs'),
