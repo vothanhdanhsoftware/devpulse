@@ -62,7 +62,7 @@ docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env 
 Kiểm tra trạng thái các container:
 
 ```bash
-docker compose -f infrastructure/docker/docker-compose.prod.yml ps
+docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env ps
 curl -s http://127.0.0.1:8080/api/health
 ```
 
