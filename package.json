@@ -21,7 +21,10 @@
     "db:studio": "prisma studio --schema=apps/api/prisma/schema.prisma",
     "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
     "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
-    "docker:logs": "docker compose -f infrastructure/docker/docker-compose.yml logs -f"
+    "docker:logs": "docker compose -f infrastructure/docker/docker-compose.yml logs -f",
+    "docker:prod:up": "docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env up -d --build",
+    "docker:prod:down": "docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env down",
+    "docker:prod:logs": "docker compose -f infrastructure/docker/docker-compose.prod.yml --env-file .env logs -f"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
