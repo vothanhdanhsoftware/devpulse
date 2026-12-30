@@ -1,5 +1,6 @@
 {
   "nav": {
+    "showcase": "Giao diện",
     "features": "Tính năng",
     "sdk": "Tích hợp SDK",
     "workflow": "Cách hoạt động",
@@ -130,6 +131,65 @@
   },
   "footer": {
     "tagline": "Nền tảng giám sát Uptime, Telemetry & Error Tracking hiện đại cho đội ngũ phát triển phần mềm.",
-    "copyright": "© {{year}} DevPulse. Xây dựng cho vận hành Production bền bỉ."
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách bảo mật",
+    "copyright": "© {{year}} DevPulse by vothanhdanhsoftware."
+  },
+  "legal": {
+    "backHome": "Quay lại trang chủ",
+    "lastUpdated": "Cập nhật lần cuối: 30/12/2026",
+    "contactEmail": "alerts@vothanhdanh.io.vn",
+    "terms": {
+      "title": "Điều khoản sử dụng",
+      "subtitle": "Các quy định và cam kết khi sử dụng nền tảng giám sát DevPulse.",
+      "sections": {
+        "scope": {
+          "title": "1. Phạm vi dịch vụ",
+          "body": "DevPulse cung cấp công cụ giám sát Uptime (HTTP/HTTPS), cảnh báo sự cố qua Email/Telegram, thu thập HTTP Telemetry và theo dõi lỗi ứng dụng (Error Tracking) dành cho đội ngũ kỹ thuật."
+        },
+        "account": {
+          "title": "2. Tài khoản & Bảo mật",
+          "body": "Bạn chịu trách nhiệm bảo mật thông tin đăng nhập, API Key và quyền truy cập Workspace của mình. Không chia sẻ API Key công khai trong mã nguồn frontend hoặc kho lưu trữ mở."
+        },
+        "acceptableUse": {
+          "title": "3. Quy tắc sử dụng hợp lệ",
+          "body": "Bạn chỉ được cấu hình Uptime Monitor cho các tên miền, API và hệ thống mà bạn sở hữu hoặc có quyền kiểm tra. Nghiêm cấm sử dụng DevPulse để gây quá tải (DDoS), quét mạng nội bộ trái phép hoặc tấn công bên thứ ba."
+        },
+        "liability": {
+          "title": "4. Giới hạn trách nhiệm",
+          "body": "DevPulse hoạt động theo cơ chế nỗ lực cao nhất (best-effort) và SDK được thiết kế fail-open để không ảnh hưởng tới hệ thống của bạn. Chúng tôi không chịu trách nhiệm đối với thiệt hại gián tiếp phát sinh từ sự cố mạng hoặc gián đoạn từ nhà cung cấp bên thứ ba."
+        },
+        "contact": {
+          "title": "5. Liên hệ",
+          "body": "Mọi thắc mắc liên quan đến Điều khoản sử dụng, vui lòng liên hệ vothanhdanhsoftware qua email alerts@vothanhdanh.io.vn."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Chính sách bảo mật",
+      "subtitle": "Cách DevPulse thu thập, lưu trữ và bảo vệ dữ liệu của bạn.",
+      "sections": {
+        "collection": {
+          "title": "1. Dữ liệu chúng tôi thu thập",
+          "body": "Chúng tôi chỉ thu thập thông tin cần thiết để vận hành tài khoản (họ tên, email, ảnh đại diện GitHub nếu bạn đăng nhập bằng GitHub) và dữ liệu kỹ thuật bạn chủ động gửi lên (URL monitor, HTTP route, status code, độ trễ và stack trace lỗi)."
+        },
+        "security": {
+          "title": "2. Lưu trữ & Mã hóa",
+          "body": "Mật khẩu người dùng được băm bằng bcrypt; API Key và Refresh Token chỉ lưu dạng băm SHA-256 trong cơ sở dữ liệu. Dữ liệu của mỗi Workspace được cô lập hoàn toàn theo cơ chế Multi-tenant."
+        },
+        "thirdParty": {
+          "title": "3. Dịch vụ bên thứ ba",
+          "body": "DevPulse chỉ kết nối với GitHub OAuth (khi bạn chọn đăng nhập bằng GitHub), Resend (để gửi email cảnh báo/đặt lại mật khẩu) và Telegram Bot API (khi bạn chủ động cấu hình kênh Telegram). Chúng tôi không bán hoặc chia sẻ dữ liệu của bạn cho mục đích quảng cáo."
+        },
+        "rights": {
+          "title": "4. Quyền kiểm soát của bạn",
+          "body": "Bạn có toàn quyền cập nhật thông tin cá nhân, thu hồi API Key, xóa Project/Monitor hoặc yêu cầu xóa tài khoản bất cứ lúc nào."
+        },
+        "contact": {
+          "title": "5. Liên hệ về quyền riêng tư",
+          "body": "Nếu bạn có câu hỏi hoặc yêu cầu xóa dữ liệu, vui lòng gửi email tới vothanhdanhsoftware tại alerts@vothanhdanh.io.vn."
+        }
+      }
+    }
   }
 }

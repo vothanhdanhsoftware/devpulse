@@ -9,6 +9,7 @@ export * from './descriptions';
 export * from './drawer';
 export * from './dropdown';
 export * from './empty';
+export * from './float-button';
 export * from './form';
 export * from './form-field';
 export * from './grid';

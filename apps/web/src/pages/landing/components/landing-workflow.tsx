@@ -41,7 +41,7 @@ export function LandingWorkflow({ isAuthenticated }: LandingAuthAwareProps) {
         <Row gutter={[20, 20]} className="mt-12">
           {steps.map((step) => (
             <Col xs={24} md={8} key={step.key}>
-              <div className="h-full rounded-2xl border border-border bg-surface p-6 shadow-sm">
+              <div className="h-full rounded-2xl bg-surface p-6 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
                     {step.icon}
@@ -61,19 +61,20 @@ export function LandingWorkflow({ isAuthenticated }: LandingAuthAwareProps) {
           ))}
         </Row>
 
-        <div className="mt-16 rounded-2xl bg-gradient-to-r from-auth-from to-auth-to p-8 text-center text-inverse shadow-auth sm:p-12">
-          <h2 className="m-0 text-2xl font-bold tracking-tight text-inverse sm:text-3xl">
+        <div className="mt-12 rounded-2xl bg-gradient-to-r from-auth-from to-auth-to p-6 text-center text-inverse shadow-auth sm:mt-16 sm:p-12">
+          <h2 className="m-0 text-xl font-bold tracking-tight text-inverse sm:text-3xl">
             {t('cta.title')}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">
             {t('cta.subtitle')}
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {isAuthenticated ? (
-              <Link to={ROUTES.DASHBOARD}>
+              <Link to={ROUTES.DASHBOARD} className="w-full sm:w-auto">
                 <Button
                   type="primary"
                   size="large"
+                  block
                   icon={<ArrowRight className="h-4 w-4" />}
                 >
                   {t('hero.dashboardCta')}
@@ -81,17 +82,20 @@ export function LandingWorkflow({ isAuthenticated }: LandingAuthAwareProps) {
               </Link>
             ) : (
               <>
-                <Link to={ROUTES.REGISTER}>
+                <Link to={ROUTES.REGISTER} className="w-full sm:w-auto">
                   <Button
                     type="primary"
                     size="large"
+                    block
                     icon={<ArrowRight className="h-4 w-4" />}
                   >
                     {t('cta.primary')}
                   </Button>
                 </Link>
-                <Link to={ROUTES.LOGIN}>
-                  <Button size="large">{t('cta.secondary')}</Button>
+                <Link to={ROUTES.LOGIN} className="w-full sm:w-auto">
+                  <Button size="large" block>
+                    {t('cta.secondary')}
+                  </Button>
                 </Link>
               </>
             )}

@@ -1,7 +1,12 @@
 export const ROUTES = {
   HOME: '/',
+  TERMS: '/terms',
+  PRIVACY: '/privacy',
   LOGIN: '/login',
   REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
+  GITHUB_CALLBACK: '/auth/github/callback',
   DASHBOARD: '/dashboard',
   WORKSPACE_MEMBERS: '/workspaces/members',
   PROJECTS: '/projects',
@@ -10,5 +15,6 @@ export const ROUTES = {
   INCIDENTS: '/incidents',
   ALERT_RULES: '/alert-rules',
   TELEMETRY: '/telemetry',
+  PROFILE: '/profile',
   INVITE: '/invite/:token',
 } as const;

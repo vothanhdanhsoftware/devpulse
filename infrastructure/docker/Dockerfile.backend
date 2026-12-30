@@ -23,9 +23,9 @@ COPY scripts ./scripts
 COPY shared ./shared
 COPY apps/${APP_NAME} ./apps/${APP_NAME}
 
-# Workers reuse shared Prisma client & schema; API needs full source
+# Workers reuse shared Prisma client & schema; API needs full source & templates
 RUN if [ "${APP_NAME}" != "api" ]; then \
-      mkdir -p apps/api/src; \
+      mkdir -p apps/api/src/templates; \
     fi
 
 RUN pnpm db:generate \
@@ -48,6 +48,7 @@ COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/scripts/register-dist-paths.cjs ./scripts/register-dist-paths.cjs
 COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
+COPY --from=builder /app/apps/api/src/templates ./apps/api/src/templates
 COPY --from=builder /app/dist/apps/${APP_NAME} ./dist/apps/${APP_NAME}
 
 RUN chown -R node:node /app

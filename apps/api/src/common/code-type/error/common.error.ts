@@ -37,6 +37,13 @@ export const commonErrorTypes = function (_id?: string): CommonErrorTypes {
         en: 'Resource conflict',
       },
     },
+    TOO_MANY_REQUESTS: {
+      errorCode: 'TOO_MANY_REQUESTS',
+      message: {
+        vi: 'Bạn gửi yêu cầu quá nhanh, vui lòng thử lại sau ít phút',
+        en: 'Too many requests, please try again shortly',
+      },
+    },
     INTERNAL_SERVER_ERROR: {
       errorCode: 'INTERNAL_SERVER_ERROR',
       message: {
