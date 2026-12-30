@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -29,6 +29,7 @@ import {
   LayoutSider,
   Menu,
   Space,
+  Spin,
   Tag,
   Text,
   Tooltip,
@@ -272,7 +273,15 @@ export function MainLayout() {
         </LayoutHeader>
 
         <LayoutContent className="p-6">
-          <Outlet />
+          <Suspense
+            fallback={
+              <div className="flex min-h-[320px] items-center justify-center">
+                <Spin size="large" />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </LayoutContent>
       </Layout>
     </Layout>

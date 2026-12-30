@@ -11,6 +11,7 @@ import {
   useAuth,
   useDebounce,
   useProjectsQuery,
+  useQueryParams,
   useRevokeApiKeyMutation,
   useTranslation,
 } from '../../hooks';
@@ -23,26 +24,37 @@ import {
 } from './components';
 
 const DEFAULT_PAGE_SIZE = 10;
+const API_KEY_STATUS_VALUES: readonly ApiKeyStatus[] = ['ACTIVE', 'REVOKED'];
 
 export function ApiKeysPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('apiKey');
   const { t: tCommon } = useTranslation('common');
+  const { getString, getEnum, getPositiveInt, setParams, clearParams } = useQueryParams();
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
   const canManageKeys = WORKSPACE_ROLE_WEIGHT[callerRole] >= WORKSPACE_ROLE_WEIGHT.ADMIN;
 
-  const [filterProjectId, setFilterProjectId] = useState<string | undefined>(undefined);
-  const [filterStatus, setFilterStatus] = useState<ApiKeyStatus | undefined>(undefined);
-  const [search, setSearch] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const urlSearch = getString('search') ?? '';
+  const filterProjectId = getString('projectId');
+  const filterStatus = getEnum<ApiKeyStatus>('status', API_KEY_STATUS_VALUES);
+  const currentPage = getPositiveInt('page', 1);
+  const pageSize = getPositiveInt('pageSize', DEFAULT_PAGE_SIZE);
+
+  const [search, setSearch] = useState(urlSearch);
   const [createOpen, setCreateOpen] = useState(false);
   const [revealedKey, setRevealedKey] = useState<string | null>(null);
   const [quickstartOpen, setQuickstartOpen] = useState(false);
 
   const debouncedSearch = useDebounce(search, 250);
+
+  useEffect(() => {
+    const trimmed = debouncedSearch.trim();
+    if (trimmed !== urlSearch) {
+      setParams({ search: trimmed || undefined, page: undefined });
+    }
+  }, [debouncedSearch, urlSearch, setParams]);
 
   const projectsQuery = useProjectsQuery(workspaceId);
   const apiKeysQuery = useApiKeysQuery(
@@ -76,10 +88,6 @@ export function ApiKeysPage(): ReactElement {
     });
   }, [apiKeys, filterStatus, debouncedSearch]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [debouncedSearch, filterProjectId, filterStatus, workspaceId]);
-
   const pagedApiKeys = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredApiKeys.slice(start, start + pageSize);
@@ -97,19 +105,19 @@ export function ApiKeysPage(): ReactElement {
   };
 
   const handleResetFilters = () => {
-    setFilterProjectId(undefined);
-    setFilterStatus(undefined);
     setSearch('');
-    setCurrentPage(1);
+    clearParams(['search', 'projectId', 'status', 'page']);
   };
 
   const handlePageChange = (page: number, nextPageSize: number) => {
     if (nextPageSize !== pageSize) {
-      setPageSize(nextPageSize);
-      setCurrentPage(1);
+      setParams({
+        pageSize: nextPageSize === DEFAULT_PAGE_SIZE ? undefined : nextPageSize,
+        page: undefined,
+      });
       return;
     }
-    setCurrentPage(page);
+    setParams({ page: page <= 1 ? undefined : page });
   };
 
   const canCreateKey = canManageKeys && projects.length > 0;
@@ -154,9 +162,9 @@ export function ApiKeysPage(): ReactElement {
           onSearchChange={setSearch}
           projects={projects}
           selectedProjectId={filterProjectId}
-          onProjectChange={setFilterProjectId}
+          onProjectChange={(val) => setParams({ projectId: val, page: undefined })}
           selectedStatus={filterStatus}
-          onStatusChange={setFilterStatus}
+          onStatusChange={(val) => setParams({ status: val, page: undefined })}
           onReset={handleResetFilters}
           hasActiveFilter={hasActiveFilter}
         />

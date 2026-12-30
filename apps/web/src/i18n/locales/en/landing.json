@@ -1,5 +1,6 @@
 {
   "nav": {
+    "showcase": "Preview",
     "features": "Features",
     "sdk": "SDK Integration",
     "workflow": "How it works",
@@ -130,6 +131,65 @@
   },
   "footer": {
     "tagline": "Modern Uptime, Telemetry & Error Tracking platform built for reliable production engineering.",
-    "copyright": "© {{year}} DevPulse. Built for resilient production operations."
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "copyright": "© {{year}} DevPulse by vothanhdanhsoftware."
+  },
+  "legal": {
+    "backHome": "Back to home",
+    "lastUpdated": "Last updated: December 30, 2026",
+    "contactEmail": "alerts@vothanhdanh.io.vn",
+    "terms": {
+      "title": "Terms of Service",
+      "subtitle": "Terms and commitments governing your use of the DevPulse observability platform.",
+      "sections": {
+        "scope": {
+          "title": "1. Scope of Service",
+          "body": "DevPulse provides synthetic HTTP/HTTPS uptime monitoring, incident alerting via Email/Telegram, HTTP telemetry analytics, and application error tracking for engineering teams."
+        },
+        "account": {
+          "title": "2. Accounts & Security",
+          "body": "You are responsible for safeguarding your login credentials, API keys, and workspace permissions. Never expose secret API keys in public repositories or client-side code."
+        },
+        "acceptableUse": {
+          "title": "3. Acceptable Use",
+          "body": "You may only configure Uptime Monitors for domains, APIs, and services that you own or are authorized to test. Using DevPulse for load generation, unauthorized internal network scanning, or abusive traffic is strictly prohibited."
+        },
+        "liability": {
+          "title": "4. Limitation of Liability",
+          "body": "DevPulse is provided on a best-effort basis and its SDKs are designed to fail open so they do not disrupt your production apps. We are not liable for indirect damages caused by network outages or third-party provider disruptions."
+        },
+        "contact": {
+          "title": "5. Contact",
+          "body": "For questions regarding these Terms of Service, please contact vothanhdanhsoftware at alerts@vothanhdanh.io.vn."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "How DevPulse collects, stores, and protects your data.",
+      "sections": {
+        "collection": {
+          "title": "1. Information We Collect",
+          "body": "We collect only the account information needed to operate the service (name, email, and GitHub avatar if you sign in with GitHub) alongside technical telemetry you choose to send (monitor URLs, HTTP routes, status codes, latencies, and error stack traces)."
+        },
+        "security": {
+          "title": "2. Storage & Security",
+          "body": "Passwords are hashed with bcrypt, and API keys and refresh tokens are stored strictly as SHA-256 hashes. All workspace data is isolated using strict multi-tenant boundaries."
+        },
+        "thirdParty": {
+          "title": "3. Third-Party Processors",
+          "body": "DevPulse integrates only with GitHub OAuth (when you choose GitHub sign-in), Resend (for alert and password-reset emails), and the Telegram Bot API (when configured by you). We never sell or share your data for advertising."
+        },
+        "rights": {
+          "title": "4. Your Controls",
+          "body": "You can update your profile, revoke API keys, delete projects or monitors, or request account deletion at any time."
+        },
+        "contact": {
+          "title": "5. Privacy Contact",
+          "body": "For privacy inquiries or data deletion requests, please contact vothanhdanhsoftware at alerts@vothanhdanh.io.vn."
+        }
+      }
+    }
   }
 }

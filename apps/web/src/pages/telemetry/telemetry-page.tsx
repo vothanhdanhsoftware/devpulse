@@ -30,6 +30,7 @@ import {
   useDebounce,
   useErrorGroupsQuery,
   useProjectsQuery,
+  useQueryParams,
   useTelemetryOverviewQuery,
   useTranslation,
   useUpdateErrorGroupStatusMutation,
@@ -44,31 +45,41 @@ import {
 } from './components';
 
 const DEFAULT_PAGE_SIZE = 10;
+const TELEMETRY_TAB_VALUES: readonly TelemetryTabKey[] = ['routes', 'errors'];
 
 export function TelemetryPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('telemetry');
   const { t: tCommon } = useTranslation('common');
+  const { getString, getEnum, getPositiveInt, setParams, clearParams } = useQueryParams();
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
   const canManage = WORKSPACE_ROLE_WEIGHT[callerRole] >= WORKSPACE_ROLE_WEIGHT.MEMBER;
 
-  const [selectedProjectId, setSelectedProjectId] = useState<string | undefined>(
-    undefined,
+  const urlSearch = getString('search') ?? '';
+  const selectedProjectId = getString('projectId');
+  const activeTab = getEnum<TelemetryTabKey>('tab', TELEMETRY_TAB_VALUES) ?? 'routes';
+  const filterErrorStatus = getEnum<ErrorGroupStatus>(
+    'status',
+    ERROR_GROUP_STATUS_VALUES,
   );
-  const [activeTab, setActiveTab] = useState<TelemetryTabKey>('routes');
-  const [search, setSearch] = useState('');
-  const [filterErrorStatus, setFilterErrorStatus] = useState<
-    ErrorGroupStatus | undefined
-  >(undefined);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const currentPage = getPositiveInt('page', 1);
+  const pageSize = getPositiveInt('pageSize', DEFAULT_PAGE_SIZE);
+
+  const [search, setSearch] = useState(urlSearch);
   const [selectedError, setSelectedError] = useState<ErrorGroupItem | null>(null);
   const [actingId, setActingId] = useState<string | null>(null);
   const [quickstartOpen, setQuickstartOpen] = useState(false);
 
   const debouncedSearch = useDebounce(search, 250);
+
+  useEffect(() => {
+    const trimmed = debouncedSearch.trim();
+    if (trimmed !== urlSearch) {
+      setParams({ search: trimmed || undefined, page: undefined });
+    }
+  }, [debouncedSearch, urlSearch, setParams]);
 
   const projectsQuery = useProjectsQuery(workspaceId);
   const overviewQuery = useTelemetryOverviewQuery(workspaceId, selectedProjectId);
@@ -105,10 +116,6 @@ export function TelemetryPage(): ReactElement {
     });
   }, [errors, filterErrorStatus, debouncedSearch]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeTab, debouncedSearch, selectedProjectId, filterErrorStatus, workspaceId]);
-
   const pagedRoutes = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredRoutes.slice(start, start + pageSize);
@@ -124,17 +131,18 @@ export function TelemetryPage(): ReactElement {
 
   const handlePageChange = (page: number, nextPageSize: number) => {
     if (nextPageSize !== pageSize) {
-      setPageSize(nextPageSize);
-      setCurrentPage(1);
+      setParams({
+        pageSize: nextPageSize === DEFAULT_PAGE_SIZE ? undefined : nextPageSize,
+        page: undefined,
+      });
       return;
     }
-    setCurrentPage(page);
+    setParams({ page: page <= 1 ? undefined : page });
   };
 
   const handleResetFilters = () => {
     setSearch('');
-    setFilterErrorStatus(undefined);
-    setCurrentPage(1);
+    clearParams(['search', 'status', 'page']);
   };
 
   const handleChangeErrorStatus = async (
@@ -179,7 +187,7 @@ export function TelemetryPage(): ReactElement {
           <Select<string | undefined>
             allowClear
             value={selectedProjectId}
-            onChange={setSelectedProjectId}
+            onChange={(val) => setParams({ projectId: val, page: undefined })}
             placeholder={t('filterAllProjects')}
             className="w-full sm:w-[220px]"
             options={projects.map((p) => ({ value: p.id, label: p.name }))}
@@ -203,9 +211,13 @@ export function TelemetryPage(): ReactElement {
           <Segmented<TelemetryTabKey>
             value={activeTab}
             onChange={(val) => {
-              setActiveTab(val);
               setSearch('');
-              setFilterErrorStatus(undefined);
+              setParams({
+                tab: val === 'routes' ? undefined : val,
+                search: undefined,
+                status: undefined,
+                page: undefined,
+              });
             }}
             options={[
               {
@@ -250,7 +262,7 @@ export function TelemetryPage(): ReactElement {
                 <Select<ErrorGroupStatus | undefined>
                   allowClear
                   value={filterErrorStatus}
-                  onChange={setFilterErrorStatus}
+                  onChange={(val) => setParams({ status: val, page: undefined })}
                   placeholder={t('filterAllStatuses')}
                   className="w-full"
                   options={errorStatusOptions}

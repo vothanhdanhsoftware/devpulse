@@ -1,4 +1,4 @@
-import { Check, CheckCircle2, Copy } from 'lucide-react';
+import { Check, CheckCircle2, Copy, ExternalLink, Package } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Col, Row, Segmented, toast } from '../../../components/ui';
@@ -59,7 +59,7 @@ export function LandingSdkSection() {
   };
 
   return (
-    <section id="sdk" className="border-y border-border bg-surface py-16 sm:py-24">
+    <section id="sdk" className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Row gutter={[40, 32]} align="middle">
           <Col xs={24} lg={10}>
@@ -73,7 +73,20 @@ export function LandingSdkSection() {
               {t('sdk.subtitle')}
             </p>
 
-            <ul className="mt-6 list-none space-y-3 p-0 text-sm text-secondary">
+            <div className="mt-6">
+              <a
+                href="https://www.npmjs.com/package/@vothanhdanhsoftware/nestjs-sdk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-layout px-3 py-1.5 font-mono text-xs font-medium text-base transition-colors hover:text-primary no-underline"
+              >
+                <Package className="h-3.5 w-3.5 text-primary" />
+                <span>@vothanhdanhsoftware/nestjs-sdk</span>
+                <ExternalLink className="h-3 w-3 text-muted" />
+              </a>
+            </div>
+
+            <ul className="mt-5 list-none space-y-3 p-0 text-sm text-secondary">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                 <span>{t('sdk.points.batch')}</span>
@@ -90,20 +103,23 @@ export function LandingSdkSection() {
           </Col>
 
           <Col xs={24} lg={14}>
-            <div className="overflow-hidden rounded-2xl border border-border bg-auth-from text-inverse shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-inverse/10 bg-auth-to px-4 py-3">
-                <Segmented
-                  size="small"
-                  value={activeTab}
-                  onChange={(value) => setActiveTab(value as SdkSnippetTab)}
-                  options={[
-                    { label: t('sdk.tabs.nestjs'), value: 'nestjs' },
-                    { label: t('sdk.tabs.express'), value: 'express' },
-                    { label: t('sdk.tabs.http'), value: 'http' },
-                  ]}
-                />
+            <div className="overflow-hidden rounded-2xl bg-auth-from text-inverse shadow-lg">
+              <div className="flex flex-col gap-2.5 bg-auth-to px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+                <div className="overflow-x-auto">
+                  <Segmented
+                    size="small"
+                    value={activeTab}
+                    onChange={(value) => setActiveTab(value as SdkSnippetTab)}
+                    options={[
+                      { label: t('sdk.tabs.nestjs'), value: 'nestjs' },
+                      { label: t('sdk.tabs.express'), value: 'express' },
+                      { label: t('sdk.tabs.http'), value: 'http' },
+                    ]}
+                  />
+                </div>
                 <Button
                   size="small"
+                  className="self-end sm:self-auto"
                   onClick={() => void handleCopy()}
                   icon={
                     copied ? (
@@ -116,7 +132,7 @@ export function LandingSdkSection() {
                   {t('sdk.copy')}
                 </Button>
               </div>
-              <pre className="m-0 overflow-x-auto p-5 font-mono text-xs leading-relaxed text-inverse sm:text-sm">
+              <pre className="m-0 overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-inverse sm:p-5 sm:text-sm">
                 <code>{SNIPPETS[activeTab]}</code>
               </pre>
             </div>

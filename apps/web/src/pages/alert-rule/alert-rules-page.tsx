@@ -27,6 +27,7 @@ import {
   useDeleteNotificationChannelMutation,
   useNotificationChannelsQuery,
   useProjectsQuery,
+  useQueryParams,
   useTestNotificationChannelMutation,
   useToggleAlertRuleMutation,
   useTranslation,
@@ -42,10 +43,12 @@ import {
 } from './components';
 
 const DEFAULT_PAGE_SIZE = 10;
+const ALERT_TAB_VALUES: readonly AlertTabKey[] = ['rules', 'channels'];
 
 export function AlertRulesPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('alert');
+  const { getString, getEnum, getPositiveInt, setParams, clearParams } = useQueryParams();
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
@@ -61,11 +64,13 @@ export function AlertRulesPage(): ReactElement {
   const toggleRuleMutation = useToggleAlertRuleMutation(workspaceId);
   const deleteRuleMutation = useDeleteAlertRuleMutation(workspaceId);
 
-  const [activeTab, setActiveTab] = useState<AlertTabKey>('rules');
-  const [search, setSearch] = useState('');
-  const [filterProjectId, setFilterProjectId] = useState<string | undefined>(undefined);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const urlSearch = getString('search') ?? '';
+  const activeTab = getEnum<AlertTabKey>('tab', ALERT_TAB_VALUES) ?? 'rules';
+  const filterProjectId = getString('projectId');
+  const currentPage = getPositiveInt('page', 1);
+  const pageSize = getPositiveInt('pageSize', DEFAULT_PAGE_SIZE);
+
+  const [search, setSearch] = useState(urlSearch);
   const [createChannelOpen, setCreateChannelOpen] = useState(false);
   const [createRuleOpen, setCreateRuleOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<AlertRuleItem | null>(null);
@@ -73,6 +78,13 @@ export function AlertRulesPage(): ReactElement {
   const [testingChannelId, setTestingChannelId] = useState<string | null>(null);
 
   const debouncedSearch = useDebounce(search, 250);
+
+  useEffect(() => {
+    const trimmed = debouncedSearch.trim();
+    if (trimmed !== urlSearch) {
+      setParams({ search: trimmed || undefined, page: undefined });
+    }
+  }, [debouncedSearch, urlSearch, setParams]);
 
   const projects = useMemo(() => projectsQuery.data ?? [], [projectsQuery.data]);
   const channels = useMemo(() => channelsQuery.data ?? [], [channelsQuery.data]);
@@ -97,10 +109,6 @@ export function AlertRulesPage(): ReactElement {
     });
   }, [rules, filterProjectId, debouncedSearch]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeTab, debouncedSearch, filterProjectId, workspaceId]);
-
   const pagedRules = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredRules.slice(start, start + pageSize);
@@ -113,17 +121,18 @@ export function AlertRulesPage(): ReactElement {
 
   const handlePageChange = (page: number, nextPageSize: number) => {
     if (nextPageSize !== pageSize) {
-      setPageSize(nextPageSize);
-      setCurrentPage(1);
+      setParams({
+        pageSize: nextPageSize === DEFAULT_PAGE_SIZE ? undefined : nextPageSize,
+        page: undefined,
+      });
       return;
     }
-    setCurrentPage(page);
+    setParams({ page: page <= 1 ? undefined : page });
   };
 
   const handleResetFilters = () => {
     setSearch('');
-    setFilterProjectId(undefined);
-    setCurrentPage(1);
+    clearParams(['search', 'projectId', 'page']);
   };
 
   const handleTestChannel = async (channel: NotificationChannelItem) => {
@@ -222,7 +231,12 @@ export function AlertRulesPage(): ReactElement {
         <div className="mb-4">
           <Segmented<AlertTabKey>
             value={activeTab}
-            onChange={(val) => setActiveTab(val)}
+            onChange={(val) =>
+              setParams({
+                tab: val === 'rules' ? undefined : val,
+                page: undefined,
+              })
+            }
             options={[
               {
                 value: 'rules',
@@ -243,7 +257,7 @@ export function AlertRulesPage(): ReactElement {
               onSearchChange={setSearch}
               projects={projects}
               selectedProjectId={filterProjectId}
-              onProjectChange={setFilterProjectId}
+              onProjectChange={(val) => setParams({ projectId: val, page: undefined })}
               onReset={handleResetFilters}
               hasActiveFilter={hasActiveFilter}
             />

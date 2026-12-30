@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { Plus } from 'lucide-react';
-import { WORKSPACE_ROLE_WEIGHT } from '@devpulse/shared-constants';
+import { MONITOR_STATUS_VALUES, WORKSPACE_ROLE_WEIGHT } from '@devpulse/shared-constants';
 import type { MonitorItem, MonitorStatus, WorkspaceRole } from '@devpulse/shared-types';
 import { extractApiErrorMessage } from '../../apis';
 import { PaginationComponent } from '../../components/pagination';
@@ -20,6 +20,7 @@ import {
   useDeleteMonitorMutation,
   useMonitorsQuery,
   useProjectsQuery,
+  useQueryParams,
   useToggleMonitorMutation,
   useTranslation,
 } from '../../hooks';
@@ -36,6 +37,7 @@ const DEFAULT_PAGE_SIZE = 10;
 export function MonitorsPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('monitor');
+  const { getString, getEnum, getPositiveInt, setParams, clearParams } = useQueryParams();
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
@@ -47,17 +49,26 @@ export function MonitorsPage(): ReactElement {
   const toggleMutation = useToggleMonitorMutation(workspaceId);
   const deleteMutation = useDeleteMonitorMutation(workspaceId);
 
-  const [search, setSearch] = useState('');
-  const [filterProjectId, setFilterProjectId] = useState<string | undefined>(undefined);
-  const [filterStatus, setFilterStatus] = useState<MonitorStatus | undefined>(undefined);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const urlSearch = getString('search') ?? '';
+  const filterProjectId = getString('projectId');
+  const filterStatus = getEnum<MonitorStatus>('status', MONITOR_STATUS_VALUES);
+  const currentPage = getPositiveInt('page', 1);
+  const pageSize = getPositiveInt('pageSize', DEFAULT_PAGE_SIZE);
+
+  const [search, setSearch] = useState(urlSearch);
   const [createOpen, setCreateOpen] = useState(false);
   const [editingMonitor, setEditingMonitor] = useState<MonitorItem | null>(null);
   const [detailMonitor, setDetailMonitor] = useState<MonitorItem | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const debouncedSearch = useDebounce(search, 250);
+
+  useEffect(() => {
+    const trimmed = debouncedSearch.trim();
+    if (trimmed !== urlSearch) {
+      setParams({ search: trimmed || undefined, page: undefined });
+    }
+  }, [debouncedSearch, urlSearch, setParams]);
 
   const projects = useMemo(() => projectsQuery.data ?? [], [projectsQuery.data]);
   const monitors = useMemo(() => monitorsQuery.data ?? [], [monitorsQuery.data]);
@@ -84,10 +95,6 @@ export function MonitorsPage(): ReactElement {
     });
   }, [monitors, filterProjectId, filterStatus, debouncedSearch]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [debouncedSearch, filterProjectId, filterStatus, workspaceId]);
-
   const pagedMonitors = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredMonitors.slice(start, start + pageSize);
@@ -95,18 +102,18 @@ export function MonitorsPage(): ReactElement {
 
   const handlePageChange = (page: number, nextPageSize: number) => {
     if (nextPageSize !== pageSize) {
-      setPageSize(nextPageSize);
-      setCurrentPage(1);
+      setParams({
+        pageSize: nextPageSize === DEFAULT_PAGE_SIZE ? undefined : nextPageSize,
+        page: undefined,
+      });
       return;
     }
-    setCurrentPage(page);
+    setParams({ page: page <= 1 ? undefined : page });
   };
 
   const handleResetFilters = () => {
     setSearch('');
-    setFilterProjectId(undefined);
-    setFilterStatus(undefined);
-    setCurrentPage(1);
+    clearParams(['search', 'projectId', 'status', 'page']);
   };
 
   const handleToggleMonitor = async (monitor: MonitorItem) => {
@@ -181,9 +188,9 @@ export function MonitorsPage(): ReactElement {
           onSearchChange={setSearch}
           projects={projects}
           selectedProjectId={filterProjectId}
-          onProjectChange={setFilterProjectId}
+          onProjectChange={(val) => setParams({ projectId: val, page: undefined })}
           selectedStatus={filterStatus}
-          onStatusChange={setFilterStatus}
+          onStatusChange={(val) => setParams({ status: val, page: undefined })}
           onReset={handleResetFilters}
           hasActiveFilter={hasActiveFilter}
         />
