@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
-import { Plus } from 'lucide-react';
+import { Code2, Plus } from 'lucide-react';
 import { WORKSPACE_ROLE_WEIGHT } from '@devpulse/shared-constants';
 import type { ApiKeyItem, ApiKeyStatus, WorkspaceRole } from '@devpulse/shared-types';
 import { extractApiErrorMessage } from '../../apis';
+import { TelemetryQuickstartModal } from '../../components';
 import { PaginationComponent } from '../../components/pagination';
 import { Button, Card, Space, Tag, Text, Title, toast } from '../../components/ui';
 import {
@@ -26,6 +27,7 @@ const DEFAULT_PAGE_SIZE = 10;
 export function ApiKeysPage(): ReactElement {
   const { currentWorkspace } = useAuth();
   const { t } = useTranslation('apiKey');
+  const { t: tCommon } = useTranslation('common');
 
   const workspaceId = currentWorkspace?.id;
   const callerRole: WorkspaceRole = currentWorkspace?.role ?? 'VIEWER';
@@ -38,6 +40,7 @@ export function ApiKeysPage(): ReactElement {
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [createOpen, setCreateOpen] = useState(false);
   const [revealedKey, setRevealedKey] = useState<string | null>(null);
+  const [quickstartOpen, setQuickstartOpen] = useState(false);
 
   const debouncedSearch = useDebounce(search, 250);
 
@@ -126,16 +129,21 @@ export function ApiKeysPage(): ReactElement {
           </Text>
         </div>
 
-        {canManageKeys && (
-          <Button
-            type="primary"
-            icon={<Plus size={16} />}
-            disabled={projects.length === 0}
-            onClick={() => setCreateOpen(true)}
-          >
-            {t('createButton')}
+        <Space wrap>
+          <Button icon={<Code2 size={15} />} onClick={() => setQuickstartOpen(true)}>
+            {tCommon('quickstart.button')}
           </Button>
-        )}
+          {canManageKeys && (
+            <Button
+              type="primary"
+              icon={<Plus size={16} />}
+              disabled={projects.length === 0}
+              onClick={() => setCreateOpen(true)}
+            >
+              {t('createButton')}
+            </Button>
+          )}
+        </Space>
       </div>
 
       <ApiKeySummaryCards apiKeys={apiKeys} totalProjects={projects.length} />
@@ -186,6 +194,11 @@ export function ApiKeysPage(): ReactElement {
       />
 
       <ApiKeyRevealModal plainKey={revealedKey} onClose={() => setRevealedKey(null)} />
+
+      <TelemetryQuickstartModal
+        open={quickstartOpen}
+        onClose={() => setQuickstartOpen(false)}
+      />
     </Space>
   );
 }

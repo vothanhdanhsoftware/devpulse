@@ -3,5 +3,7 @@ export * from './language-switcher';
 export * from './notification-bell';
 export * from './pagination';
 export * from './summary-card';
+export * from './telemetry-quickstart-modal';
+export * from './telemetry-quickstart-modal.types';
 export * from './ui';
 export * from './workspace-switcher';
