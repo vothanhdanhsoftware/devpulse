@@ -11,6 +11,7 @@ import incidentEn from './locales/en/incident.json';
 import layoutEn from './locales/en/layout.json';
 import monitorEn from './locales/en/monitor.json';
 import projectEn from './locales/en/project.json';
+import telemetryEn from './locales/en/telemetry.json';
 import workspaceEn from './locales/en/workspace.json';
 import alertVi from './locales/vi/alert.json';
 import apiKeyVi from './locales/vi/api-key.json';
@@ -21,6 +22,7 @@ import incidentVi from './locales/vi/incident.json';
 import layoutVi from './locales/vi/layout.json';
 import monitorVi from './locales/vi/monitor.json';
 import projectVi from './locales/vi/project.json';
+import telemetryVi from './locales/vi/telemetry.json';
 import workspaceVi from './locales/vi/workspace.json';
 
 const viResources: I18nResources = {
@@ -34,6 +36,7 @@ const viResources: I18nResources = {
   monitor: monitorVi,
   incident: incidentVi,
   alert: alertVi,
+  telemetry: telemetryVi,
 };
 
 /** Ràng kiểu chặt: thiếu bất kỳ key lồng nhau nào ở `en/*.json` so với `vi/*.json` sẽ báo lỗi biên dịch. */
@@ -48,6 +51,7 @@ const enResources: I18nResources = {
   monitor: monitorEn,
   incident: incidentEn,
   alert: alertEn,
+  telemetry: telemetryEn,
 };
 
 void i18n.use(initReactI18next).init({
@@ -69,6 +73,7 @@ void i18n.use(initReactI18next).init({
     'monitor',
     'incident',
     'alert',
+    'telemetry',
   ],
   interpolation: {
     escapeValue: false,

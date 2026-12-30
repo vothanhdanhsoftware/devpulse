@@ -6,7 +6,8 @@
     "apiKeys": "API Keys",
     "monitors": "Uptime Monitors",
     "incidents": "Sự cố",
-    "alertRules": "Quy tắc cảnh báo"
+    "alertRules": "Quy tắc cảnh báo",
+    "telemetry": "Telemetry & Lỗi"
   },
   "header": {
     "toggleSidebar": "Đóng / mở thanh bên",

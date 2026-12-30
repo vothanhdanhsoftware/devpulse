@@ -6,7 +6,8 @@
     "apiKeys": "API Keys",
     "monitors": "Uptime Monitors",
     "incidents": "Incidents",
-    "alertRules": "Alert Rules"
+    "alertRules": "Alert Rules",
+    "telemetry": "Telemetry & Errors"
   },
   "header": {
     "toggleSidebar": "Toggle sidebar",

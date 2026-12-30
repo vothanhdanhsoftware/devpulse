@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   AlertTriangle,
+  BarChart3,
   Bell,
   CheckCircle2,
   ChevronDown,
@@ -59,7 +60,9 @@ export function MainLayout() {
             ? ROUTES.INCIDENTS
             : location.pathname.startsWith(ROUTES.ALERT_RULES)
               ? ROUTES.ALERT_RULES
-              : ROUTES.DASHBOARD;
+              : location.pathname.startsWith(ROUTES.TELEMETRY)
+                ? ROUTES.TELEMETRY
+                : ROUTES.DASHBOARD;
 
   const menuItems = useMemo<MenuProps['items']>(
     () => [
@@ -97,6 +100,11 @@ export function MainLayout() {
         key: ROUTES.ALERT_RULES,
         icon: <Bell size={ICON_SIZE} />,
         label: t('menu.alertRules'),
+      },
+      {
+        key: ROUTES.TELEMETRY,
+        icon: <BarChart3 size={ICON_SIZE} />,
+        label: t('menu.telemetry'),
       },
     ],
     [t],

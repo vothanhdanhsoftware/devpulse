@@ -1,6 +1,15 @@
+import type { HttpMethod } from './monitor.types';
+
 export type NotificationChannelType = 'TELEGRAM' | 'EMAIL' | 'WEBHOOK';
 
 export type AlertEventType = 'INCIDENT_OPENED' | 'INCIDENT_RESOLVED';
+
+export type NotificationSeverity = 'error' | 'success' | 'info';
+
+export interface NotificationField {
+  label: string;
+  value: string;
+}
 
 export interface NotificationChannelItem {
   id: string;
@@ -40,6 +49,11 @@ export interface NotificationJobData {
   monitorId: string;
   monitorName: string;
   monitorUrl: string;
+  method: HttpMethod;
+  statusCode: number | null;
+  expectedStatus: number;
+  consecutiveFailures: number;
+  failureThreshold: number;
   event: AlertEventType;
   cause: string | null;
   responseTimeMs: number;
@@ -51,6 +65,10 @@ export interface DispatchNotificationParams {
   config: Record<string, unknown>;
   title: string;
   body: string;
+  severity?: NotificationSeverity;
+  fields?: NotificationField[];
+  actionUrl?: string;
+  actionLabel?: string;
   payload?: Record<string, unknown>;
   resendApiKey?: string;
   mailFrom?: string;

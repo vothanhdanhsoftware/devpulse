@@ -87,14 +87,53 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
     const title = isDown
       ? `[DOWN] ${data.monitorName}`
       : `[RECOVERED] ${data.monitorName}`;
-    const body = [
-      `Project: ${data.projectName} (${data.environmentName})`,
-      `URL: ${data.monitorUrl}`,
-      isDown
-        ? `Cause: ${data.cause ?? 'Health check failed'}`
-        : `Latency: ${data.responseTimeMs}ms`,
-    ].join('\n');
+    const body = isDown
+      ? `Dịch vụ "${data.monitorName}" không phản hồi đúng kỳ vọng sau ${data.consecutiveFailures}/${data.failureThreshold} lượt kiểm tra liên tiếp.`
+      : `Dịch vụ "${data.monitorName}" đã hoạt động trở lại bình thường.`;
 
+    const statusDisplay =
+      data.statusCode !== null
+        ? `HTTP ${data.statusCode} (expected ${data.expectedStatus})`
+        : `No response / Timeout (expected ${data.expectedStatus})`;
+
+    const fields = [
+      {
+        label: 'Project',
+        value: `${data.projectName} (${data.environmentName})`,
+      },
+      {
+        label: 'Endpoint',
+        value: `${data.method} ${data.monitorUrl}`,
+      },
+      {
+        label: 'HTTP Status',
+        value: statusDisplay,
+      },
+      {
+        label: 'Latency',
+        value: `${data.responseTimeMs} ms`,
+      },
+      ...(isDown
+        ? [
+            {
+              label: 'Failures',
+              value: `${data.consecutiveFailures} / ${data.failureThreshold}`,
+            },
+            {
+              label: 'Cause',
+              value: data.cause ?? 'Health check failed',
+            },
+          ]
+        : []),
+      {
+        label: 'Time',
+        value: new Date(data.occurredAt).toLocaleString('vi-VN'),
+      },
+    ];
+
+    const webAppUrl = this.configService
+      .get<string>('WEB_APP_URL', 'http://localhost:5173')
+      .replace(/\/$/, '');
     const resendApiKey = this.configService.get<string>('RESEND_API_KEY');
     const mailFrom = this.configService.get<string>('MAIL_FROM');
 
@@ -119,6 +158,10 @@ export class NotificationWorkerService implements OnModuleInit, OnModuleDestroy 
         config,
         title,
         body,
+        severity: isDown ? 'error' : 'success',
+        fields,
+        actionUrl: `${webAppUrl}/incidents`,
+        actionLabel: 'Xem chi tiết sự cố trên DevPulse',
         payload: { ...data },
         resendApiKey,
         mailFrom,

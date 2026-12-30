@@ -9,4 +9,5 @@ export * from './use-incident-queries';
 export * from './use-locale';
 export * from './use-monitor-queries';
 export * from './use-project-queries';
+export * from './use-telemetry-queries';
 export * from './use-workspace-queries';

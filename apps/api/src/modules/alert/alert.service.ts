@@ -59,11 +59,23 @@ export class AlertService {
       throw new NotFoundException(alertErrorTypes().CHANNEL_NOT_FOUND);
     }
 
+    const webAppUrl = this.configService
+      .get<string>('WEB_APP_URL', 'http://localhost:5173')
+      .replace(/\/$/, '');
+
     const result = await dispatchNotification({
       type: channel.type,
       config: AlertMapper.extractConfigRecord(channel.config),
       title: 'DevPulse Test Notification',
-      body: `Channel "${channel.name}" is connected and ready to receive alerts.`,
+      body: `Kênh "${channel.name}" đã kết nối thành công và sẵn sàng nhận cảnh báo sự cố.`,
+      severity: 'info',
+      fields: [
+        { label: 'Channel', value: channel.name },
+        { label: 'Type', value: channel.type },
+        { label: 'Sent at', value: new Date().toLocaleString('vi-VN') },
+      ],
+      actionUrl: `${webAppUrl}/alert-rules`,
+      actionLabel: 'Mở Alert Rules trên DevPulse',
       payload: { event: 'TEST', channelId: channel.id },
       resendApiKey: this.configService.get<string>('RESEND_API_KEY'),
       mailFrom: this.configService.get<string>('MAIL_FROM'),
