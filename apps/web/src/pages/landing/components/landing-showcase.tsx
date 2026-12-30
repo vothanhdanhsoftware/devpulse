@@ -14,10 +14,10 @@ import { Col, Row, Segmented, Tag } from '../../../components/ui';
 import type { ShowcaseTab } from './landing-components.types';
 
 const TAB_URLS: Record<ShowcaseTab, string> = {
-  dashboard: 'https://devpulse.app/dashboard',
-  monitors: 'https://devpulse.app/monitors',
-  telemetry: 'https://devpulse.app/telemetry',
-  alerts: 'https://devpulse.app/alert-rules',
+  dashboard: 'https://devpulse.vothanhdanh.io.vn/dashboard',
+  monitors: 'https://devpulse.vothanhdanh.io.vn/monitors',
+  telemetry: 'https://devpulse.vothanhdanh.io.vn/telemetry',
+  alerts: 'https://devpulse.vothanhdanh.io.vn/alert-rules',
 };
 
 const LATENCY_BARS = [
@@ -359,7 +359,7 @@ export function LandingShowcase() {
                               Resend Team Email
                             </div>
                             <div className="text-xs text-muted">
-                              alerts@yourdomain.com
+                              alerts@vothanhdanh.io.vn
                             </div>
                           </div>
                         </div>
